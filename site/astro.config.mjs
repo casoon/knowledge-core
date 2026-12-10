@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     casoonPages({
       name: 'Knowledge Core',
+      casoon: { path: '/astro-enterprise/', label: 'Astro für Unternehmen' },
       description:
         'Monorepo template for documentation and course platforms: Astro 7, MDX, Tailwind CSS 4 and an optional RAG chat assistant on Cloudflare.',
       tagline: 'Template for docs and course platforms',
