@@ -109,7 +109,7 @@ const lessonDescription =
             <ul class="space-y-1">
               {frontmatter.goals.map((goal) => (
                 <li class="text-sm text-text-muted flex items-start gap-2">
-                  <svg
+                  <svg aria-hidden="true"
                     class="w-4 h-4 mt-0.5 text-success flex-shrink-0"
                     fill="none"
                     stroke="currentColor"
@@ -150,7 +150,7 @@ const lessonDescription =
                     class="text-primary hover:underline flex items-center gap-2"
                   >
                     <span>{resource.title}</span>
-                    <svg
+                    <svg aria-hidden="true"
                       class="w-4 h-4"
                       fill="none"
                       stroke="currentColor"
@@ -181,7 +181,7 @@ const lessonDescription =
               href={`/courses/${courseSlug}/${prevLesson.id}/`}
               class="btn btn-secondary flex items-center gap-2"
             >
-              <svg
+              <svg aria-hidden="true"
                 class="w-5 h-5"
                 fill="none"
                 stroke="currentColor"
@@ -215,7 +215,7 @@ const lessonDescription =
               class="btn btn-primary flex items-center gap-2"
             >
               <span>{t('pagination.next')}</span>
-              <svg
+              <svg aria-hidden="true"
                 class="w-5 h-5"
                 fill="none"
                 stroke="currentColor"

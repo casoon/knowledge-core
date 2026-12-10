@@ -13,7 +13,7 @@ const { title = 'Hint' } = Astro.props;
     data-hint-toggle
     aria-expanded="false"
   >
-    <svg
+    <svg aria-hidden="true"
       class="w-5 h-5 transition-transform hint-icon"
       fill="none"
       stroke="currentColor"
@@ -33,7 +33,7 @@ const { title = 'Hint' } = Astro.props;
     data-hint-content
   >
     <div class="flex gap-3">
-      <svg
+      <svg aria-hidden="true"
         class="w-5 h-5 text-warning flex-shrink-0 mt-0.5"
         fill="none"
         stroke="currentColor"

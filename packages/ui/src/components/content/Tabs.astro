@@ -14,11 +14,12 @@ const activeTab = defaultTab || tabs[0]?.value;
 ---
 
 <div class="tabs-container my-6" data-tabs data-active-tab={activeTab}>
-  <div class="flex border-b border-border mb-4 overflow-x-auto">
+  <div class="flex border-b border-border mb-4 overflow-x-auto" role="tablist">
     {
       tabs.map((tab) => (
         <button
           type="button"
+          role="tab"
           class:list={[
             'px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap',
             'border-b-2 -mb-px',

@@ -30,7 +30,7 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
     aria-label="Toggle course navigation"
     aria-expanded="false"
   >
-    <svg
+    <svg aria-hidden="true"
       class="toggle-icon"
       width="20"
       height="20"
@@ -86,7 +86,7 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
                     >
                       <span class="lesson-number">
                         {isCompleted ? (
-                          <svg
+                          <svg aria-hidden="true"
                             width="14"
                             height="14"
                             viewBox="0 0 24 24"

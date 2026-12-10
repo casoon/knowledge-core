@@ -17,7 +17,7 @@ const { langs } = Astro.props;
   <button
     type="button"
     class="flex items-center gap-1.5 px-2 py-1.5 text-sm text-text-muted hover:text-text transition-colors rounded-md hover:bg-surface-alt"
-    aria-label="Select language"
+    aria-label={`Select language: ${langs.find((l) => l.current)?.label ?? langs[0]?.label}`}
     aria-haspopup="listbox"
     aria-expanded="false"
     id="lang-select-btn"

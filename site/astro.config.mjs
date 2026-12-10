@@ -20,8 +20,6 @@ export default defineConfig({
         guides: 'Guides',
         reference: 'Reference',
       },
-      // No CHANGELOG.md and no release tags yet.
-      changelog: false,
       // A template repo, not a renderer: there is no input → output to showcase.
       showcase: false,
     }),

@@ -47,11 +47,11 @@ const displayTitle = title || path.split('/').pop() || path;
   <!-- Icon -->
   <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-text-muted group-hover:text-primary transition-colors">
     {icon ? (
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+      <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
         <path d={icon} />
       </svg>
     ) : (
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
       </svg>
     )}
@@ -69,7 +69,7 @@ const displayTitle = title || path.split('/').pop() || path;
 
   <!-- Arrow -->
   <div class="flex-shrink-0 text-text-muted group-hover:text-primary transition-colors">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
     </svg>
   </div>

@@ -197,3 +197,11 @@
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-nav,
+  .lesson-nav .toggle-icon,
+  .lesson-nav .lesson-link {
+    transition: none;
+  }
+}
