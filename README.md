@@ -21,7 +21,7 @@ The AI assistant is live on both apps — click the chat button in the bottom-ri
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Astro](https://astro.build) | 7.4 | Framework — Vite Environment API, Content Collections, ClientRouter |
+| [Astro](https://astro.build) | 7.5 | Framework — Vite Environment API, Content Collections, ClientRouter |
 | [MDX](https://mdxjs.com) | 8.0 | Markdown with interactive components |
 | [Tailwind CSS](https://tailwindcss.com) | 4.3 | CSS-first config, Vite plugin, design tokens |
 | [Biome](https://biomejs.dev) | 2.6 | Linting, formatting, a11y, security & complexity checks |
