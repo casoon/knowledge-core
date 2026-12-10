@@ -25,11 +25,11 @@ const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
   {
     questions.map((q, qIndex) => (
       <div class="quiz-question mb-8 last:mb-0" data-question-index={qIndex}>
-        <p class="font-medium text-text mb-4">
+        <p class="font-medium text-text mb-4" id={`${quizId}-q${qIndex}-label`}>
           {qIndex + 1}. {q.question}
         </p>
 
-        <div class="space-y-2">
+        <div class="space-y-2" role="group" aria-labelledby={`${quizId}-q${qIndex}-label`}>
           {q.options.map((option, oIndex) => (
             <label
               class="flex items-start gap-3 p-3 rounded-lg border border-border hover:bg-surface cursor-pointer transition-colors quiz-option"
@@ -40,7 +40,6 @@ const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
                 name={`${quizId}-q${qIndex}`}
                 value={oIndex}
                 class="mt-1 text-primary focus:ring-primary"
-                aria-label={option}
               />
               <span class="text-text">{option}</span>
             </label>
@@ -72,8 +71,8 @@ const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
     const color = isCorrect ? "success" : "error";
     // Static SVG icons only — no content data interpolated
     const iconSvg = isCorrect
-      ? `<svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`
-      : `<svg class="w-5 h-5 text-error flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>`;
+      ? `<svg aria-hidden="true" class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`
+      : `<svg aria-hidden="true" class="w-5 h-5 text-error flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>`;
 
     const wrapper = document.createElement("div");
     wrapper.className = "flex items-start gap-3";

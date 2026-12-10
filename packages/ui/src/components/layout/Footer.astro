@@ -1,43 +1,52 @@
 ---
 export interface Props {
   projectName?: string;
-  links?: Array<{ text: string; href: string }>;
+  links?: Array<{ text: string; href: string; external?: boolean }>;
 }
 
 const {
   projectName = 'Knowledge Core',
   links = [
-    { text: 'GitHub', href: '#' },
-    { text: 'Impressum', href: '#' },
-    { text: 'Datenschutz', href: '#' },
+    { text: 'GitHub', href: 'https://github.com/casoon/knowledge-core', external: true },
+    {
+      text: 'MIT License',
+      href: 'https://github.com/casoon/knowledge-core/blob/main/LICENSE',
+      external: true,
+    },
+    { text: 'CASOON', href: 'https://www.casoon.de', external: true },
   ],
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border mt-auto" data-pagefind-ignore>
+<footer class="border-t border-border bg-surface-alt/50 mt-auto" data-pagefind-ignore>
   <div class="container-custom py-8">
     <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="text-sm text-text-muted">
-        © {currentYear}
-        {projectName}. All rights reserved.
+      <div class="flex items-center gap-2.5 text-sm text-text-muted">
+        <span
+          class="flex h-6 w-6 items-center justify-center rounded-md bg-primary/15 text-primary text-[10px] font-bold"
+          aria-hidden="true"
+        >
+          KC
+        </span>
+        <span>© {currentYear} {projectName} · Open-source Astro Monorepo Template</span>
       </div>
-      <nav class="flex gap-6">
+      <nav aria-label="Footer navigation" class="flex flex-wrap justify-center gap-6">
         {
           links.map((link) => (
             <a
               href={link.href}
               class="text-sm text-text-muted hover:text-primary transition-colors"
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? (link.href.includes('casoon.de') ? 'noopener' : 'noopener noreferrer') : undefined}
             >
               {link.text}
+              {link.external && <span class="sr-only"> (opens in a new tab)</span>}
             </a>
           ))
         }
       </nav>
-    </div>
-    <div class="text-center text-xs text-text-muted mt-4 pt-4 border-t border-border">
-      Made by <a href="https://www.casoon.de" class="hover:text-primary transition-colors" target="_blank" rel="noopener">CASOON</a>
     </div>
   </div>
 </footer>

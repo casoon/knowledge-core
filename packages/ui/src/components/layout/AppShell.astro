@@ -1,7 +1,18 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { SchemaGraph, WebPageSchema } from '@casoon/astro-structured-data/components';
 import ChatWidget from '../content/ChatWidget.astro';
 import StorageUtils from '../utils/StorageUtils.astro';
+
+export type PageSchemaType =
+  | 'WebPage'
+  | 'CollectionPage'
+  | 'AboutPage'
+  | 'ContactPage'
+  | 'ItemPage'
+  | 'FAQPage'
+  | 'ProfilePage'
+  | 'SearchResultsPage';
 
 export interface Props {
   title: string;
@@ -9,7 +20,7 @@ export interface Props {
   lang?: string;
   showFooter?: boolean;
   ogImage?: string;
-  ogType?: string;
+  schemaType?: PageSchemaType;
   noIndex?: boolean;
   showChat?: boolean;
 }
@@ -19,14 +30,12 @@ const {
   description,
   lang = 'en',
   showFooter = true,
-  ogImage,
-  ogType = 'website',
+  ogImage = '/og-image.png',
+  schemaType = 'WebPage',
   noIndex = false,
   showChat = true,
 } = Astro.props;
 const desc = description || title;
-const canonicalURL = Astro.url.href;
-const resolvedOgImage = ogImage ?? `${Astro.url.origin}/og-image.png`;
 const chatEndpoint =
   import.meta.env.PUBLIC_CHAT_ENDPOINT ||
   (import.meta.env.DEV ? 'http://localhost:8787/chat' : undefined);
@@ -37,20 +46,19 @@ const chatEndpoint =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={desc} />
     <title>{title}</title>
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={desc} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={resolvedOgImage} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={desc} />
-    <meta name="twitter:image" content={resolvedOgImage} />
+    <SchemaGraph />
+    <WebPageSchema
+      title={title}
+      description={desc}
+      schemaType={schemaType}
+      inLanguage={lang}
+      image={ogImage}
+      robots={noIndex ? 'noindex, nofollow' : undefined}
+    />
+    <slot name="head" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <StorageUtils />

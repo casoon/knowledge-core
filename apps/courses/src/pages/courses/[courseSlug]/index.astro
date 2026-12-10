@@ -3,6 +3,7 @@ import { AppShell, Footer, NavBar, ProgressBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
+import { BreadcrumbSchema, Schema } from '@casoon/astro-structured-data/components';
 import { groupLessonsByModule, sortLessons } from '@knowledge-core/content-model/lesson-utils';
 
 export async function getStaticPaths() {
@@ -20,6 +21,7 @@ const rawLessons = await getCollection('lessons', ({ data }) => {
 
 const allLessons = sortLessons(rawLessons);
 const lessonsByModule = groupLessonsByModule(allLessons);
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
 
 const levelColors = {
   beginner: 'badge-success',
@@ -32,7 +34,38 @@ const levelColors = {
   title={`${course.data.title} | Courses`}
   description={course.data.description}
 >
-  <NavBar logo="Courses" logoHref="/" links={[]} />
+  <BreadcrumbSchema
+    slot="head"
+    items={[
+      { name: 'Home', url: `${siteOrigin}/` },
+      { name: 'Courses', url: `${siteOrigin}/courses/` },
+      { name: course.data.title, url: `${siteOrigin}/courses/${course.data.slug}/` },
+    ]}
+  />
+  <Schema
+    slot="head"
+    item={{
+      '@type': 'Course',
+      name: course.data.title,
+      description: course.data.description,
+      url: `${siteOrigin}/courses/${course.data.slug}/`,
+      educationalLevel: course.data.level,
+      inLanguage: 'en',
+      provider: {
+        '@type': 'Organization',
+        name: 'Knowledge Core',
+        sameAs: 'https://github.com/casoon/knowledge-core',
+      },
+    }}
+  />
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Courses', href: '/courses/', active: true },
+      { text: 'Getting Started', href: '/courses/getting-started/' },
+    ]}
+  />
 
   <main id="main-content" class="flex-1 mt-16">
     <section class="container-custom py-12">
@@ -48,7 +81,7 @@ const levelColors = {
 
         <div class="flex flex-wrap gap-4 items-center mb-6">
           <div class="flex items-center gap-2 text-text-muted">
-            <svg
+            <svg aria-hidden="true"
               class="w-5 h-5"
               fill="none"
               stroke="currentColor"
@@ -85,7 +118,7 @@ const levelColors = {
         {
           allLessons.length > 0 && (
             <a
-              href={`/courses/${course.data.slug}/${allLessons[0].id}`}
+              href={`/courses/${course.data.slug}/${allLessons[0].id}/`}
               class="btn btn-primary"
             >
               Start Course
@@ -130,7 +163,7 @@ const levelColors = {
                     {lessonsByModule[module].map((lesson) => (
                       <li>
                         <a
-                          href={`/courses/${course.data.slug}/${lesson.id}`}
+                          href={`/courses/${course.data.slug}/${lesson.id}/`}
                           class="flex items-center justify-between px-6 py-3 hover:bg-surface-alt transition-colors group/lesson"
                         >
                           <div class="flex items-center gap-3">

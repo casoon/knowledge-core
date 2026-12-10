@@ -76,7 +76,7 @@ function updateCompletionStatus(nav: HTMLElement): void {
       // Update the lesson number to show checkmark
       const lessonNumber = link.querySelector('.lesson-number');
       if (lessonNumber && !lessonNumber.querySelector('svg')) {
-        lessonNumber.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        lessonNumber.innerHTML = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
           <polyline points="20 6 9 17 4 12" />
         </svg>`;
       }

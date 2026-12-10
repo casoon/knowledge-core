@@ -2,6 +2,7 @@
 import { AppShell, CourseCard, Footer, NavBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import { getCollection } from 'astro:content';
+import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
 
 const courses = await getCollection('courses');
 const publishedCourses = courses.filter((course) => course.data.published);
@@ -15,8 +16,20 @@ const lessonCountByCourse = allLessons.reduce(
 );
 ---
 
-<AppShell title="Courses | Knowledge Core">
-  <NavBar logo="Courses" logoHref="/" links={[]} />
+<AppShell
+  title="Courses | Knowledge Core"
+  description="Choose a course and start your interactive learning journey with quizzes, exercises, and automatic progress tracking."
+  schemaType="CollectionPage"
+>
+  <AutoBreadcrumbSchema slot="head" homeLabel="Home" labels={{ courses: 'Courses' }} />
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Courses', href: '/courses/', active: true },
+      { text: 'Getting Started', href: '/courses/getting-started/' },
+    ]}
+  />
 
   <main id="main-content" class="flex-1 mt-16">
     <section class="container-custom py-12">
@@ -45,7 +58,7 @@ const lessonCountByCourse = allLessons.reduce(
                   level={course.data.level}
                   estimatedMinutes={course.data.estimatedTotalMinutes}
                   tags={course.data.tags}
-                  href={`/courses/${course.data.slug}`}
+                  href={`/courses/${course.data.slug}/`}
                   lessonCount={lessonCountByCourse[course.data.slug]}
                 />
               ))}

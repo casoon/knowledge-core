@@ -1,41 +1,36 @@
 packages:
   - 'apps/*'
   - 'packages/*'
-  - 'shared'
 
 onlyBuiltDependencies:
   - '@casoon/astro-post-audit'
 
 catalog:
   # Astro v7
-  astro: ^7.2.10
-  '@astrojs/check': ^0.9.10
-  '@astrojs/mdx': ^8.0.0
-  '@casoon/astro-post-audit': ^0.5.3
-  '@casoon/astro-site-files': ^0.8.0
-  '@casoon/astro-speed-measure': ^0.4.0
+  astro: ^7.4.14
+  '@astrojs/check': ^0.9.12
+  '@astrojs/mdx': ^8.1.6
+  '@casoon/astro-post-audit': ^0.13.1
+  '@casoon/astro-site-files': ^0.9.1
+  '@casoon/astro-speed-measure': ^0.4.1
+  '@casoon/astro-structured-data': ^2.10.0
 
   # Tailwind v4
-  tailwindcss: ^4.3.3
-  '@tailwindcss/vite': ^4.3.3
+  tailwindcss: ^4.3.5
+  '@tailwindcss/vite': ^4.3.5
 
   # Core
   # astro check currently requires the TypeScript 6 programmatic API
   typescript: ^6.0.3
-  '@types/node': ^24.10.0
-  zod: ^4.5.4
-  clsx: ^2.1.1
-  tailwind-merge: ^3.6.0
-  sharp: ^0.35.4
+  '@types/node': ^24.13.4
+  zod: ^4.6.7
+  sharp: ^0.35.6
 
-  # Formatting & Linting (Biome only - no more ESLint/Prettier hybrid)
-  '@biomejs/biome': ^2.5.11
+  # Formatting & Linting (Biome only)
+  '@biomejs/biome': ^2.6.10
   husky: ^9.1.7
-  lint-staged: ^17.4.1
-
-  # Fonts
-  '@fontsource/inter': ^5.2.8
+  lint-staged: ^17.7.0
 
   # Testing
-  vitest: ^4.1.11
+  vitest: ^5.1.2
   check-html-links: ^0.2.4

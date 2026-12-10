@@ -1,4 +1,5 @@
 ---
+import { OrganizationSchema, WebSiteSchema } from '@casoon/astro-structured-data/components';
 import { AppShell, Footer, NavBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import DocsFeatures from '../components/DocsFeatures.astro';
@@ -7,25 +8,66 @@ import DocsTechStack from '../components/DocsTechStack.astro';
 ---
 
 <AppShell
-  title="Knowledge Core - Documentation"
-  description="A modern monorepo template for documentation and course platforms."
+  title="Knowledge Core — Documentation & Course Platform Template"
+  description="Astro 7 monorepo template for documentation and interactive course platforms with MDX, Tailwind CSS 4, structured data and an optional AI chat."
 >
-  <NavBar logo="Docs" logoHref="/" links={[]} />
+  <WebSiteSchema
+    slot="head"
+    name="Knowledge Core Documentation"
+    description="Monorepo template for documentation and course platforms built with Astro 7, MDX, and Tailwind CSS 4."
+    inLanguage="en"
+  />
+  <OrganizationSchema
+    slot="head"
+    name="CASOON"
+    url="https://www.casoon.de"
+    sameAs={['https://github.com/casoon/knowledge-core']}
+  />
+
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Docs', href: '/docs/' },
+      { text: 'Components', href: '/docs/components/overview/' },
+      { text: 'AI Chat', href: '/docs/guides/ai-chat/' },
+    ]}
+  />
 
   <main id="main-content" class="flex-1 mt-16">
     <DocsHero />
     <DocsFeatures />
     <DocsTechStack />
 
-    <section class="bg-primary/5 py-16">
-      <div class="container-custom text-center">
-        <h2 class="text-2xl font-bold text-text mb-4">Ready to get started?</h2>
-        <p class="text-text-muted mb-8 max-w-xl mx-auto">
-          Start with the documentation or check out the example course to see all features in
-          action.
-        </p>
-        <div class="flex gap-4 justify-center flex-wrap">
-          <a href="/docs/" class="btn btn-primary">View Documentation</a>
+    <section class="py-20">
+      <div class="container-custom">
+        <div
+          class="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-surface-alt to-surface px-8 py-14 text-center shadow-sm"
+        >
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+            Open Source · MIT License
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight text-text mb-4 text-balance">
+            Ready to launch your knowledge platform?
+          </h2>
+          <p class="text-text-muted mb-8 max-w-xl mx-auto leading-relaxed">
+            Clone the template, customize your design tokens, and ship documentation and interactive
+            courses with built-in SEO validation from day one.
+          </p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="/docs/getting-started/installation/" class="btn btn-primary px-6 py-3">
+              Start with Installation
+            </a>
+            <a
+              href="https://github.com/casoon/knowledge-core"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary px-6 py-3"
+            >
+              View on GitHub
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

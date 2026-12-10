@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const target = slug ? `/${slug}` : '/';
+const target = slug ? `/${slug}/` : '/';
 ---
 <!doctype html>
 <html lang="en">

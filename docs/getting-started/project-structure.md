@@ -24,8 +24,8 @@ knowledge-core/
 │   ├── ui/                # shared Astro components
 │   ├── styles/            # Tailwind CSS 4 and design tokens
 │   ├── content-model/     # Zod schemas
-│   └── config/            # TypeScript and Biome base configs
-├── shared/                # i18n dictionaries and helpers
+│   ├── config/            # TypeScript and Biome base configs
+│   └── shared/            # i18n dictionaries and helpers
 ├── scripts/               # ingest-content.ts, update-badges.sh
 └── pnpm-workspace.yaml
 ```
@@ -47,4 +47,4 @@ one place reaches every app.
 ## Languages
 
 Both sites are configured for `en` (default, no prefix) and `de` (under `/de/`). The UI strings
-live in `shared/src/i18n/en.ts` and `shared/src/i18n/de.ts`.
+live in `packages/shared/src/i18n/en.ts` and `packages/shared/src/i18n/de.ts`.

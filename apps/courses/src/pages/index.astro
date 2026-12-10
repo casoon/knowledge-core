@@ -1,7 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
+import { OrganizationSchema, WebSiteSchema } from '@casoon/astro-structured-data/components';
 import { AppShell, CourseCard, Footer, NavBar, TotalProgress } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
-import { getCollection } from 'astro:content';
 import CoursesFeatures from '../components/CoursesFeatures.astro';
 
 const courses = await getCollection('courses');
@@ -13,47 +14,106 @@ const coursesWithLessonCount = publishedCourses.map((course) => ({
   title: course.data.title,
   lessonCount: lessons.filter((l) => l.data.courseSlug === course.data.slug).length,
 }));
+
+const firstCourseSlug = publishedCourses[0]?.data.slug;
 ---
 
 <AppShell
-  title="Knowledge Core - Courses"
-  description="Interactive courses with progress tracking, quizzes, and practical exercises."
+  title="Knowledge Core — Interactive Course Platform"
+  description="Interactive courses with automatic progress tracking, quizzes, and practical exercises built with Astro 7 and MDX."
 >
-  <NavBar logo="Courses" logoHref="/" links={[]} />
+  <WebSiteSchema
+    slot="head"
+    name="Knowledge Core Courses"
+    description="Interactive learning platform with progress tracking, quizzes, and practical exercises."
+    inLanguage="en"
+  />
+  <OrganizationSchema
+    slot="head"
+    name="CASOON"
+    url="https://www.casoon.de"
+    sameAs={['https://github.com/casoon/knowledge-core']}
+  />
+
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Courses', href: '/courses/' },
+      ...(firstCourseSlug
+        ? [{ text: 'Getting Started', href: `/courses/${firstCourseSlug}/` }]
+        : []),
+    ]}
+  />
 
   <main id="main-content" class="flex-1 mt-16">
-    <section class="container-custom py-20 text-center">
-      <h1 class="text-5xl md:text-6xl font-bold text-text mb-6">
-        Learn by <span class="text-primary">Doing</span>
-      </h1>
-      <p class="text-xl text-text-muted max-w-2xl mx-auto mb-8">
-        Interactive courses with progress tracking, quizzes, and practical exercises. Learn at
-        your own pace.
-      </p>
-      {
-        coursesWithLessonCount.length > 0 && (
-          <div class="max-w-md mx-auto mb-12">
-            <TotalProgress courses={coursesWithLessonCount} />
-          </div>
-        )
-      }
+    <section class="relative overflow-hidden bg-surface py-20 sm:py-28">
+      <div class="course-hero-grid pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.06]">
+      </div>
+      <div class="course-hero-glow pointer-events-none absolute inset-x-0 -top-24 mx-auto h-96 max-w-3xl">
+      </div>
+
+      <div class="relative container-custom text-center">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-alt/90 px-3.5 py-1.5 text-xs font-mono text-text-muted shadow-sm mb-8"
+        >
+          <span class="h-2 w-2 rounded-full bg-primary"></span>
+          Interactive Learning Platform · Zero Account Required
+        </div>
+
+        <h1 class="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text mb-6">
+          Learn by <span class="text-primary">Doing</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-8 leading-relaxed">
+          Structured courses with hands-on exercises, instant quiz feedback, and private browser-based
+          progress tracking — all powered by MDX.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+          <a href="/courses/" class="btn btn-primary px-6 py-3">
+            Browse Courses
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          {
+            firstCourseSlug && (
+              <a href={`/courses/${firstCourseSlug}/`} class="btn btn-secondary px-6 py-3">
+                Start First Course
+              </a>
+            )
+          }
+        </div>
+
+        {
+          coursesWithLessonCount.length > 0 && (
+            <div class="max-w-md mx-auto">
+              <TotalProgress courses={coursesWithLessonCount} />
+            </div>
+          )
+        }
+      </div>
     </section>
 
     <CoursesFeatures />
 
-    <section class="container-custom py-16">
-      <h2 class="text-3xl font-bold text-text text-center mb-4">Available Courses</h2>
-      <p class="text-text-muted text-center mb-12 max-w-xl mx-auto">
-        Choose a course and start your learning journey. Your progress is saved automatically.
-      </p>
+    <section class="container-custom py-20">
+      <div class="mx-auto max-w-2xl text-center mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Curriculum</p>
+        <h2 class="text-3xl font-bold tracking-tight text-text mb-3">Available Courses</h2>
+        <p class="text-text-muted">
+          Choose a course and start your learning journey. Your progress is saved automatically.
+        </p>
+      </div>
       {
         publishedCourses.length === 0 ? (
-          <div class="text-center py-16 bg-surface-alt rounded-lg border border-border">
+          <div class="text-center py-16 bg-surface-alt rounded-xl border border-border">
             <svg
-              class="w-16 h-16 text-text-muted mx-auto mb-4"
+              class="w-14 h-14 text-text-muted mx-auto mb-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -78,7 +138,7 @@ const coursesWithLessonCount = publishedCourses.map((course) => ({
                   level={course.data.level}
                   estimatedMinutes={course.data.estimatedTotalMinutes}
                   tags={course.data.tags}
-                  href={`/courses/${course.data.slug}`}
+                  href={`/courses/${course.data.slug}/`}
                 />
               ))}
             </div>
@@ -87,17 +147,51 @@ const coursesWithLessonCount = publishedCourses.map((course) => ({
       }
     </section>
 
-    <section class="bg-primary/5 py-16">
-      <div class="container-custom text-center">
-        <h2 class="text-2xl font-bold text-text mb-4">Create Your Own Courses</h2>
-        <p class="text-text-muted mb-8 max-w-xl mx-auto">
-          Knowledge Core makes it easy to create your own interactive courses. MDX, quizzes,
-          exercises, and progress tracking included.
-        </p>
-        <a href="/courses" class="btn btn-primary">Browse Courses</a>
+    <section class="pb-20">
+      <div class="container-custom">
+        <div
+          class="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-surface-alt to-surface px-8 py-14 text-center shadow-sm"
+        >
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+            Author in MDX
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight text-text mb-4">Create Your Own Courses</h2>
+          <p class="text-text-muted mb-8 max-w-xl mx-auto leading-relaxed">
+            Knowledge Core makes it easy to publish interactive courses. Quizzes, exercises, hints,
+            and structured Course schema are included out of the box.
+          </p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="/courses/" class="btn btn-primary px-6 py-3">Browse Courses</a>
+            <a
+              href="https://github.com/casoon/knowledge-core"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary px-6 py-3"
+            >
+              View on GitHub
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <Footer slot="footer" />
 </AppShell>
+
+<style>
+  .course-hero-glow {
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--color-primary) 16%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
+  .course-hero-grid {
+    background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-text) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+</style>

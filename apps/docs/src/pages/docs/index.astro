@@ -2,6 +2,7 @@
 import { AppShell, Footer, NavBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import { getCollection } from 'astro:content';
+import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
 
 const allDocs = await getCollection('docs');
 
@@ -52,8 +53,21 @@ const categoryInfo = {
 };
 ---
 
-<AppShell title="Documentation | Knowledge Core">
-  <NavBar logo="Docs" logoHref="/" links={[]} />
+<AppShell
+  title="Documentation | Knowledge Core"
+  description="Everything you need to get started with Knowledge Core and build documentation or course platforms."
+  schemaType="CollectionPage"
+>
+  <AutoBreadcrumbSchema slot="head" homeLabel="Home" labels={{ docs: 'Documentation' }} />
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Docs', href: '/docs/', active: true },
+      { text: 'Components', href: '/docs/components/overview/' },
+      { text: 'AI Chat', href: '/docs/guides/ai-chat/' },
+    ]}
+  />
 
   <main id="main-content" class="flex-1 mt-16">
     <section class="container-custom py-12">
@@ -98,7 +112,7 @@ const categoryInfo = {
                             </p>
                           )}
                         </div>
-                        <svg
+                        <svg aria-hidden="true"
                           class="w-5 h-5 text-text-muted group-hover:text-primary flex-shrink-0 ml-3"
                           fill="none"
                           stroke="currentColor"

@@ -1,0 +1,32 @@
+---
+import { AppShell, Footer, NavBar } from '@knowledge-core/ui';
+import '@knowledge-core/styles/global.css';
+---
+
+<AppShell
+  title="Page not found — Knowledge Core"
+  description="The page you are looking for does not exist or has moved."
+  noIndex
+  showChat={false}
+>
+  <NavBar logo="Knowledge Core" logoHref="/" links={[{ text: 'Courses', href: '/courses/' }]} />
+
+  <main id="main-content" class="flex-1 mt-16">
+    <section class="py-24">
+      <div class="container-custom max-w-2xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-3">404</p>
+        <h1 class="text-3xl font-bold tracking-tight text-text mb-4">Page not found</h1>
+        <p class="text-text-muted mb-8 leading-relaxed">
+          This page does not exist or has moved. Start from the overview or browse the
+          course catalog to find what you were looking for.
+        </p>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <a href="/" class="btn btn-primary px-6 py-3">Back to the home page</a>
+          <a href="/courses/" class="btn btn-secondary px-6 py-3">Courses</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer slot="footer" />
+</AppShell>

@@ -26,6 +26,7 @@ const totalLessons = courses.reduce((sum, c) => sum + c.lessonCount, 0);
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
+        aria-hidden="true"
       >
         <path
           stroke-linecap="round"
@@ -43,6 +44,7 @@ const totalLessons = courses.reduce((sum, c) => sum + c.lessonCount, 0);
     <div
       class="h-full w-0 bg-gradient-to-r from-primary to-primary-hover transition-all duration-500"
       role="progressbar"
+      aria-label="Overall course progress"
       aria-valuenow="0"
       aria-valuemin="0"
       aria-valuemax={totalLessons}
@@ -55,7 +57,7 @@ const totalLessons = courses.reduce((sum, c) => sum + c.lessonCount, 0);
     {
       courses.map((course) => (
         <a
-          href={`/courses/${course.slug}`}
+          href={`/courses/${course.slug}/`}
           class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-surface border border-border hover:border-primary hover:text-primary transition-colors"
           data-course-pill={course.slug}
         >

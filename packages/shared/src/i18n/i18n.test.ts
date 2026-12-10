@@ -6,7 +6,7 @@ import {
   locales,
   switchLocalePath,
   useTranslations,
-} from './i18n';
+} from './index';
 
 describe('constants', () => {
   it('has en as default locale', () => {
