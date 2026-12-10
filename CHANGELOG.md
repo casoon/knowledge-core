@@ -5,6 +5,11 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Pages:** the project site uses the current shared theme (0.27.0).
+
+
 ## [0.4.0] - 2026-12-10
 
 ### Breaking
