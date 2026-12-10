@@ -3,6 +3,7 @@ import { AppShell, Footer, LessonNav, NavBar, PageHeader, SidebarLayout } from '
 import '@knowledge-core/styles/global.css';
 import '@knowledge-core/styles/prose.css';
 import { getCollection } from 'astro:content';
+import { BreadcrumbSchema } from '@casoon/astro-structured-data/components';
 import type { LessonFrontmatter } from '@knowledge-core/content-model';
 import {
   getLessonNavigation,
@@ -40,19 +41,37 @@ const rawLessons = await getCollection('lessons', ({ data }) => {
 const allLessons = sortLessons(rawLessons);
 const lessonsByModule = groupLessonsByModule(allLessons);
 const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+const courseTitle = course?.data.title || 'Course';
+const lessonDescription =
+  frontmatter.goals && frontmatter.goals.length > 0
+    ? frontmatter.goals.join(' · ')
+    : `${frontmatter.title} — ${courseTitle}`;
 ---
 
 <AppShell
-  title={`${frontmatter.title} | ${course?.data.title || "Course"}`}
-  description={frontmatter.goals?.join(", ")}
+  title={`${frontmatter.title} | ${courseTitle}`}
+  description={lessonDescription}
 >
+  <BreadcrumbSchema
+    slot="head"
+    items={[
+      { name: 'Home', url: `${siteOrigin}/` },
+      { name: 'Courses', url: `${siteOrigin}/courses/` },
+      { name: courseTitle, url: `${siteOrigin}/courses/${courseSlug}/` },
+      { name: frontmatter.title, url: `${siteOrigin}/courses/${courseSlug}/${lessonSlug}/` },
+    ]}
+  />
   <NavBar
-    logo="Courses"
+    logo="Knowledge Core"
     logoHref="/"
-    links={[]}
+    links={[
+      { text: 'Courses', href: '/courses/', active: true },
+      { text: 'Getting Started', href: '/courses/getting-started/' },
+    ]}
     langs={langs}
     courseNav={{
-      courseTitle: course?.data.title || "Course",
+      courseTitle: courseTitle,
       courseSlug: courseSlug,
       lessons: allLessons.map((l) => ({
         id: l.id,
@@ -66,11 +85,11 @@ const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
   <SidebarLayout hasSidebar={false} hasTableOfContents={false}>
     <div class="max-w-4xl mx-auto">
       <!-- Breadcrumb -->
-      <nav class="text-sm text-text-muted mb-6">
-        <a href="/courses" class="hover:text-primary">Courses</a>
+      <nav aria-label="Breadcrumb" class="text-sm text-text-muted mb-6">
+        <a href="/courses/" class="hover:text-primary">Courses</a>
         <span class="mx-2">/</span>
-        <a href={`/courses/${courseSlug}`} class="hover:text-primary">
-          {course?.data.title}
+        <a href={`/courses/${courseSlug}/`} class="hover:text-primary">
+          {courseTitle}
         </a>
         <span class="mx-2">/</span>
         <span class="text-text">{frontmatter.title}</span>
@@ -159,7 +178,7 @@ const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
         {
           prevLesson ? (
             <a
-              href={`/courses/${courseSlug}/${prevLesson.id}`}
+              href={`/courses/${courseSlug}/${prevLesson.id}/`}
               class="btn btn-secondary flex items-center gap-2"
             >
               <svg
@@ -183,7 +202,7 @@ const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
         }
 
         <a
-          href={`/courses/${courseSlug}`}
+          href={`/courses/${courseSlug}/`}
           class="text-sm text-text-muted hover:text-primary"
         >
           Back to Course
@@ -192,7 +211,7 @@ const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
         {
           nextLesson ? (
             <a
-              href={`/courses/${courseSlug}/${nextLesson.id}`}
+              href={`/courses/${courseSlug}/${nextLesson.id}/`}
               class="btn btn-primary flex items-center gap-2"
             >
               <span>{t('pagination.next')}</span>
@@ -211,7 +230,7 @@ const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
               </svg>
             </a>
           ) : (
-            <a href={`/courses/${courseSlug}`} class="btn btn-primary">
+            <a href={`/courses/${courseSlug}/`} class="btn btn-primary">
               Complete Course
             </a>
           )

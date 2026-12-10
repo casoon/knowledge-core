@@ -1,35 +1,58 @@
 ---
+const stacks = [
+  {
+    title: 'Frontend & Content',
+    subtitle: 'Static-first rendering with strict content types',
+    items: ['Astro 7', 'MDX + Shiki', 'Tailwind CSS 4', 'TypeScript & Zod 4'],
+  },
+  {
+    title: 'SEO & Quality Suite',
+    subtitle: 'Automated checks and metadata on every build',
+    items: [
+      '@casoon/astro-structured-data',
+      '@casoon/astro-site-files',
+      '@casoon/astro-post-audit',
+      'Biome & Vitest',
+    ],
+  },
+  {
+    title: 'Workspace Packages',
+    subtitle: 'Consolidated under packages/ with pnpm catalog',
+    items: [
+      '@knowledge-core/ui',
+      '@knowledge-core/styles',
+      '@knowledge-core/content-model',
+      '@knowledge-core/shared',
+    ],
+  },
+];
 ---
 
-<section class="container-custom py-16">
-  <h2 class="text-3xl font-bold text-text mb-12 text-center">Tech Stack</h2>
-  <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-    <div class="p-6 bg-surface border border-border rounded-xl">
-      <h3 class="text-lg font-semibold text-text mb-4">Frontend</h3>
-      <ul class="space-y-2 text-sm text-text-muted">
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> Astro v7</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> Tailwind CSS v4</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> TypeScript</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> MDX</li>
-      </ul>
-    </div>
-    <div class="p-6 bg-surface border border-border rounded-xl">
-      <h3 class="text-lg font-semibold text-text mb-4">Tooling</h3>
-      <ul class="space-y-2 text-sm text-text-muted">
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> pnpm Workspaces</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> Biome</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> Vitest</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> Pagefind</li>
-      </ul>
-    </div>
-    <div class="p-6 bg-surface border border-border rounded-xl">
-      <h3 class="text-lg font-semibold text-text mb-4">Packages</h3>
-      <ul class="space-y-2 text-sm text-text-muted">
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> @knowledge-core/ui</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> @knowledge-core/styles</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> @knowledge-core/content-model</li>
-        <li class="flex items-center gap-2"><span class="text-primary">→</span> @knowledge-core/shared</li>
-      </ul>
-    </div>
+<section class="container-custom py-20">
+  <div class="mx-auto max-w-2xl text-center mb-14">
+    <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Architecture</p>
+    <h2 class="text-3xl font-bold tracking-tight text-text mb-3">Modern, Consolidated Stack</h2>
+    <p class="text-text-muted">
+      Single-version dependency management via pnpm catalog and zero legacy config sprawl.
+    </p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+    {
+      stacks.map((stack) => (
+        <div class="rounded-xl border border-border bg-surface p-6 shadow-sm">
+          <h3 class="text-lg font-semibold text-text mb-1">{stack.title}</h3>
+          <p class="text-xs text-text-muted mb-5">{stack.subtitle}</p>
+          <ul class="space-y-2.5 text-sm text-text-muted">
+            {stack.items.map((item) => (
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true" />
+                <span class="font-mono text-xs text-text">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>

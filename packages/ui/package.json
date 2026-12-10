@@ -9,6 +9,7 @@
     "./components/*": "./src/components/*"
   },
   "dependencies": {
+    "@casoon/astro-structured-data": "catalog:",
     "@knowledge-core/styles": "workspace:*",
     "astro": "catalog:"
   },

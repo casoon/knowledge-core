@@ -1,50 +1,85 @@
 ---
+const features = [
+  {
+    title: 'Zero-JS Static Speed',
+    description:
+      'Astro 7 ships static HTML by default with islands only where interactivity adds value.',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+  },
+  {
+    title: 'Structured Data & SEO',
+    description:
+      'Automated JSON-LD @graph, meta tags, robots.txt, sitemap.xml, and llms.txt on every build.',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+  {
+    title: 'Post-Build Quality Gate',
+    description:
+      'Every build runs offline checks for links, headings, Open Graph, JSON-LD, and WCAG heuristics.',
+    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+  },
+  {
+    title: 'MDX & Zod Schemas',
+    description:
+      'Write rich Markdown with Astro components backed by strict compile-time Zod validation.',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+  {
+    title: 'Courses & Quizzes',
+    description:
+      'Built-in learning paths with modules, interactive quizzes, exercises, and local progress.',
+    icon: 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
+  },
+  {
+    title: 'Optional AI RAG Chat',
+    description:
+      'Cloudflare Worker + Vectorize pipeline that answers reader questions directly from your docs.',
+    icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z',
+  },
+  {
+    title: 'Full-Text Search',
+    description:
+      'Client-side Pagefind search with Cmd+K keyboard shortcut and zero backend overhead.',
+    icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+  },
+  {
+    title: 'Dark Mode & A11y',
+    description:
+      'Native light/dark color schemes, font-size controls, skip links, and keyboard navigation.',
+    icon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z',
+  },
+];
 ---
 
-<section class="bg-surface-alt py-16">
+<section class="border-y border-border bg-surface-alt/60 py-20">
   <div class="container-custom">
-    <h2 class="text-3xl font-bold text-text mb-12 text-center">Features</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-      <div class="text-center">
-        <div class="text-4xl mb-4">⚡</div>
-        <h3 class="text-lg font-semibold mb-2">Lightning Fast</h3>
-        <p class="text-sm text-text-muted">Astro generates static HTML. Zero JavaScript when not needed.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">📝</div>
-        <h3 class="text-lg font-semibold mb-2">MDX Content</h3>
-        <p class="text-sm text-text-muted">Write Markdown with embedded Astro components.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">🎨</div>
-        <h3 class="text-lg font-semibold mb-2">Dark Mode</h3>
-        <p class="text-sm text-text-muted">Automatic dark mode with CSS variables and Tailwind.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">🔍</div>
-        <h3 class="text-lg font-semibold mb-2">Full-Text Search</h3>
-        <p class="text-sm text-text-muted">Integrated search with Pagefind — client-side and fast.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">📦</div>
-        <h3 class="text-lg font-semibold mb-2">Monorepo</h3>
-        <p class="text-sm text-text-muted">Shared packages for UI, styles, and content models.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">🎓</div>
-        <h3 class="text-lg font-semibold mb-2">Courses &amp; Quizzes</h3>
-        <p class="text-sm text-text-muted">Interactive learning paths with progress tracking.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">🌍</div>
-        <h3 class="text-lg font-semibold mb-2">i18n Ready</h3>
-        <p class="text-sm text-text-muted">Locale routing and UI translations built in.</p>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl mb-4">♿</div>
-        <h3 class="text-lg font-semibold mb-2">Accessibility</h3>
-        <p class="text-sm text-text-muted">Adjustable font size, keyboard navigation, ARIA labels.</p>
-      </div>
+    <div class="mx-auto max-w-2xl text-center mb-14">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+        Built for Real Projects
+      </p>
+      <h2 class="text-3xl font-bold tracking-tight text-text mb-3">
+        Everything wired up out of the box
+      </h2>
+      <p class="text-text-muted">
+        Skip weeks of boilerplate. Start with an opinionated, battle-tested foundation that stays
+        fast as your content grows.
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
+      {
+        features.map((feature) => (
+          <div class="rounded-xl border border-border bg-surface p-6 transition-all hover:border-primary/35 hover:shadow-md">
+            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={feature.icon} />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-text mb-2">{feature.title}</h3>
+            <p class="text-sm leading-relaxed text-text-muted">{feature.description}</p>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>

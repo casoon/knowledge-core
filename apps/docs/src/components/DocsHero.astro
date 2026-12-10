@@ -1,85 +1,115 @@
 ---
 ---
 
-<section class="relative overflow-hidden bg-white py-24 dark:bg-slate-950">
-  <div class="hero-grid pointer-events-none absolute inset-0 opacity-[0.06] dark:opacity-[0.04]">
+<section class="relative overflow-hidden bg-surface py-20 sm:py-28">
+  <div class="hero-grid pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.06]">
+  </div>
+  <div class="hero-glow pointer-events-none absolute inset-x-0 -top-24 mx-auto h-96 max-w-3xl">
   </div>
 
-  <div class="relative mx-auto max-w-4xl px-6 text-center">
+  <div class="relative mx-auto max-w-5xl px-6 text-center">
     <div
-      class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-900"
+      class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-alt/90 px-3.5 py-1.5 shadow-sm backdrop-blur-sm"
     >
-      <span
-        class="hero-status-dot h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
-      ></span>
-      <div class="h-4 overflow-hidden text-xs font-mono text-slate-600 dark:text-slate-300">
+      <span class="hero-status-dot h-2 w-2 rounded-full bg-success"></span>
+      <div class="h-4 overflow-hidden text-xs font-mono text-text-muted">
         <ul
           class="ws-hero-cycle m-0 list-none p-0 leading-4"
           aria-live="polite"
-          aria-label="Template features"
+          aria-label="Template highlights"
         >
-          <li>◈&nbsp; Astro v7 + MDX + Tailwind v4</li>
-          <li>◓&nbsp; Docs &amp; Courses in one monorepo</li>
-          <li>✽&nbsp; Type-safe content with Zod</li>
+          <li>Astro 7 + MDX + Tailwind CSS 4</li>
+          <li>Docs, Courses &amp; RAG Chat in one monorepo</li>
+          <li>Structured Data, Site Files &amp; Post-Build Audit</li>
         </ul>
       </div>
     </div>
 
     <h1
-      class="mt-8 text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+      class="mt-8 text-balance text-4xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl"
     >
-      Knowledge Core
+      Ship Documentation &amp; Courses
+      <span class="block text-primary mt-1">from One Clean Monorepo</span>
     </h1>
-    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-      A modern monorepo template for documentation and course platforms. Built with Astro,
-      MDX, and Tailwind CSS.
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-text-muted">
+      Knowledge Core is a production-ready Astro 7 template with shared UI components, type-safe
+      Zod content schemas, automated JSON-LD &amp; SEO audits, and an optional Cloudflare RAG
+      assistant.
     </p>
 
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a
-        href="/docs/getting-started/installation/"
-        class="rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
-      >
-        Get started
+      <a href="/docs/getting-started/installation/" class="btn btn-primary px-6 py-3">
+        Get Started
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
       </a>
-      <a
-        href="/docs/"
-        class="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white"
-      >
-        View docs
+      <a href="/docs/" class="btn btn-secondary px-6 py-3">
+        Browse Documentation
       </a>
     </div>
 
-    <div class="mt-16 grid gap-4 text-left sm:grid-cols-3">
+    <div
+      class="mx-auto mt-8 max-w-xl rounded-xl border border-border bg-surface-alt/80 px-4 py-3 text-left font-mono text-xs sm:text-sm text-text-muted shadow-sm backdrop-blur-sm"
+    >
+      <span class="select-none text-primary font-semibold mr-2">$</span>
+      <code class="text-text">git clone https://github.com/casoon/knowledge-core.git &amp;&amp; pnpm install &amp;&amp; pnpm dev</code>
+    </div>
+
+    <div class="mt-14 grid gap-4 text-left sm:grid-cols-3">
       <a
         href="/docs/getting-started/installation/"
-        class="group rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-600 dark:hover:bg-slate-900"
+        class="group rounded-xl border border-border bg-surface-alt/70 p-5 transition-all hover:border-primary/40 hover:bg-surface hover:shadow-md"
       >
-        <div class="mb-3 text-2xl">🚀</div>
-        <p class="mb-1 text-sm font-semibold text-slate-700 transition-colors group-hover:text-slate-900 dark:text-slate-200 dark:group-hover:text-white">
+        <div
+          class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <p class="mb-1 text-sm font-semibold text-text transition-colors group-hover:text-primary">
           Quick Start
         </p>
-        <p class="text-xs text-slate-500">Installation and first steps in minutes.</p>
+        <p class="text-xs leading-relaxed text-text-muted">
+          Clone, install with pnpm workspaces, and run locally in under two minutes.
+        </p>
       </a>
       <a
         href="/docs/getting-started/structure/"
-        class="group rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-600 dark:hover:bg-slate-900"
+        class="group rounded-xl border border-border bg-surface-alt/70 p-5 transition-all hover:border-primary/40 hover:bg-surface hover:shadow-md"
       >
-        <div class="mb-3 text-2xl">📁</div>
-        <p class="mb-1 text-sm font-semibold text-slate-700 transition-colors group-hover:text-slate-900 dark:text-slate-200 dark:group-hover:text-white">
-          Project Structure
+        <div
+          class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+        </div>
+        <p class="mb-1 text-sm font-semibold text-text transition-colors group-hover:text-primary">
+          Monorepo Architecture
         </p>
-        <p class="text-xs text-slate-500">Monorepo layout and package organization.</p>
+        <p class="text-xs leading-relaxed text-text-muted">
+          Clean separation of apps and shared packages for UI, styles, schemas, and i18n.
+        </p>
       </a>
       <a
         href="/docs/components/overview/"
-        class="group rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-600 dark:hover:bg-slate-900"
+        class="group rounded-xl border border-border bg-surface-alt/70 p-5 transition-all hover:border-primary/40 hover:bg-surface hover:shadow-md"
       >
-        <div class="mb-3 text-2xl">🧩</div>
-        <p class="mb-1 text-sm font-semibold text-slate-700 transition-colors group-hover:text-slate-900 dark:text-slate-200 dark:group-hover:text-white">
-          Components
+        <div
+          class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+          </svg>
+        </div>
+        <p class="mb-1 text-sm font-semibold text-text transition-colors group-hover:text-primary">
+          Component Library
         </p>
-        <p class="text-xs text-slate-500">All UI components with examples and API docs.</p>
+        <p class="text-xs leading-relaxed text-text-muted">
+          Callouts, tabs, code blocks, quizzes, exercises, and progress tracking ready to use.
+        </p>
       </a>
     </div>
   </div>
@@ -87,17 +117,21 @@
 
 <style>
   .hero-status-dot {
-    box-shadow: 0 0 6px 2px oklch(79.2% 0.209 151.711 / 0.5);
+    box-shadow: 0 0 8px 2px color-mix(in oklab, var(--color-success) 45%, transparent);
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--color-primary) 16%, transparent) 0%,
+      transparent 70%
+    );
   }
 
   .hero-grid {
-    background-image: linear-gradient(to right, oklch(0% 0 0 / 1) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(0% 0 0 / 1) 1px, transparent 1px);
+    background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-text) 1px, transparent 1px);
     background-size: 40px 40px;
-  }
-  :global(.dark) .hero-grid {
-    background-image: linear-gradient(to right, #fff 1px, transparent 1px),
-      linear-gradient(to bottom, #fff 1px, transparent 1px);
   }
 
   @keyframes ws-cycle {

@@ -10,6 +10,7 @@ import {
 import '@knowledge-core/styles/global.css';
 import '@knowledge-core/styles/prose.css';
 import { getCollection } from 'astro:content';
+import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
 import { getTranslations, locales, switchLocalePath } from '@knowledge-core/shared/i18n';
 import DocsSidebar from '../components/DocsSidebar.astro';
 
@@ -50,10 +51,29 @@ const nextLink = resolvePrevNext(frontmatter.next);
 ---
 
 <AppShell
-  title={`${frontmatter.title} | Dokumentation`}
+  title={`${frontmatter.title} | Knowledge Core Docs`}
   description={frontmatter.description}
 >
-  <NavBar logo="Docs" logoHref="/" links={[]} langs={langs} />
+  <AutoBreadcrumbSchema
+    slot="head"
+    homeLabel="Home"
+    labels={{
+      docs: 'Documentation',
+      'getting-started': 'Getting Started',
+      components: 'Components',
+      guides: 'Guides',
+    }}
+  />
+  <NavBar
+    logo="Knowledge Core"
+    logoHref="/"
+    links={[
+      { text: 'Docs', href: '/docs/', active: pathname.startsWith('/docs/') },
+      { text: 'Components', href: '/docs/components/overview/', active: pathname.startsWith('/docs/components/') },
+      { text: 'AI Chat', href: '/docs/guides/ai-chat/', active: pathname.startsWith('/docs/guides/ai-chat/') },
+    ]}
+    langs={langs}
+  />
 
   <SidebarLayout hasSidebar={true} hasTableOfContents={headings.filter(h => h.depth <= 3).length > 0}>
     <DocsSidebar

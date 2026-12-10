@@ -151,12 +151,12 @@ knowledge-core/
 │   ├── ui/                # Shared UI components (incl. ChatWidget)
 │   ├── styles/            # Tailwind v4 + design tokens
 │   ├── content-model/     # Zod v4 content schemas
-│   └── config/            # Shared configs (TypeScript, Biome)
+│   ├── config/            # Shared configs (TypeScript, Biome)
+│   └── shared/            # Shared i18n dictionaries and helpers
 │
 ├── scripts/
 │   └── ingest-content.ts  # Chunks & embeds docs/lessons → Vectorize
 │
-├── shared/                # Shared i18n dictionaries and helpers
 ├── .env.example           # Environment variable template
 ├── package.json           # Root package
 └── pnpm-workspace.yaml

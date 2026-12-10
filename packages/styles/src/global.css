@@ -3,39 +3,37 @@
 
 /* Scan monorepo packages for Tailwind classes (excluded by default via .gitignore/node_modules) */
 @source "../../ui/src";
-@source "../../../shared/src";
 @source "../../../apps/docs/src";
 @source "../../../apps/courses/src";
 
 /*
-  Register design tokens as Tailwind theme variables.
-  Light mode defaults — dark mode overrides happen via .dark class
-  in tokens.css (unlayered), which wins over @layer theme.
+  Single source of truth for light-mode design tokens (emitted on :root by Tailwind v4).
+  Dark-mode overrides live in tokens.css under .dark (unlayered), winning over @layer theme.
 */
 @theme {
   /* Colors */
-  --color-primary: hsl(245 90% 60%);
-  --color-primary-hover: hsl(245 90% 50%);
-  --color-secondary: hsl(210 20% 98%);
+  --color-primary: hsl(245 82% 58%);
+  --color-primary-hover: hsl(245 82% 50%);
+  --color-secondary: hsl(220 20% 96%);
   --color-surface: hsl(0 0% 100%);
-  --color-surface-alt: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 85%);
-  --color-text: hsl(0 0% 13%);
-  --color-text-muted: hsl(0 0% 40%);
-  --color-success: hsl(142 76% 36%);
-  --color-success-bg: hsl(142 76% 95%);
-  --color-warning: hsl(38 92% 50%);
-  --color-warning-bg: hsl(38 92% 95%);
-  --color-error: hsl(0 84% 60%);
-  --color-error-bg: hsl(0 84% 95%);
-  --color-info: hsl(211 100% 50%);
-  --color-info-bg: hsl(211 100% 95%);
+  --color-surface-alt: hsl(220 20% 98%);
+  --color-border: hsl(220 15% 88%);
+  --color-text: hsl(222 28% 12%);
+  --color-text-muted: hsl(215 16% 42%);
+  --color-success: hsl(142 72% 35%);
+  --color-success-bg: hsl(142 72% 95%);
+  --color-warning: hsl(38 92% 46%);
+  --color-warning-bg: hsl(38 92% 94%);
+  --color-error: hsl(0 80% 56%);
+  --color-error-bg: hsl(0 80% 95%);
+  --color-info: hsl(211 95% 48%);
+  --color-info-bg: hsl(211 95% 95%);
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.05);
+  --shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.1), 0 8px 10px -6px rgb(15 23 42 / 0.05);
 
   /* Border Radius */
   --radius-sm: 0.25rem;
@@ -62,6 +60,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-surface-alt);
   }
 
   body {
@@ -72,36 +72,42 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Focus styles */
+  /* Focus styles (theme-aware offset ring) */
   *:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 2px var(--color-primary),
-      0 0 0 4px white;
+      0 0 0 2px var(--color-surface),
+      0 0 0 4px var(--color-primary);
   }
 
   /* Selection */
   ::selection {
-    background-color: hsl(245 90% 60% / 0.2);
+    background-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 0.5rem;
-    height: 0.5rem;
-  }
+  /* Legacy scrollbar fallback for browsers without scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    html {
+      scrollbar-width: auto;
+    }
 
-  ::-webkit-scrollbar-track {
-    background-color: var(--color-surface-alt);
-  }
+    ::-webkit-scrollbar {
+      width: 0.5rem;
+      height: 0.5rem;
+    }
 
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--color-border);
-    border-radius: 9999px;
-  }
+    ::-webkit-scrollbar-track {
+      background-color: var(--color-surface-alt);
+    }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-text-muted);
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--color-border);
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-text-muted);
+    }
   }
 }
 
@@ -136,17 +142,17 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: var(--radius-lg);
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1.15rem;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     transition: all var(--transition-fast);
   }
 
   .btn:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 2px var(--color-primary),
-      0 0 0 4px white;
+      0 0 0 2px var(--color-surface),
+      0 0 0 4px var(--color-primary);
   }
 
   .btn:disabled {
@@ -157,10 +163,12 @@
   .btn-primary {
     background-color: var(--color-primary);
     color: white;
+    box-shadow: var(--shadow-sm);
   }
 
   .btn-primary:hover {
     background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-md);
   }
 
   .btn-secondary {
@@ -171,6 +179,7 @@
 
   .btn-secondary:hover {
     background-color: var(--color-surface-alt);
+    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
   }
 
   .btn-ghost:hover {
@@ -184,11 +193,12 @@
 
   .btn-outline:hover {
     background-color: var(--color-surface-alt);
+    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
   }
 
   /* Card */
   .card {
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     border: 1px solid var(--color-border);
     background-color: var(--color-surface);
     padding: 1rem;
@@ -227,13 +237,13 @@
     display: inline-flex;
     align-items: center;
     border-radius: var(--radius-md);
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 500;
   }
 
   .badge-primary {
-    background-color: hsl(245 90% 60% / 0.1);
+    background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
     color: var(--color-primary);
   }
 

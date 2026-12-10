@@ -2,6 +2,7 @@ import mdx from '@astrojs/mdx';
 import postAudit from '@casoon/astro-post-audit';
 import siteFiles from '@casoon/astro-site-files';
 import speedMeasure from '@casoon/astro-speed-measure';
+import structuredData from '@casoon/astro-structured-data';
 import { shikiStyleToClass } from '@knowledge-core/styles/shiki.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
@@ -12,6 +13,13 @@ export default defineConfig({
 
   integrations: [
     mdx(),
+    structuredData({
+      useGraph: true,
+      generateMeta: true,
+      siteName: 'Knowledge Core Documentation',
+      locale: 'en_US',
+      warnOnMissingRecommended: false,
+    }),
     siteFiles({
       // KI-Suche, Nutzerabrufe, Training und Archive erlaubt; gesperrt sind nur KI-Scraper
       // ohne veröffentlichte Crawler-Regeln.
@@ -19,6 +27,7 @@ export default defineConfig({
         preset: 'openToAi',
         groups: { unknownAi: 'disallow' },
       },
+      sitemap: {},
       llms: {
         title: 'Knowledge Core – Documentation',
         description:
@@ -36,22 +45,17 @@ export default defineConfig({
           },
         ],
       },
+      humans: {
+        team: [{ name: 'CASOON', role: 'Maintainer', site: 'https://www.casoon.de' }],
+        technology: ['Astro 7', 'MDX', 'Tailwind CSS 4', 'TypeScript'],
+      },
     }),
     speedMeasure(),
     postAudit({
+      preset: 'standard',
+      mode: process.env.POST_AUDIT_FAST === '1' ? 'fast' : 'full',
       rules: {
         filters: { exclude: ['404.html', 'de/**'] },
-        canonical: { self_reference: true },
-        headings: { no_skip: true },
-        html_basics: { meta_description_required: true },
-        opengraph: {
-          require_og_title: true,
-          require_og_description: true,
-          require_og_image: true,
-        },
-        a11y: { require_skip_link: true },
-        links: { check_fragments: true },
-        sitemap: { require: true },
       },
     }),
   ],

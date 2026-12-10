@@ -45,7 +45,7 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
   <div class="lesson-nav-panel">
     <div class="lesson-nav-header">
       <a
-        href={`/courses/${courseSlug}`}
+        href={`/courses/${courseSlug}/`}
         class="course-title"
         title="Go to course overview"
       >
@@ -76,7 +76,7 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
                 return (
                   <li>
                     <a
-                      href={`/courses/${courseSlug}/${lesson.id}`}
+                      href={`/courses/${courseSlug}/${lesson.id}/`}
                       class:list={[
                         "lesson-link",
                         { active: isActive },
