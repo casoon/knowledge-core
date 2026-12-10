@@ -5,6 +5,8 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
 ### Breaking
 
 - **Packages:** `shared/` moved to `packages/shared`; the package name `@knowledge-core/shared` is unchanged, but forks that reference the old path must update their workspace configuration.
@@ -13,6 +15,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 - **SEO:** both apps emit structured data through `@casoon/astro-structured-data` and generate `sitemap.xml` through `@casoon/astro-site-files`.
 - **Pages:** a `404.html` for the docs and the courses app.
+- **Project site:** a German start page at `/de/` with a language switch.
 
 ### Changed
 
