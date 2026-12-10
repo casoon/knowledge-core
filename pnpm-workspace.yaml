@@ -7,13 +7,13 @@ onlyBuiltDependencies:
 
 catalog:
   # Astro v7
-  astro: ^7.4.14
+  astro: ^7.5.0
   '@astrojs/check': ^0.9.12
-  '@astrojs/mdx': ^8.1.6
-  '@casoon/astro-post-audit': ^0.13.1
+  '@astrojs/mdx': ^8.2.0
+  '@casoon/astro-post-audit': ^0.14.0
   '@casoon/astro-site-files': ^0.9.1
   '@casoon/astro-speed-measure': ^0.4.1
-  '@casoon/astro-structured-data': ^2.10.0
+  '@casoon/astro-structured-data': ^2.11.0
 
   # Tailwind v4
   tailwindcss: ^4.3.5

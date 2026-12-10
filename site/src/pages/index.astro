@@ -85,8 +85,8 @@ const latestRelease = config.changelog
         body: 'The docs site and the course site share their components and design tokens. Change a button or a colour once and both sites follow.',
       },
       {
-        title: 'Mistakes caught before they go live',
-        body: 'Every page and lesson is checked against a schema when the site builds. A missing title or an unknown course level stops the build instead of shipping a broken page.',
+        title: 'SEO & quality checked on every build',
+        body: 'Zod validates every MDX file, @casoon/astro-structured-data generates JSON-LD and meta tags, @casoon/astro-site-files writes robots.txt, sitemap.xml and llms.txt, and @casoon/astro-post-audit checks links and accessibility offline.',
       },
     ]}
   />
@@ -186,7 +186,7 @@ const latestRelease = config.changelog
       },
       {
         q: 'Where do I change colors, fonts, or other design tokens?',
-        a: 'In packages/styles/src/tokens.css for token values and packages/styles/src/global.css for the Tailwind v4 theme — both apps pick up the change since they share the same styles package.',
+        a: 'In packages/styles/src/global.css (@theme) for light-mode defaults and packages/styles/src/tokens.css (.dark) for dark-mode overrides — both apps pick up the change since they share the same styles package.',
       },
     ]}
   />

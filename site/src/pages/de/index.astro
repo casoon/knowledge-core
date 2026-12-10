@@ -85,8 +85,8 @@ const latestRelease = config.changelog
         body: 'Docs-Seite und Kursseite teilen Komponenten und Design-Tokens. Ein Button oder eine Farbe wird einmal geändert, beide Seiten folgen.',
       },
       {
-        title: 'Fehler vor dem Livegang abgefangen',
-        body: 'Jede Seite und jede Lektion wird beim Build gegen ein Schema geprüft. Ein fehlender Titel oder eine unbekannte Kursstufe stoppt den Build, statt eine kaputte Seite auszuliefern.',
+        title: 'SEO & Qualität bei jedem Build geprüft',
+        body: 'Zod prüft jede MDX-Datei, @casoon/astro-structured-data erzeugt JSON-LD und Meta-Tags, @casoon/astro-site-files schreibt robots.txt, sitemap.xml und llms.txt, und @casoon/astro-post-audit prüft Links und Barrierefreiheit offline.',
       },
     ]}
   />
@@ -190,7 +190,7 @@ const latestRelease = config.changelog
       },
       {
         q: 'Wo ändere ich Farben, Schriften und andere Design-Tokens?',
-        a: 'Die Werte stehen in packages/styles/src/tokens.css, das Tailwind-v4-Theme in packages/styles/src/global.css. Beide Apps nutzen dasselbe Styles-Paket und übernehmen die Änderung.',
+        a: 'Die Light-Mode-Standardwerte stehen im @theme-Block von packages/styles/src/global.css, die Dark-Mode-Overrides (.dark) in packages/styles/src/tokens.css. Beide Apps nutzen dasselbe Styles-Paket und übernehmen die Änderung.',
       },
     ]}
   />

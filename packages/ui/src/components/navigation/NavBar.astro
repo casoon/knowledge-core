@@ -84,6 +84,7 @@ const {
           links.map((link) => (
             <a
               href={link.href}
+              aria-current={link.active ? 'page' : undefined}
               class:list={[
                 "text-sm font-medium transition-colors",
                 link.active
@@ -162,6 +163,7 @@ const {
           links.map((link) => (
             <a
               href={link.href}
+              aria-current={link.active ? 'page' : undefined}
               class:list={[
                 "block py-2 text-sm font-medium transition-colors",
                 link.active

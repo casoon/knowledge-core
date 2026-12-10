@@ -69,6 +69,13 @@ const levelColors = {
 
   <main id="main-content" class="flex-1 mt-16">
     <section class="container-custom py-12">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="text-sm text-text-muted mb-6">
+        <a href="/courses/" class="hover:text-primary">Courses</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-text" aria-current="page">{course.data.title}</span>
+      </nav>
+
       <!-- Course Header -->
       <div class="mb-12">
         <div class="mb-4">
@@ -143,12 +150,12 @@ const levelColors = {
               {Object.keys(lessonsByModule).map((module, index) => (
                 <details open={index === 0 || undefined} class="group card p-0 overflow-hidden">
                   <summary class="flex cursor-pointer items-center justify-between px-6 py-4 list-none [&::-webkit-details-marker]:hidden">
-                    <div class="flex items-center gap-3">
-                      <h3 class="text-base font-semibold text-text">{module}</h3>
+                    <span class="flex items-center gap-3">
+                      <span class="text-base font-semibold text-text">{module}</span>
                       <span class="text-xs text-text-muted">
                         {lessonsByModule[module].length} {lessonsByModule[module].length === 1 ? 'lesson' : 'lessons'}
                       </span>
-                    </div>
+                    </span>
                     <svg
                       class="w-4 h-4 text-text-muted transition-transform duration-200 group-open:rotate-180 flex-shrink-0"
                       fill="none"

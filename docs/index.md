@@ -21,8 +21,12 @@ The template's own sites run at [kc-docs.casoon.dev](https://kc-docs.casoon.dev)
 | `packages/styles`       | Tailwind CSS 4 setup and design tokens                                |
 | `packages/content-model`| Zod schemas for docs, courses, lessons and the sidebar                |
 | `packages/config`       | Shared TypeScript and Biome configuration                             |
-| `shared`                | i18n dictionaries and helpers                                         |
+| `packages/shared`       | i18n dictionaries and helpers                                         |
 | `scripts`               | `ingest-content.ts` (content → Vectorize) and `update-badges.sh`      |
+
+Both sites ship with built-in structured data (`@casoon/astro-structured-data`), generated site
+files (`robots.txt`, `sitemap.xml`, `llms.txt`, `humans.txt` via `@casoon/astro-site-files`), and an
+offline post-build quality audit (`@casoon/astro-post-audit`).
 
 ## What it leaves to you
 
