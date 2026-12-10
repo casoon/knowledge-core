@@ -13,7 +13,7 @@ export default defineConfig({
         'Monorepo template for documentation and course platforms: Astro 7, MDX, Tailwind CSS 4 and an optional RAG chat assistant on Cloudflare.',
       tagline: 'Template for docs and course platforms',
       repo: 'casoon/knowledge-core',
-      version: '0.3.1',
+      version: '0.4.0',
       license: 'MIT',
       docsGroups: {
         'getting-started': 'Getting started',

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "type": "flow",
+  "title": "So funktioniert Knowledge Core",
+  "description": "Seiten und Lektionen werden als MDX geschrieben. Beim Build prüft jede Datei gegen die Zod-Schemas in packages/content-model, und beide Apps beziehen Komponenten und Design-Tokens aus packages/ui und packages/styles. Die Docs-App und die Kurs-App werden jeweils zu statischen Dateien für beliebiges Static Hosting gebaut. Optional indexiert pnpm run ingest denselben Inhalt in Cloudflare Vectorize für den KI-Assistenten.",
+  "source": "apps/docs, apps/courses, apps/chat-worker, packages/*, scripts/ingest-content.ts",
+  "width": 1100,
+  "height": 320,
+  "flow": {
+    "nodes": [
+      {
+        "id": "content",
+        "label": "Ihr Inhalt",
+        "sublabel": "MDX-Seiten und -Lektionen",
+        "kind": "start"
+      },
+      {
+        "id": "schemas",
+        "label": "Beim Build geprüft",
+        "sublabel": "Zod-Schemas"
+      },
+      {
+        "id": "shared",
+        "label": "Geteilte Komponenten",
+        "sublabel": "packages/ui, styles"
+      },
+      {
+        "id": "docs",
+        "label": "Docs-Seite",
+        "sublabel": "apps/docs"
+      },
+      {
+        "id": "courses",
+        "label": "Kursseite",
+        "sublabel": "apps/courses"
+      },
+      {
+        "id": "host",
+        "label": "Statische Dateien",
+        "sublabel": "beliebiges Static Hosting",
+        "kind": "end"
+      },
+      {
+        "id": "chat",
+        "label": "KI-Assistent",
+        "sublabel": "Vectorize, Workers AI",
+        "kind": "external"
+      }
+    ],
+    "edges": [
+      {
+        "from": "content",
+        "to": "schemas"
+      },
+      {
+        "from": "schemas",
+        "to": "docs"
+      },
+      {
+        "from": "schemas",
+        "to": "courses"
+      },
+      {
+        "from": "shared",
+        "to": "docs"
+      },
+      {
+        "from": "shared",
+        "to": "courses"
+      },
+      {
+        "from": "docs",
+        "to": "host",
+        "label": "Build"
+      },
+      {
+        "from": "courses",
+        "to": "host",
+        "label": "Build"
+      },
+      {
+        "from": "content",
+        "to": "chat",
+        "label": "Ingest",
+        "dash": "dashed"
+      }
+    ],
+    "mainPath": ["content", "schemas", "docs", "host"],
+    "orientation": "landscape"
+  }
+}

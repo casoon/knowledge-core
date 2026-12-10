@@ -18,11 +18,14 @@ import Base from '@casoon/pages-theme/layouts/Base.astro';
 import { parseChangelog } from '@casoon/pages-theme/lib/changelog';
 import { url } from '@casoon/pages-theme/url';
 import Diagram from '../components/Diagram.astro';
+import { cloneCommand, run, stats } from '../start-page';
 
 // Screenshots of the template's own live sites (kc-docs.casoon.dev, kc-courses.casoon.dev),
 // captured with Playwright at 1280 × 800 and stored as WebP in site/public/screens/.
-const run = `pnpm install
-pnpm dev   # docs :4321, courses :4322, chat :8787`;
+const alternates = [
+  { lang: 'en' as const, href: url('') },
+  { lang: 'de' as const, href: url('de/') },
+];
 
 // Skip "Unreleased": it has no version to show as "New in v…" yet.
 const latestRelease = config.changelog
@@ -32,7 +35,7 @@ const latestRelease = config.changelog
   : undefined;
 ---
 
-<Base>
+<Base alternates={alternates}>
   <Hero
     title="Docs and courses from one monorepo."
     lead="Knowledge Core is a starting point for teams who publish documentation, training or a knowledge base: a docs site and a course platform with quizzes and progress, built from the same components and written in MDX. Optionally, an AI assistant answers visitor questions from your own content."
@@ -41,13 +44,13 @@ const latestRelease = config.changelog
       commands={[
         {
           label: 'git',
-          command: 'git clone https://github.com/casoon/knowledge-core.git',
+          command: cloneCommand,
         },
       ]}
     />
     <Badges>
       <Badge>Free · MIT</Badge>
-      <Badge>v0.3.1</Badge>
+      <Badge>v{config.version}</Badge>
       <Badge>Astro 7</Badge>
       <Badge>English · German</Badge>
     </Badges>
@@ -121,10 +124,10 @@ const latestRelease = config.changelog
 
   <Facts
     items={[
-      { value: '2', label: 'sites: documentation and courses' },
-      { value: '25', label: 'shared Astro components for both' },
-      { value: '2', label: 'languages out of the box, English and German' },
-      { value: '67', label: 'tests for schemas, i18n and the chat worker' },
+      { value: stats.sites, label: 'sites: documentation and courses' },
+      { value: stats.components, label: 'shared Astro components for both' },
+      { value: stats.languages, label: 'languages out of the box, English and German' },
+      { value: stats.tests, label: 'tests for schemas, i18n and the chat worker' },
     ]}
   />
 

@@ -1,0 +1,261 @@
+---
+import { readFile } from 'node:fs/promises';
+import config from 'virtual:casoon-pages/config';
+import {
+  Badge,
+  Badges,
+  Button,
+  CodeBlock,
+  Facts,
+  Faq,
+  Features,
+  Hero,
+  Install,
+  Quickstart,
+  ReleaseHighlights,
+} from '@casoon/pages-theme/components';
+import Base from '@casoon/pages-theme/layouts/Base.astro';
+import { parseChangelog } from '@casoon/pages-theme/lib/changelog';
+import { url } from '@casoon/pages-theme/url';
+import Diagram from '../../components/Diagram.astro';
+import { cloneCommand, run, stats } from '../../start-page';
+
+const alternates = [
+  { lang: 'en' as const, href: url('') },
+  { lang: 'de' as const, href: url('de/') },
+];
+
+// Der Changelog ist englisch; „Unreleased“ hat noch keine Version.
+const latestRelease = config.changelog
+  ? parseChangelog(await readFile(config.changelog, 'utf8')).find(
+      (r) => r.version.toLowerCase() !== 'unreleased'
+    )
+  : undefined;
+---
+
+<Base
+  lang="de"
+  alternates={alternates}
+  title="Vorlage für Dokumentation und Kursplattformen"
+  description="Monorepo-Vorlage für Dokumentation und Kursplattformen: Astro 7, MDX, Tailwind CSS 4 und ein optionaler KI-Assistent auf Cloudflare."
+>
+  <Hero
+    lang="de"
+    title="Docs und Kurse aus einem Monorepo."
+    lead="Knowledge Core ist ein Ausgangspunkt für Teams, die Dokumentation, Schulungen oder eine Wissensdatenbank veröffentlichen: eine Docs-Seite und eine Kursplattform mit Quiz und Fortschritt, gebaut aus denselben Komponenten und geschrieben in MDX. Optional beantwortet ein KI-Assistent Fragen der Besucher aus den eigenen Inhalten."
+  >
+    <Install
+      label="Installation"
+      commands={[{ label: 'git', command: cloneCommand }]}
+    />
+    <Badges>
+      <Badge>Frei · MIT</Badge>
+      <Badge>v{config.version}</Badge>
+      <Badge>Astro 7</Badge>
+      <Badge>Englisch · Deutsch</Badge>
+    </Badges>
+    <p class="actions">
+      <Button href={url('docs/')}>Doku lesen (englisch)</Button>
+      <Button href="https://kc-docs.casoon.dev/" variant="secondary">Live-Demo Docs</Button>
+      <Button href="https://kc-courses.casoon.dev/" variant="secondary">Live-Demo Kurse</Button>
+    </p>
+    <img
+      slot="output"
+      class="shot"
+      src={url('screens/docs-page.webp')}
+      width="1280"
+      height="800"
+      alt="Die Live-Demo kc-docs.casoon.dev: die Seite „Installation“ mit Seitenleiste für Getting started, Guides und Components links, einem Hinweiskasten im Text, einer Gliederung „On this page“ rechts sowie Suche, Quiz, Sprache und Dunkelmodus in der Kopfzeile."
+    />
+  </Hero>
+
+  <Features
+    heading="Für wen"
+    items={[
+      {
+        title: 'Teams, die ein Produkt dokumentieren',
+        body: 'Guides, Referenzen und Anleitungen in MDX, mit konfigurierbarer Seitenleiste, Suche, Gliederung je Seite und englischen und deutschen Fassungen.',
+      },
+      {
+        title: 'Teams, die Menschen schulen',
+        body: 'Kurse aus Modulen und Lektionen mit Quiz, Übungen und Hinweisen. Der Fortschritt bleibt im Browser der Lernenden, es gibt also weder Konto noch Backend zu betreiben.',
+      },
+      {
+        title: 'Beides an einem Ort',
+        body: 'Docs-Seite und Kursseite teilen Komponenten und Design-Tokens. Ein Button oder eine Farbe wird einmal geändert, beide Seiten folgen.',
+      },
+      {
+        title: 'Fehler vor dem Livegang abgefangen',
+        body: 'Jede Seite und jede Lektion wird beim Build gegen ein Schema geprüft. Ein fehlender Titel oder eine unbekannte Kursstufe stoppt den Build, statt eine kaputte Seite auszuliefern.',
+      },
+    ]}
+  />
+
+  <section class="screens" aria-labelledby="screens-heading">
+    <h2 id="screens-heading">Die Kursplattform</h2>
+    <p class="intro">
+      Beide Screenshots stammen aus der Live-Demo auf{' '}
+      <a href="https://kc-courses.casoon.dev/">kc-courses.casoon.dev</a>, gebaut aus dem Beispielkurs,
+      der in der Vorlage enthalten ist.
+    </p>
+    <div class="grid">
+      <figure>
+        <img
+          src={url('screens/courses-course.webp')}
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Kursseite „Getting Started with Knowledge Core“: Stufe „beginner“, Dauer, Tags, ein Fortschrittsbalken bei 0 von 5 Lektionen, eine Schaltfläche „Start Course“ und der Kursinhalt in den Modulen AI Features, Introduction und Practice."
+        />
+        <figcaption>Ein Kurs mit Modulen, Lektionen und dem Fortschritt der Lernenden.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src={url('screens/courses-quiz.webp')}
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Quiz in einer Lektion nach der Auswertung: Frage 3 als richtig markiert mit Erklärung, Frage 4 als falsch markiert mit der richtigen Antwort „In the packages/ui package“ und kurzer Erklärung, dazu das Ergebnis „3 of 4 correct (75%)“ neben der Schaltfläche „Try Again“."
+        />
+        <figcaption>Ein Quiz nach der Auswertung: Rückmeldung und Erklärung je Frage.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Facts
+    label="Kennzahlen"
+    items={[
+      { value: stats.sites, label: 'Seiten: Dokumentation und Kurse' },
+      { value: stats.components, label: 'geteilte Astro-Komponenten für beide' },
+      { value: stats.languages, label: 'Sprachen ab Werk, Englisch und Deutsch' },
+      { value: stats.tests, label: 'Tests für Schemas, i18n und den Chat-Worker' },
+    ]}
+  />
+
+  <section class="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">So funktioniert es</h2>
+    <div class="text">
+      <p>
+        Seiten und Lektionen werden als MDX-Dateien geschrieben. Beim Build wird jede Datei gegen
+        die Inhaltsschemas geprüft, und beide Apps beziehen ihr Aussehen aus den geteilten
+        Paketen. Das Ergebnis sind statische Dateien, die auf jedem Static Hosting laufen.
+      </p>
+      <p>
+        Der KI-Assistent ist optional. Ein Befehl indexiert denselben Inhalt in Cloudflare
+        Vectorize, und ein kleiner Cloudflare Worker beantwortet daraus Fragen in einem
+        Chatfenster auf beiden Seiten.
+      </p>
+    </div>
+    <Diagram name="how-it-works-de" format="svg" narrow={{ width: 600, height: 760 }} />
+    <div class="links">
+      <Button href={url('docs/getting-started/project-structure/')} variant="secondary">
+        Projektstruktur (englisch)
+      </Button>
+      <Button href={url('docs/guides/ai-chat/')} variant="secondary">KI-Assistent (englisch)</Button>
+    </div>
+  </section>
+
+  <Quickstart
+    lang="de"
+    lead="Repository aus der GitHub-Vorlage erzeugen oder klonen, einmal im Wurzelverzeichnis installieren, ein Befehl startet alles."
+    steps={[
+      'Node.js 22.12 oder neuer und pnpm 9 oder neuer installieren.',
+      'Die Vorlage auf GitHub verwenden oder das Repository mit der Zeile oben klonen.',
+      '<code>pnpm install</code> und <code>pnpm dev</code> ausführen, dann die Beispielseiten und den Beispielkurs durch eigene Inhalte ersetzen.',
+    ]}
+  >
+    <CodeBlock code={run} lang="sh" label="Start" />
+  </Quickstart>
+
+  {latestRelease && <ReleaseHighlights lang="de" release={latestRelease} />}
+
+  <Faq
+    lang="de"
+    items={[
+      {
+        q: 'Ist der KI-Assistent Pflicht?',
+        a: 'Nein. Er ist optional und standardmäßig aus. Die Aktivierung hat vier Schritte: einen Cloudflare-Vectorize-Index anlegen, die API-Zugangsdaten konfigurieren, die Inhalte einlesen und den Chat-Worker deployen.',
+      },
+      {
+        q: 'Was passiert, wenn ich die KI-Einrichtung überspringe?',
+        a: 'Docs- und Kursseite bauen und laufen normal. Das ChatWidget erscheint erst, wenn PUBLIC_CHAT_ENDPOINT in der Build-Umgebung gesetzt ist; ohne diese Variable bricht nichts, und es wird kein defektes Widget angezeigt.',
+      },
+      {
+        q: 'Werden Seiten und Lektionen vor dem Livegang geprüft?',
+        a: 'Ja. Jede MDX-Datei wird beim Build gegen Zod-Schemas geprüft. Ein fehlender Titel oder eine ungültige Kursstufe stoppt den Build, statt eine kaputte Seite auszuliefern.',
+      },
+      {
+        q: 'Kann ich die Vorlage ohne Kursplattform nur für Dokumentation nutzen?',
+        a: 'Ja. Docs und Kurse sind getrennte Apps im Monorepo (pnpm dev:docs, pnpm build:docs), die lediglich Komponenten und Design-Tokens teilen. Jede lässt sich allein betreiben oder deployen.',
+      },
+      {
+        q: 'Wo ändere ich Farben, Schriften und andere Design-Tokens?',
+        a: 'Die Werte stehen in packages/styles/src/tokens.css, das Tailwind-v4-Theme in packages/styles/src/global.css. Beide Apps nutzen dasselbe Styles-Paket und übernehmen die Änderung.',
+      },
+    ]}
+  />
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line, rgb(127 127 127 / 0.25));
+    border-radius: 10px;
+  }
+  .screens,
+  .how {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    color: var(--heading);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .intro {
+    margin: 0 0 24px;
+    font-size: 15.5px;
+  }
+  .intro a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 32px;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .text {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 0 48px;
+  }
+  .text p {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+</style>
