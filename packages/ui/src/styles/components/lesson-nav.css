@@ -164,7 +164,7 @@
   justify-content: center;
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .lesson-nav .lesson-link.completed .lesson-number {

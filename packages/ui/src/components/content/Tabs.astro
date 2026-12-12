@@ -28,6 +28,7 @@ const activeTab = defaultTab || tabs[0]?.value;
               : 'border-transparent text-text-muted hover:text-text',
           ]}
           data-tab-button={tab.value}
+          aria-controls={`tab-panel-${tab.value}`}
           aria-selected={tab.value === activeTab ? 'true' : 'false'}
         >
           {tab.label}

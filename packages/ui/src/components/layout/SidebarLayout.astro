@@ -10,7 +10,7 @@ const { hasSidebar = true, hasTableOfContents = false } = Astro.props;
 <div class="flex min-h-screen">
   {
     hasSidebar && (
-      <aside class="hidden lg:block w-64 flex-shrink-0 border-r border-border sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto mt-16">
+      <aside aria-label="Sidebar" class="hidden lg:block w-64 flex-shrink-0 border-r border-border sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto mt-16">
         <slot name="sidebar" />
       </aside>
     )
@@ -24,7 +24,7 @@ const { hasSidebar = true, hasTableOfContents = false } = Astro.props;
 
   {
     hasTableOfContents && (
-      <aside class="hidden xl:block w-64 flex-shrink-0 border-l border-border sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+      <aside aria-label="On this page" class="hidden xl:block w-64 flex-shrink-0 border-l border-border sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
         <slot name="toc" />
       </aside>
     )

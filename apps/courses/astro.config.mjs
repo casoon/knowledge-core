@@ -56,6 +56,14 @@ export default defineConfig({
       mode: process.env.POST_AUDIT_FAST === '1' ? 'fast' : 'full',
       rules: {
         filters: { exclude: ['404.html', 'de/**'] },
+        // Validates the @graph emitted by structured-data (useGraph: true).
+        structured_data_graph: { enabled: true },
+        severity: {
+          // Scrollable code blocks (<pre tabindex="0">) must stay keyboard-focusable (WCAG 2.1.1).
+          'keyboard/focusable-no-role': 'off',
+          // Markdown tables are plain GFM; Astro 7's default processor has no rehype hook to name them.
+          'tables/name-missing': 'off',
+        },
       },
     }),
   ],

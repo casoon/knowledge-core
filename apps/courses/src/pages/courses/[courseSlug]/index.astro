@@ -46,6 +46,7 @@ const levelColors = {
     slot="head"
     item={{
       '@type': 'Course',
+      '@id': `${siteOrigin}/courses/${course.data.slug}/#course`,
       name: course.data.title,
       description: course.data.description,
       url: `${siteOrigin}/courses/${course.data.slug}/`,

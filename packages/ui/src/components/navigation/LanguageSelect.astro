@@ -18,7 +18,7 @@ const { langs } = Astro.props;
     type="button"
     class="flex items-center gap-1.5 px-2 py-1.5 text-sm text-text-muted hover:text-text transition-colors rounded-md hover:bg-surface-alt"
     aria-label={`Select language: ${langs.find((l) => l.current)?.label ?? langs[0]?.label}`}
-    aria-haspopup="listbox"
+    aria-haspopup="true"
     aria-expanded="false"
     id="lang-select-btn"
   >
@@ -33,13 +33,12 @@ const { langs } = Astro.props;
   </button>
 
   <ul
-    role="listbox"
     aria-label="Select language"
     class="absolute right-0 top-full mt-1 min-w-[8rem] bg-surface border border-border rounded-lg shadow-md py-1 hidden z-dropdown"
     id="lang-select-menu"
   >
     {langs.map((lang) => (
-      <li role="option" aria-selected={lang.current}>
+      <li>
         <a
           href={lang.href}
           class:list={[
@@ -49,6 +48,7 @@ const { langs } = Astro.props;
               : 'text-text-muted hover:text-text hover:bg-surface-alt',
           ]}
           hreflang={lang.locale}
+          aria-current={lang.current ? "true" : undefined}
         >
           {lang.label}
         </a>

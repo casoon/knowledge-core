@@ -149,7 +149,7 @@ const lessonDescription =
                     rel="noopener noreferrer"
                     class="text-primary hover:underline flex items-center gap-2"
                   >
-                    <span>{resource.title}</span>
+                    <span>{resource.title}<span class="sr-only"> (opens in a new tab)</span></span>
                     <svg aria-hidden="true"
                       class="w-4 h-4"
                       fill="none"
@@ -179,6 +179,7 @@ const lessonDescription =
           prevLesson ? (
             <a
               href={`/courses/${courseSlug}/${prevLesson.id}/`}
+              aria-label={`${t('pagination.prev')}: ${prevLesson.data.title}`}
               class="btn btn-secondary flex items-center gap-2"
             >
               <svg aria-hidden="true"
@@ -212,6 +213,7 @@ const lessonDescription =
           nextLesson ? (
             <a
               href={`/courses/${courseSlug}/${nextLesson.id}/`}
+              aria-label={`${t('pagination.next')}: ${nextLesson.data.title}`}
               class="btn btn-primary flex items-center gap-2"
             >
               <span>{t('pagination.next')}</span>

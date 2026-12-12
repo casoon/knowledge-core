@@ -23,7 +23,7 @@ const currentIndex = lessons.findIndex((l) => l.id === currentLessonSlug);
 const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
 ---
 
-<div id="lesson-nav" class="lesson-nav">
+<aside id="lesson-nav" class="lesson-nav" aria-label="Course navigation">
   <button
     id="lesson-nav-toggle"
     class="lesson-nav-toggle"
@@ -114,7 +114,7 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
       }
     </nav>
   </div>
-</div>
+</aside>
 
 <style>
   @import "../../styles/components/lesson-nav.css";

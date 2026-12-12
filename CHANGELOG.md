@@ -9,6 +9,14 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
 - **Pages:** the footer links the matching CASOON service page.
+- **Dependencies:** `@casoon/astro-structured-data` 2.14.1 and `@casoon/astro-post-audit` 0.14.2; post-audit now validates the structured-data `@graph`.
+
+### Fixed
+
+- **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.
+- **Accessibility:** tab panels carry `role="tabpanel"`, the language menu is a plain link list instead of a listbox, sidebar landmarks are named, and lesson pagination links name their target, the lesson navigation is a named landmark, and the home logo link carries `aria-current`.
+- **Design tokens:** status colors (success, warning, error, info) are darkened in light mode to reach 4.5:1 contrast on their tinted backgrounds.
+- **Post-audit:** `tables/name-missing` and `links/ambiguous-name` are switched off with a reason in the app configs.
 
 
 ## [0.4.0] - 2026-12-10

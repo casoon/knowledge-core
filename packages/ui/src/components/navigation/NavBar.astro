@@ -63,6 +63,7 @@ const {
       <!-- Logo -->
       <a
         href={logoHref}
+        aria-current={Astro.url.pathname === logoHref ? 'page' : undefined}
         class="flex items-center gap-2.5 text-text hover:text-primary transition-colors flex-shrink-0"
       >
         {logoSrc ? (

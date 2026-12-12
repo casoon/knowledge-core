@@ -6,6 +6,6 @@ export interface Props {
 const { value } = Astro.props;
 ---
 
-<div data-tab-panel={value} class="hidden">
+<div data-tab-panel={value} role="tabpanel" id={`tab-panel-${value}`}>
   <slot />
 </div>

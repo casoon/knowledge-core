@@ -20,13 +20,13 @@
   --color-border: hsl(220 15% 88%);
   --color-text: hsl(222 28% 12%);
   --color-text-muted: hsl(215 16% 42%);
-  --color-success: hsl(142 72% 35%);
+  --color-success: hsl(142 72% 29%);
   --color-success-bg: hsl(142 72% 95%);
-  --color-warning: hsl(38 92% 46%);
+  --color-warning: hsl(38 92% 31%);
   --color-warning-bg: hsl(38 92% 94%);
-  --color-error: hsl(0 80% 56%);
+  --color-error: hsl(0 80% 45%);
   --color-error-bg: hsl(0 80% 95%);
-  --color-info: hsl(211 95% 48%);
+  --color-info: hsl(211 95% 42%);
   --color-info-bg: hsl(211 95% 95%);
 
   /* Shadows */
