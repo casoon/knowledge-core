@@ -12,8 +12,8 @@ importers:
         specifier: ^0.28.0
         version: 0.28.0(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))
       '@casoon/pages-theme':
-        specifier: ^0.30.2
-        version: 0.30.2(@astrojs/markdown-satteri@0.5.0)(@types/node@24.19.5)(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))
+        specifier: ^0.30.4
+        version: 0.30.4(@astrojs/markdown-satteri@0.5.0)(@types/node@24.19.5)(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))
       astro:
         specifier: ^7.5.0
         version: 7.5.0(@types/node@24.19.5)(yaml@2.9.1)
@@ -244,8 +244,8 @@ packages:
       astro:
         optional: true
 
-  '@casoon/pages-theme@0.30.2':
-    resolution: {integrity: sha512-7ci29TiudFnTdNUFgEht7V6numPC+4rihZzcf2GEcR4QH23HsI/lPysSVtOcPsH7nqCkPQ0dmAoXDvBevibaAg==}
+  '@casoon/pages-theme@0.30.4':
+    resolution: {integrity: sha512-9Vy2XahDvmjAo+56z+vsc0rGZ0rPQBJ/HHJYRKqeBaTaJP2D+E32g1u1Bbr0iVLErtxU4n7biFBTnaXrHszH0g==}
     peerDependencies:
       astro: ^7.3.2
 
@@ -1835,7 +1835,7 @@ snapshots:
     optionalDependencies:
       astro: 7.5.0(@types/node@24.19.5)(yaml@2.9.1)
 
-  '@casoon/pages-theme@0.30.2(@astrojs/markdown-satteri@0.5.0)(@types/node@24.19.5)(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))':
+  '@casoon/pages-theme@0.30.4(@astrojs/markdown-satteri@0.5.0)(@types/node@24.19.5)(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))':
     dependencies:
       '@astrojs/mdx': 8.1.2(@astrojs/markdown-satteri@0.5.0)(astro@7.5.0(@types/node@24.19.5)(yaml@2.9.1))
       astro: 7.5.0(@types/node@24.19.5)(yaml@2.9.1)
