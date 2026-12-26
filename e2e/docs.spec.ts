@@ -27,6 +27,32 @@ test('search dialog covers the page and closes by a click outside', async ({ pag
   await expect(button).toBeFocused();
 });
 
+test('the chosen theme survives a page change and a reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/docs/getting-started/installation/');
+  const html = page.locator('html');
+  await expect(html).not.toHaveClass(/dark/);
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(html).toHaveClass(/dark/);
+  await page.getByRole('link', { name: 'Project Structure' }).first().click();
+  await expect(page).toHaveURL(/\/structure\/$/);
+  await expect(html).toHaveClass(/dark/);
+  await page.reload();
+  await expect(html).toHaveClass(/dark/);
+});
+
+test('sidebar groups are collapsed unless they contain the current page', async ({ page }) => {
+  const group = (label: string) =>
+    page.locator('aside details', { has: page.locator(`summary:has-text("${label}")`) }).last();
+
+  await page.goto('/docs/getting-started/installation/');
+  await expect(group('Getting Started')).toHaveAttribute('open');
+  await expect(group('Guides')).not.toHaveAttribute('open');
+
+  await page.goto('/docs/guides/ai-chat/');
+  await expect(group('Guides')).toHaveAttribute('open');
+});
+
 for (const width of [320, 360, 390]) {
   test(`menu button and page list are reachable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

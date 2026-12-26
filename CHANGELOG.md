@@ -10,7 +10,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 - **Search:** the build of both apps creates the Pagefind index, so the search dialog returns results.
 - **Navigation:** the docs page list is available on small screens as a collapsible "Browse pages" section.
 - **Courses:** lessons can be marked as complete, and `modules` in the course file sets the teaching order of the modules.
-- **Contributors:** Playwright tests in `e2e/` run against the built apps (`pnpm test:e2e`).
+- **Contributors:** Playwright tests in `e2e/` run against the built apps (`pnpm test:e2e`), locally and in CI.
 
 ### Changed
 
