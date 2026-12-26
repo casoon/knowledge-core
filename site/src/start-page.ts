@@ -2,8 +2,7 @@
 export const stats = {
   sites: '2',
   components: '25',
-  languages: '2',
-  tests: '67',
+  tests: '77',
 };
 
 export const run = `pnpm install
