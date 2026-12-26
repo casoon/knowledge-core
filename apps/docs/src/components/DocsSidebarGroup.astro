@@ -1,7 +1,7 @@
 ---
-import type {
-  ResolvedSidebarGroup,
-  ResolvedSidebarItem,
+import {
+  hasActiveItem,
+  type ResolvedSidebarGroup,
 } from '@knowledge-core/content-model/sidebar-utils';
 import DocsSidebarLink from './DocsSidebarLink.astro';
 
@@ -10,16 +10,15 @@ export interface Props {
 }
 
 const { group } = Astro.props;
-const links = group.items.filter((item): item is ResolvedSidebarItem => item.type === 'link');
-const hasActiveChild = links.some((item) => item.active);
+const open = !group.collapsed || hasActiveItem(group);
 ---
 
-{links.length > 0 && (
-  <details open={hasActiveChild || undefined} class="group/details">
+{group.items.length > 0 && (
+  <details open={open || undefined}>
     <summary class="flex cursor-pointer items-center justify-between py-1.5 px-3 rounded text-sm font-semibold uppercase tracking-wider text-text hover:bg-surface-alt list-none [&::-webkit-details-marker]:hidden">
       <span>{group.label}</span>
       <svg
-        class="w-3.5 h-3.5 text-text-muted transition-transform duration-200 group-open/details:rotate-180"
+        class="w-3.5 h-3.5 text-text-muted transition-transform duration-200 [[open]>summary>&]:rotate-180"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -29,8 +28,10 @@ const hasActiveChild = links.some((item) => item.active);
       </svg>
     </summary>
     <ul class="mt-1 space-y-0.5 pb-2">
-      {links.map((item) => (
-        <li><DocsSidebarLink item={item} /></li>
+      {group.items.map((item) => (
+        <li class:list={[item.type === 'group' && 'pl-3']}>
+          {item.type === 'group' ? <Astro.self group={item} /> : <DocsSidebarLink item={item} />}
+        </li>
       ))}
     </ul>
   </details>

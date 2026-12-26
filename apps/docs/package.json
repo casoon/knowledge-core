@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "type-check": "astro check",
     "clean": "rm -rf dist .astro",
@@ -14,10 +14,8 @@
   "dependencies": {
     "@astrojs/check": "catalog:",
     "@astrojs/mdx": "catalog:",
-    "@casoon/astro-post-audit": "catalog:",
-    "@casoon/astro-site-files": "catalog:",
-    "@casoon/astro-speed-measure": "catalog:",
     "@casoon/astro-structured-data": "catalog:",
+    "@knowledge-core/config": "workspace:*",
     "@knowledge-core/content-model": "workspace:*",
     "@knowledge-core/shared": "workspace:*",
     "@knowledge-core/styles": "workspace:*",
@@ -28,8 +26,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "catalog:",
     "check-html-links": "catalog:",
+    "pagefind": "catalog:",
     "typescript": "catalog:"
   }
 }

@@ -52,7 +52,6 @@ const latestRelease = config.changelog
       <Badge>Frei · MIT</Badge>
       <Badge>v{config.version}</Badge>
       <Badge>Astro 7</Badge>
-      <Badge>Englisch · Deutsch</Badge>
     </Badges>
     <p class="actions">
       <Button href={url('docs/')}>Doku lesen (englisch)</Button>
@@ -65,7 +64,7 @@ const latestRelease = config.changelog
       src={url('screens/docs-page.webp')}
       width="1280"
       height="800"
-      alt="Die Live-Demo kc-docs.casoon.dev: die Seite „Installation“ mit Seitenleiste für Getting started, Guides und Components links, einem Hinweiskasten im Text, einer Gliederung „On this page“ rechts sowie Suche, Quiz, Sprache und Dunkelmodus in der Kopfzeile."
+      alt="Die Live-Demo kc-docs.casoon.dev: die Seite „Installation“ mit Seitenleiste für Getting started, Guides und Components links, einem Hinweiskasten im Text, einer Gliederung „On this page“ rechts sowie Suche, Quiz und Dunkelmodus in der Kopfzeile."
     />
   </Hero>
 
@@ -74,7 +73,7 @@ const latestRelease = config.changelog
     items={[
       {
         title: 'Teams, die ein Produkt dokumentieren',
-        body: 'Guides, Referenzen und Anleitungen in MDX, mit konfigurierbarer Seitenleiste, Suche, Gliederung je Seite und englischen und deutschen Fassungen.',
+        body: 'Guides, Referenzen und Anleitungen in MDX, mit konfigurierbarer Seitenleiste, Suche und Gliederung je Seite.',
       },
       {
         title: 'Teams, die Menschen schulen',
@@ -105,7 +104,7 @@ const latestRelease = config.changelog
           width="1280"
           height="800"
           loading="lazy"
-          alt="Kursseite „Getting Started with Knowledge Core“: Stufe „beginner“, Dauer, Tags, ein Fortschrittsbalken bei 0 von 5 Lektionen, eine Schaltfläche „Start Course“ und der Kursinhalt in den Modulen AI Features, Introduction und Practice."
+          alt="Kursseite „Getting Started with Knowledge Core“: Stufe „Beginner“, Dauer, Tags, ein Fortschrittsbalken bei 0 von 5 Lektionen, eine Schaltfläche „Start Course“ und der Kursinhalt, beginnend mit dem Modul „Introduction“ und seinen drei Lektionen."
         />
         <figcaption>Ein Kurs mit Modulen, Lektionen und dem Fortschritt der Lernenden.</figcaption>
       </figure>
@@ -127,8 +126,7 @@ const latestRelease = config.changelog
     items={[
       { value: stats.sites, label: 'Seiten: Dokumentation und Kurse' },
       { value: stats.components, label: 'geteilte Astro-Komponenten für beide' },
-      { value: stats.languages, label: 'Sprachen ab Werk, Englisch und Deutsch' },
-      { value: stats.tests, label: 'Tests für Schemas, i18n und den Chat-Worker' },
+      { value: stats.tests, label: 'Unit-Tests für Schemas, Hilfsfunktionen und Chat' },
     ]}
   />
 

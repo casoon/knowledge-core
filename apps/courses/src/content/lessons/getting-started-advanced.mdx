@@ -26,7 +26,7 @@ In this lesson we show all available features and how to combine them.
 All components automatically support dark mode. Users can switch between light and dark mode via the icon in the navigation.
 
 <Callout type="info" title="CSS Variables">
-Colors are defined via CSS variables. You can find them in `packages/styles/src/tokens.css`.
+Colors are defined via CSS variables: light colors in `packages/styles/src/global.css`, dark colors in `packages/styles/src/tokens.css`.
 </Callout>
 
 ## Responsive Design
@@ -123,29 +123,29 @@ Use the `Tabs` and `TabPanel` components.
 
 The integrated search is based on **Pagefind** and indexes all content automatically:
 
-- Searches documentation and courses
+- Searches the site you are on
 - Finds headings, text, and code
 - Keyboard shortcut: `Ctrl/Cmd + K`
 - Works completely client-side
 
 <Hint title="Optimize Search">
-Pagefind indexes automatically on build. For best results:
+Pagefind creates the index with every build; in development, search has no results. For best results:
 - Use descriptive headings
 - Use semantic HTML
-- Add keywords to the frontmatter
+- Set `pagefind: false` on documentation pages that should not be found
 </Hint>
 
 ## Accessibility
 
-All components are accessible:
+The components are built with these points in mind. Test your own pages as well:
 
-| Feature | Support |
+| Topic | What the components do |
 |---------|---------|
-| Keyboard Navigation | Full |
-| Screen Reader | ARIA labels |
-| Focus Management | Visible focus rings |
-| Contrast | WCAG AA compliant |
-| Reduced Motion | `prefers-reduced-motion` |
+| Keyboard | Menus, tabs, quizzes and dialogs work without a mouse |
+| Screen readers | Controls and landmarks have names |
+| Focus | Visible focus rings |
+| Contrast | Status colors reach at least 4.5:1 on their backgrounds |
+| Reduced motion | The lesson navigation and the start page animation respect `prefers-reduced-motion` |
 
 ## Final Quiz
 
@@ -219,7 +219,7 @@ You've now learned all the advanced features:
 - Nested components
 - Different difficulty levels
 - Full-text search with Pagefind
-- Accessibility
+- Accessibility basics
 
 <Callout type="success" title="Congratulations!">
 You're now ready to create your own professional courses and documentation!

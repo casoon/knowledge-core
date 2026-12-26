@@ -5,7 +5,7 @@
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:4322,https://kc-docs.casoon.dev,https://kc-courses.casoon.dev,https://docs.knowledge-core.dev,https://courses.knowledge-core.dev"
+    "ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:4322,https://kc-docs.casoon.dev,https://kc-courses.casoon.dev"
   },
   "ai": {
     "binding": "AI"

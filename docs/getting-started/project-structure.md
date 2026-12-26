@@ -24,8 +24,11 @@ knowledge-core/
 │   ├── ui/                # shared Astro components
 │   ├── styles/            # Tailwind CSS 4 and design tokens
 │   ├── content-model/     # Zod schemas
-│   ├── config/            # TypeScript and Biome base configs
-│   └── shared/            # i18n dictionaries and helpers
+│   ├── config/            # shared Astro, TypeScript and Biome configuration
+│   └── shared/            # UI texts and language helpers
+├── e2e/                   # browser tests for both sites
+├── docs/                  # this documentation
+├── site/                  # project page that publishes docs/
 ├── scripts/               # ingest-content.ts, update-badges.sh
 └── pnpm-workspace.yaml
 ```
@@ -35,7 +38,8 @@ knowledge-core/
 From the project's `CLAUDE.md`:
 
 - Apps import from `@knowledge-core/ui`, `@knowledge-core/styles`,
-  `@knowledge-core/content-model` and `@knowledge-core/shared`.
+  `@knowledge-core/content-model` and `@knowledge-core/shared`; their `astro.config.mjs` uses
+  `@knowledge-core/config`.
 - Apps never import from each other.
 
 ## One version per dependency
@@ -46,5 +50,10 @@ one place reaches every app.
 
 ## Languages
 
-Both sites are configured for `en` (default, no prefix) and `de` (under `/de/`). The UI strings
-live in `packages/shared/src/i18n/en.ts` and `packages/shared/src/i18n/de.ts`.
+Both sites are in English. The UI texts of the page layouts are in `packages/shared/src/i18n/en.ts`;
+`de.ts` next to it holds a German set. Texts inside the components of `packages/ui` are written in
+the components.
+
+To publish a second language, add it to `i18n.locales` in `packages/config/astro.mjs`, create the
+translated pages under `src/pages/<language>/`, and pass `langs` to `NavBar` to show the language
+switch.

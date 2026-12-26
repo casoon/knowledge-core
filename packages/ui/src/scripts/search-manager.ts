@@ -28,13 +28,11 @@ let results: SearchResult[] = [];
 async function loadPagefind(): Promise<Pagefind | null> {
   if (pagefind) return pagefind;
   try {
-    // Dynamic import at runtime - Pagefind is only available after build
-    // We use new Function to bypass Vite's static analysis
-    const importPagefind = new Function(
-      'return import("/pagefind/pagefind.js")'
-    ) as () => Promise<Pagefind>;
-    pagefind = await importPagefind();
-    await pagefind.init();
+    // The index only exists after a build, so Vite must not resolve this path.
+    const url = '/pagefind/pagefind.js';
+    const module = (await import(/* @vite-ignore */ url)) as Pagefind;
+    await module.init();
+    pagefind = module;
     return pagefind;
   } catch (e) {
     console.warn('Pagefind not available:', e);
@@ -99,7 +97,12 @@ async function performSearch(query: string, resultsContainer: HTMLElement): Prom
 
   const pf = await loadPagefind();
   if (!pf) {
-    showStatus(resultsContainer, 'Search not available');
+    showStatus(
+      resultsContainer,
+      import.meta.env.DEV
+        ? 'The search index is only available after a build.'
+        : 'Search not available'
+    );
     return;
   }
 
@@ -138,12 +141,9 @@ export function initSearchManager(): void {
   searchController = new AbortController();
   const { signal } = searchController;
 
-  const modal = document.getElementById('search-modal');
-  const backdrop = document.getElementById('search-backdrop');
+  const modal = document.querySelector<HTMLDialogElement>('dialog#search-modal');
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const resultsContainer = document.getElementById('search-results');
-  const searchButton = document.getElementById('search-button');
-  const searchButtonMobile = document.getElementById('search-button-mobile');
 
   if (!modal || !input || !resultsContainer) return;
 
@@ -152,25 +152,35 @@ export function initSearchManager(): void {
   const searchResults = resultsContainer;
 
   function openModal(): void {
-    searchModal.classList.remove('hidden');
+    searchModal.showModal();
     document.body.style.overflow = 'hidden';
     searchInput.focus();
     loadPagefind();
   }
 
-  function closeModal(): void {
-    searchModal.classList.add('hidden');
-    document.body.style.overflow = '';
-    searchInput.value = '';
-    showStatus(searchResults, 'Start typing to search...');
-    selectedIndex = -1;
-    results = [];
-  }
-
   // Event Listeners
-  searchButton?.addEventListener('click', openModal, { signal });
-  searchButtonMobile?.addEventListener('click', openModal, { signal });
-  backdrop?.addEventListener('click', closeModal, { signal });
+  for (const button of document.querySelectorAll('[data-search-open]')) {
+    button.addEventListener('click', openModal, { signal });
+  }
+  // The dialog has no padding, so only a click on its backdrop hits the element itself.
+  searchModal.addEventListener(
+    'click',
+    (e) => {
+      if (e.target === searchModal) searchModal.close();
+    },
+    { signal }
+  );
+  searchModal.addEventListener(
+    'close',
+    () => {
+      document.body.style.overflow = '';
+      searchInput.value = '';
+      showStatus(searchResults, 'Start typing to search...');
+      selectedIndex = -1;
+      results = [];
+    },
+    { signal }
+  );
 
   // Arrow/Enter navigation in search results
   function handleResultNavigation(e: KeyboardEvent): void {
@@ -194,26 +204,17 @@ export function initSearchManager(): void {
 
   // Keyboard shortcuts
   function handleKeyDown(e: KeyboardEvent): void {
-    const isOpen = !searchModal.classList.contains('hidden');
-
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
-      if (isOpen) {
-        closeModal();
+      if (searchModal.open) {
+        searchModal.close();
       } else {
         openModal();
       }
       return;
     }
 
-    if (!isOpen) return;
-
-    if (e.key === 'Escape') {
-      closeModal();
-      return;
-    }
-
-    handleResultNavigation(e);
+    if (searchModal.open) handleResultNavigation(e);
   }
 
   document.addEventListener('keydown', handleKeyDown, { signal });

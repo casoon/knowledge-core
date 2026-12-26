@@ -8,16 +8,14 @@ order: 3
 
 The workspace packages are named `@knowledge-core/*`. To use your own scope, change the `name` in
 `packages/ui`, `packages/styles`, `packages/content-model`, `packages/config` and `packages/shared`
-and update the imports in the apps. On macOS or Linux in one go:
+and every import. This changes all tracked files at once (on Windows, run it in Git Bash):
 
 ```sh
-find . -type f \( -name "*.json" -o -name "*.ts" -o -name "*.astro" -o -name "*.mdx" \) \
-  -not -path "*/node_modules/*" \
-  -exec sed -i '' 's/@knowledge-core/@my-project/g' {} +
+git grep -lz '@knowledge-core/' | xargs -0 perl -pi -e 's#\@knowledge-core/#\@my-project/#g'
+pnpm install
 ```
 
-(`sed -i ''` is the BSD form; on GNU sed use `sed -i`.) Run `pnpm install` afterwards so the
-workspace links are renamed too.
+`pnpm install` renames the workspace links too.
 
 ## Branding
 
@@ -46,9 +44,23 @@ in `packages/styles/src/tokens.css`:
 
 Dark mode is class-based (`.dark`) with native `color-scheme` support.
 
+To add a token, define it in `@theme`; Tailwind CSS then offers the matching classes, for example
+`--color-brand` gives `bg-brand` and `text-brand`.
+
+## Your own components
+
+Put a component in `packages/ui/src/components/` and export it from `packages/ui/src/index.ts`:
+
+```ts
+export { default as MyComponent } from './components/content/MyComponent.astro';
+```
+
+It is then available in both apps and in every MDX file through `@knowledge-core/ui`.
+
 ## SEO, structured data & site files
 
-Both `apps/docs/astro.config.mjs` and `apps/courses/astro.config.mjs` wire up:
+`apps/docs/astro.config.mjs` and `apps/courses/astro.config.mjs` hold what differs per site: address,
+name and the content of `llms.txt`. Everything else is shared in `packages/config/astro.mjs`:
 
 - **`@casoon/astro-structured-data`** (`useGraph: true`, `generateMeta: true`) for JSON-LD and
   canonical/Open Graph/Twitter meta tags. Update `site` and `siteName` to your own domain.

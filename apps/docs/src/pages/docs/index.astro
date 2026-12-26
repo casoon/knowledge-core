@@ -3,8 +3,9 @@ import { AppShell, Footer, NavBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import { getCollection } from 'astro:content';
 import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
+import { getNavLinks } from '../../config/navigation';
 
-const allDocs = await getCollection('docs');
+const allDocs = await getCollection('docs', ({ data }) => !data.draft);
 
 // Group by category
 const docsByCategory = allDocs.reduce(
@@ -62,11 +63,7 @@ const categoryInfo = {
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Docs', href: '/docs/', active: true },
-      { text: 'Components', href: '/docs/components/overview/' },
-      { text: 'AI Chat', href: '/docs/guides/ai-chat/' },
-    ]}
+    links={getNavLinks(Astro.url.pathname)}
   />
 
   <main id="main-content" class="flex-1 mt-16">

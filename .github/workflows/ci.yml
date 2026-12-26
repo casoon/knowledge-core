@@ -13,6 +13,7 @@ jobs:
   ci:
     name: Quality & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -43,6 +44,15 @@ jobs:
 
       - name: Build all apps
         run: pnpm build
+        env:
+          # Renders the chat widget; the browser tests answer its requests themselves.
+          PUBLIC_CHAT_ENDPOINT: http://localhost:9999/chat
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm test:e2e
 
   badges:
     name: Update version badges

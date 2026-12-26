@@ -1,13 +1,22 @@
 ---
-import { AppShell, Footer, NavBar, ProgressBar } from '@knowledge-core/ui';
+import {
+  AppShell,
+  Footer,
+  formatDuration,
+  LEVEL_COLORS,
+  LEVEL_LABELS,
+  NavBar,
+  ProgressBar,
+} from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
 import { BreadcrumbSchema, Schema } from '@casoon/astro-structured-data/components';
-import { groupLessonsByModule, sortLessons } from '@knowledge-core/content-model/lesson-utils';
+import { groupLessonsByModule } from '@knowledge-core/content-model/lesson-utils';
+import { getNavLinks } from '../../../config/navigation';
+import { getCourseLessons, getPublishedCourses } from '../../../lib/courses';
 
 export async function getStaticPaths() {
-  const courses = await getCollection('courses');
+  const courses = await getPublishedCourses();
   return courses.map((course) => ({
     params: { courseSlug: course.data.slug },
     props: { course },
@@ -15,20 +24,9 @@ export async function getStaticPaths() {
 }
 
 const { course } = Astro.props as { course: CollectionEntry<'courses'> };
-const rawLessons = await getCollection('lessons', ({ data }) => {
-  return data.courseSlug === course.data.slug;
-});
-
-const allLessons = sortLessons(rawLessons);
+const allLessons = await getCourseLessons(course);
 const lessonsByModule = groupLessonsByModule(allLessons);
-const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
-
-const levelColors = {
-  beginner: 'badge-success',
-  intermediate: 'badge-warning',
-  advanced: 'badge-error',
-};
----
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;---
 
 <AppShell
   title={`${course.data.title} | Courses`}
@@ -62,10 +60,7 @@ const levelColors = {
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Courses', href: '/courses/', active: true },
-      { text: 'Getting Started', href: '/courses/getting-started/' },
-    ]}
+    links={await getNavLinks(Astro.url.pathname)}
   />
 
   <main id="main-content" class="flex-1 mt-16">
@@ -78,10 +73,10 @@ const levelColors = {
       </nav>
 
       <!-- Course Header -->
-      <div class="mb-12">
+      <div class="mb-12" data-pagefind-body>
         <div class="mb-4">
-          <span class:list={["badge", levelColors[course.data.level]]}>
-            {course.data.level}
+          <span class:list={["badge", LEVEL_COLORS[course.data.level]]}>
+            {LEVEL_LABELS[course.data.level]}
           </span>
         </div>
         <h1 class="text-4xl font-bold text-text mb-4">{course.data.title}</h1>
@@ -101,9 +96,7 @@ const levelColors = {
                 stroke-width="2"
                 d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span
-              >{Math.round(course.data.estimatedTotalMinutes / 60)} hours</span
-            >
+            <span>{formatDuration(course.data.estimatedTotalMinutes)}</span>
           </div>
 
           <div class="flex gap-2">
@@ -118,7 +111,7 @@ const levelColors = {
         {
           allLessons.length > 0 && (
             <div class="mb-6 max-w-md">
-              <ProgressBar current={0} total={allLessons.length} />
+              <ProgressBar current={0} total={allLessons.length} courseSlug={course.data.slug} />
             </div>
           )
         }

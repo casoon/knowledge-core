@@ -180,32 +180,8 @@ const {
 
       <!-- Mobile Actions -->
       {
-        !courseNav && (
+        !courseNav && (showFontSize || showQuizToggle) && (
           <div class="space-y-3 py-3 border-t border-border">
-            <div class="flex items-center gap-3">
-              {showSearch && (
-                <button
-                  type="button"
-                  id="mobile-search-trigger"
-                  class="flex items-center gap-2 px-3 py-2 text-sm text-text-muted bg-surface-alt border border-border rounded-lg hover:border-primary/50 hover:text-text transition-all"
-                >
-                  <svg aria-hidden="true"
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                  Search
-                </button>
-              )}
-            </div>
             {showFontSize && (
               <div class="flex items-center justify-between">
                 <span class="text-sm text-text-muted">Font Size</span>
@@ -306,13 +282,11 @@ const {
 <script>
   import {
     initMobileMenu,
-    initMobileTriggers,
     initThemeToggle,
   } from "../../scripts/navbar-manager";
 
   document.addEventListener("astro:page-load", () => {
     initMobileMenu();
-    initMobileTriggers();
 
     const header = document.querySelector("header[data-show-theme-toggle]") as HTMLElement | null;
     if (header?.dataset.showThemeToggle !== "false") {

@@ -32,7 +32,7 @@ Optional fields, all defined in `packages/content-model/src/docs.ts`:
 | `editUrl`       | link target for "edit this page"                        |
 | `pagefind`      | `false` marks the page body as excluded from search     |
 | `sidebar.badge` | badge next to the sidebar entry (`note`, `tip`, `danger`, `caution`, `success`) |
-| `prev`, `next`  | `false` hides the link, `{ link, label }` overrides it  |
+| `prev`, `next`  | `{ link, label }` adds a link below the text            |
 
 ## The sidebar
 
@@ -66,11 +66,14 @@ A course is one JSON file in `apps/courses/src/content/courses/`:
   "level": "beginner",
   "estimatedTotalMinutes": 120,
   "tags": ["programming"],
+  "modules": ["Basics", "Practice"],
   "published": true
 }
 ```
 
-`level` is `beginner`, `intermediate` or `advanced`. `track`, `prerequisites` and `thumbnail` are
+`level` is `beginner`, `intermediate` or `advanced`. `modules` sets the order of the modules; those
+not listed follow alphabetically. With `published: false`, neither the course nor its lessons are
+built. `track`, `prerequisites` and `thumbnail` are
 optional.
 
 ## A lesson
@@ -103,6 +106,10 @@ import { Quiz, Exercise } from '@knowledge-core/ui';
 />
 ```
 
-`type` is `text` (default), `video`, `quiz` or `project`. `correctAnswer` is a zero-based index.
+`type` is `text` (default), `video`, `quiz` or `project`. `correctAnswer` is a zero-based index; the
+build stops if it does not match an option.
+
+The layout prints `title` as the page heading, so start the text with `##`. This applies to
+documentation pages too.
 
 The full field lists are in the [content schemas reference](../../reference/content-schemas/).

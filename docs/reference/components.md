@@ -16,8 +16,8 @@ import { Callout, Quiz } from '@knowledge-core/ui';
 | ------------- | --------------------------------------------------------- |
 | `Callout`     | notice box: `info`, `success`, `warning`, `error`; optionally collapsible |
 | `Card`        | content card                                              |
-| `CodeBlock`   | highlighted code with copy button                         |
-| `CodeExample` | code example block                                        |
+| `CodeBlock`   | plain code with title, line numbers and copy button; fenced code blocks in MDX are the highlighted alternative |
+| `CodeExample` | link card to a folder in a GitHub repository              |
 | `Tabs`, `TabPanel` | tabbed content                                       |
 | `ChatWidget`  | floating panel for the [AI assistant](../../guides/ai-chat/) |
 
@@ -32,7 +32,7 @@ import { Callout, Quiz } from '@knowledge-core/ui';
 | `CourseCard`     | course teaser                                   |
 | `LessonNav`      | lesson navigation                               |
 | `LessonComplete` | marks a lesson as done                          |
-| `TotalProgress`  | progress across a course                        |
+| `TotalProgress`  | progress across all courses                     |
 
 ## Layout
 
@@ -43,8 +43,8 @@ import { Callout, Quiz } from '@knowledge-core/ui';
 | Component         | Purpose                                     |
 | ----------------- | ------------------------------------------- |
 | `NavBar`          | main navigation with mobile menu            |
-| `SearchBar`       | search field for a Pagefind index           |
-| `LanguageSelect`  | switch between English and German           |
+| `SearchBar`       | search dialog for the Pagefind index, opened with Ctrl/Cmd + K |
+| `LanguageSelect`  | language switch, shown when `NavBar` gets `langs` |
 | `FontSizeControl` | lets the reader change the font size        |
 | `QuizToggle`      | shows or hides quizzes                      |
 

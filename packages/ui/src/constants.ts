@@ -1,25 +1,3 @@
-/**
- * Shared constants for the learning-space UI
- * Centralizes magic strings and repeated values for better maintainability
- */
-
-// ============================================================================
-// STORAGE KEYS
-// ============================================================================
-
-/** Prefix for course progress localStorage keys */
-export const STORAGE_PREFIX = 'course-progress-';
-
-/** Key for theme preference */
-export const THEME_STORAGE_KEY = 'theme';
-
-/** Key for font size preference */
-export const FONT_SIZE_STORAGE_KEY = 'fontSize';
-
-// ============================================================================
-// DIFFICULTY & LEVEL STYLING
-// ============================================================================
-
 /** Badge CSS classes for exercise difficulty levels */
 export const DIFFICULTY_COLORS = {
   easy: 'badge-success',
@@ -27,7 +5,7 @@ export const DIFFICULTY_COLORS = {
   hard: 'badge-error',
 } as const;
 
-/** Labels for difficulty levels */
+/** Labels for exercise difficulty levels */
 export const DIFFICULTY_LABELS = {
   easy: 'Easy',
   medium: 'Medium',
@@ -47,31 +25,6 @@ export const LEVEL_LABELS = {
   intermediate: 'Intermediate',
   advanced: 'Advanced',
 } as const;
-
-// ============================================================================
-// QUIZ RESULT THRESHOLDS
-// ============================================================================
-
-/** Percentage thresholds for quiz result styling */
-export const QUIZ_THRESHOLDS = {
-  excellent: 80, // >= 80% = success color
-  passing: 60, // >= 60% = warning color
-  // < 60% = error color
-} as const;
-
-// ============================================================================
-// ACCESSIBILITY
-// ============================================================================
-
-/** ID for main content area (used by skip link) */
-export const MAIN_CONTENT_ID = 'main-content';
-
-/** Default animation duration in ms */
-export const DEFAULT_ANIMATION_DURATION = 200;
-
-// ============================================================================
-// TYPE EXPORTS
-// ============================================================================
 
 export type Difficulty = keyof typeof DIFFICULTY_COLORS;
 export type Level = keyof typeof LEVEL_COLORS;

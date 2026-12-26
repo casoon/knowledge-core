@@ -134,6 +134,11 @@ function resolveAutoGroup(
   };
 }
 
+/** True when the group or one of its nested groups contains the current page. */
+export function hasActiveItem(group: ResolvedSidebarGroup): boolean {
+  return group.items.some((item) => (item.type === 'group' ? hasActiveItem(item) : item.active));
+}
+
 /**
  * Resolve a SidebarConfig against a list of doc entries into a renderable tree.
  *

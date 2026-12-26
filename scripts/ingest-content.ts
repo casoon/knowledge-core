@@ -12,7 +12,9 @@ const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const VECTOR_INDEX = process.env.CLOUDFLARE_VECTORIZE_INDEX || 'knowledge-core';
 
-// Cloudflare Embedding model
+const INDEX_PATH = `vectorize/v2/indexes/${VECTOR_INDEX}`;
+
+// Must match the model in apps/chat-worker/src/index.ts
 const EMBEDDING_MODEL = '@cf/baai/bge-large-en-v1.5';
 
 interface DocumentChunk {
@@ -97,9 +99,15 @@ interface EmbeddingResult {
   data: number[][];
 }
 
-interface VectorizeResult {
-  success: boolean;
-  errors: unknown[];
+interface VectorListResult {
+  vectors: { id: string }[];
+  nextCursor?: string | null;
+}
+
+interface Vector {
+  id: string;
+  values: number[];
+  metadata: Record<string, string | number | boolean>;
 }
 
 /**
@@ -121,119 +129,109 @@ function getFilesRecursive(dir: string): string[] {
 }
 
 /**
- * Generates embeddings via Cloudflare Workers AI REST API
+ * Calls the Cloudflare REST API of the account and returns its result
  */
-async function generateEmbeddings(texts: string[]): Promise<number[][]> {
-  const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/run/${EMBEDDING_MODEL}`;
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${API_TOKEN}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ text: texts }),
-  });
+async function callApi<T>(
+  apiPath: string,
+  body?: string,
+  contentType = 'application/json'
+): Promise<T> {
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/${apiPath}`,
+    {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { Authorization: `Bearer ${API_TOKEN}`, 'Content-Type': contentType },
+      body,
+    }
+  );
 
   if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Cloudflare AI API Error: ${response.status} - ${errText}`);
+    throw new Error(
+      `Cloudflare API error ${response.status} (${apiPath}): ${await response.text()}`
+    );
   }
 
-  const json = (await response.json()) as ApiResponse<EmbeddingResult>;
+  const json = (await response.json()) as ApiResponse<T>;
   if (!json.success) {
-    throw new Error(`Cloudflare AI API failed: ${JSON.stringify(json.errors)}`);
+    throw new Error(`Cloudflare API failed (${apiPath}): ${JSON.stringify(json.errors)}`);
   }
+  return json.result;
+}
 
-  return json.result.data;
+async function generateEmbeddings(texts: string[]): Promise<number[][]> {
+  const result = await callApi<EmbeddingResult>(
+    `ai/run/${EMBEDDING_MODEL}`,
+    JSON.stringify({ text: texts })
+  );
+  return result.data;
 }
 
 /**
- * Uploads vectors to Cloudflare Vectorize Index via REST API
+ * Writes vectors; upsert replaces the vector of a known ID, insert would keep the old one
  */
-async function uploadToVectorize(
-  vectors: Array<{
-    id: string;
-    values: number[];
-    metadata: Record<string, string | number | boolean>;
-  }>
-) {
-  const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/vectorize/v2/indexes/${VECTOR_INDEX}/insert`;
+async function uploadToVectorize(vectors: Vector[]): Promise<void> {
+  await callApi(
+    `${INDEX_PATH}/upsert`,
+    vectors.map((v) => JSON.stringify(v)).join('\n'),
+    'application/x-ndjson'
+  );
+}
 
-  // Format matching Cloudflare Vectorize bulk insert
-  const ndjson = vectors.map((v) => JSON.stringify(v)).join('\n');
+/**
+ * Deletes vectors of this script whose text no longer exists (removed, shortened or unpublished)
+ */
+async function deleteStaleVectors(currentIds: Set<string>): Promise<number> {
+  const stale: string[] = [];
+  let cursor: string | null | undefined;
+  do {
+    const query = new URLSearchParams({ count: '1000', ...(cursor ? { cursor } : {}) });
+    const page = await callApi<VectorListResult>(`${INDEX_PATH}/list?${query}`);
+    for (const { id } of page.vectors) {
+      if (/^(docs|courses)-/.test(id) && !currentIds.has(id)) stale.push(id);
+    }
+    cursor = page.nextCursor;
+  } while (cursor);
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${API_TOKEN}`,
-      'Content-Type': 'application/x-ndjson',
-    },
-    body: ndjson,
+  for (let i = 0; i < stale.length; i += 100) {
+    await callApi(`${INDEX_PATH}/delete_by_ids`, JSON.stringify({ ids: stale.slice(i, i + 100) }));
+  }
+  return stale.length;
+}
+
+/**
+ * Slugs of courses with `published: false`; the site does not build their lessons
+ */
+function getUnpublishedCourses(coursesDir: string): Set<string> {
+  const courses = fs
+    .readdirSync(coursesDir)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(coursesDir, file), 'utf-8')));
+  return new Set(courses.filter((c) => c.published === false).map((c) => c.slug));
+}
+
+/**
+ * Splits the public MDX files of a content directory into chunks
+ */
+function collectChunks(
+  app: DocumentChunk['app'],
+  contentDir: string,
+  rootDir: string,
+  isPublic: (data: Record<string, string>) => boolean
+): DocumentChunk[] {
+  return getFilesRecursive(contentDir).flatMap((file) => {
+    const { data, content } = parseFrontmatter(fs.readFileSync(file, 'utf-8'));
+    if (!isPublic(data)) return [];
+
+    const slug = path.relative(contentDir, file).replace(/\.mdx?$/, '');
+    return chunkText(content).map((text, index) => ({
+      id: `${app}-${slug}-${index}`,
+      text,
+      filePath: path.relative(rootDir, file),
+      title: data.title || path.basename(slug),
+      app,
+      slug,
+    }));
   });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Cloudflare Vectorize API Error: ${response.status} - ${errText}`);
-  }
-
-  const json = (await response.json()) as VectorizeResult;
-  if (!json.success) {
-    throw new Error(`Cloudflare Vectorize insert failed: ${JSON.stringify(json.errors)}`);
-  }
-}
-
-function processDocs(docsDir: string, rootDir: string, allChunks: DocumentChunk[]) {
-  if (!fs.existsSync(docsDir)) return;
-  console.log('Processing documentation files...');
-  const files = getFilesRecursive(docsDir);
-  for (const file of files) {
-    const relativePath = path.relative(rootDir, file);
-    const rawContent = fs.readFileSync(file, 'utf-8');
-    const { data, content } = parseFrontmatter(rawContent);
-
-    const title = data.title || path.basename(file, path.extname(file));
-    const slug = relativePath.replace('apps/docs/src/content/docs/', '').replace(/\.mdx?$/, '');
-    const chunks = chunkText(content);
-
-    for (let index = 0; index < chunks.length; index++) {
-      allChunks.push({
-        id: `docs-${slug}-${index}`,
-        text: chunks[index],
-        filePath: relativePath,
-        title,
-        app: 'docs',
-        slug,
-      });
-    }
-  }
-}
-
-function processLessons(lessonsDir: string, rootDir: string, allChunks: DocumentChunk[]) {
-  if (!fs.existsSync(lessonsDir)) return;
-  console.log('Processing courses/lessons files...');
-  const files = getFilesRecursive(lessonsDir);
-  for (const file of files) {
-    const relativePath = path.relative(rootDir, file);
-    const rawContent = fs.readFileSync(file, 'utf-8');
-    const { data, content } = parseFrontmatter(rawContent);
-
-    const title = data.title || path.basename(file, path.extname(file));
-    const slug = relativePath
-      .replace('apps/courses/src/content/lessons/', '')
-      .replace(/\.mdx?$/, '');
-    const chunks = chunkText(content);
-
-    for (let index = 0; index < chunks.length; index++) {
-      allChunks.push({
-        id: `courses-${slug}-${index}`,
-        text: chunks[index],
-        filePath: relativePath,
-        title,
-        app: 'courses',
-        slug,
-      });
-    }
-  }
 }
 
 async function main() {
@@ -246,20 +244,27 @@ async function main() {
 
   console.log('Starting content ingestion...');
   const rootDir = path.resolve(import.meta.dirname, '..');
-  const docsDir = path.join(rootDir, 'apps/docs/src/content/docs');
-  const lessonsDir = path.join(rootDir, 'apps/courses/src/content/lessons');
+  const coursesContent = path.join(rootDir, 'apps/courses/src/content');
+  const unpublished = getUnpublishedCourses(path.join(coursesContent, 'courses'));
 
-  const allChunks: DocumentChunk[] = [];
-
-  // 1. Process Docs
-  processDocs(docsDir, rootDir, allChunks);
-
-  // 2. Process Courses Lessons
-  processLessons(lessonsDir, rootDir, allChunks);
+  const allChunks = [
+    ...collectChunks(
+      'docs',
+      path.join(rootDir, 'apps/docs/src/content/docs'),
+      rootDir,
+      (data) => data.draft !== 'true'
+    ),
+    ...collectChunks(
+      'courses',
+      path.join(coursesContent, 'lessons'),
+      rootDir,
+      (data) => !unpublished.has(data.courseSlug)
+    ),
+  ];
 
   console.log(`Total chunks generated: ${allChunks.length}`);
 
-  // 3. Batch generate embeddings and upload to Cloudflare Vectorize (max batch size for safety = 20)
+  // Batch generate embeddings and upload to Cloudflare Vectorize (max batch size for safety = 20)
   const BATCH_SIZE = 20;
   for (let i = 0; i < allChunks.length; i += BATCH_SIZE) {
     const batch = allChunks.slice(i, i + BATCH_SIZE);
@@ -290,6 +295,9 @@ async function main() {
       process.exit(1);
     }
   }
+
+  const deleted = await deleteStaleVectors(new Set(allChunks.map((chunk) => chunk.id)));
+  console.log(`Deleted ${deleted} stale vectors.`);
 
   console.log('Ingestion completed successfully!');
 }

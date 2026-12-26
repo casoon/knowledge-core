@@ -5,6 +5,7 @@ import '@knowledge-core/styles/global.css';
 import DocsFeatures from '../components/DocsFeatures.astro';
 import DocsHero from '../components/DocsHero.astro';
 import DocsTechStack from '../components/DocsTechStack.astro';
+import { getNavLinks } from '../config/navigation';
 ---
 
 <AppShell
@@ -27,11 +28,7 @@ import DocsTechStack from '../components/DocsTechStack.astro';
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Docs', href: '/docs/' },
-      { text: 'Components', href: '/docs/components/overview/' },
-      { text: 'AI Chat', href: '/docs/guides/ai-chat/' },
-    ]}
+    links={getNavLinks(Astro.url.pathname)}
   />
 
   <main id="main-content" class="flex-1 mt-16">

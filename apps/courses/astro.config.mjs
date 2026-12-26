@@ -1,112 +1,23 @@
-import mdx from '@astrojs/mdx';
-import postAudit from '@casoon/astro-post-audit';
-import siteFiles from '@casoon/astro-site-files';
-import speedMeasure from '@casoon/astro-speed-measure';
-import structuredData from '@casoon/astro-structured-data';
-import { shikiStyleToClass } from '@knowledge-core/styles/shiki.mjs';
-import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineAppConfig } from '@knowledge-core/config/astro.mjs';
 
-export default defineConfig({
-  site: 'https://courses.knowledge-core.dev',
-  trailingSlash: 'always',
-
-  integrations: [
-    mdx(),
-    structuredData({
-      useGraph: true,
-      generateMeta: true,
-      siteName: 'Knowledge Core Courses',
-      locale: 'en_US',
-      warnOnMissingRecommended: false,
-    }),
-    siteFiles({
-      // KI-Suche, Nutzerabrufe, Training und Archive erlaubt; gesperrt sind nur KI-Scraper
-      // ohne veröffentlichte Crawler-Regeln.
-      robots: {
-        preset: 'openToAi',
-        groups: { unknownAi: 'disallow' },
-      },
-      sitemap: {},
-      llms: {
-        title: 'Knowledge Core – Courses',
-        description:
-          'Interactive learning platform with progress tracking, quizzes, and practical exercises.',
-        sections: [
+export default defineAppConfig({
+  site: 'https://kc-courses.casoon.dev',
+  siteName: 'Knowledge Core Courses',
+  llms: {
+    title: 'Knowledge Core – Courses',
+    description:
+      'Interactive learning platform with progress tracking, quizzes, and practical exercises.',
+    sections: [
+      {
+        title: 'Courses',
+        links: [
+          { title: 'Course catalog', url: '/courses/' },
           {
-            title: 'Courses',
-            links: [
-              { title: 'Course catalog', url: '/courses/' },
-              {
-                title: 'Getting Started with Knowledge Core',
-                url: '/courses/getting-started/',
-              },
-            ],
+            title: 'Getting Started with Knowledge Core',
+            url: '/courses/getting-started/',
           },
         ],
       },
-      humans: {
-        team: [{ name: 'CASOON', role: 'Maintainer', site: 'https://www.casoon.de' }],
-        technology: ['Astro 7', 'MDX', 'Tailwind CSS 4', 'TypeScript'],
-      },
-    }),
-    speedMeasure(),
-    postAudit({
-      preset: 'standard',
-      mode: process.env.POST_AUDIT_FAST === '1' ? 'fast' : 'full',
-      rules: {
-        filters: { exclude: ['404.html', 'de/**'] },
-        // Validates the @graph emitted by structured-data (useGraph: true).
-        structured_data_graph: { enabled: true },
-        severity: {
-          // Scrollable code blocks (<pre tabindex="0">) must stay keyboard-focusable (WCAG 2.1.1).
-          'keyboard/focusable-no-role': 'off',
-          // Markdown tables are plain GFM; Astro 7's default processor has no rehype hook to name them.
-          'tables/name-missing': 'off',
-        },
-      },
-    }),
-  ],
-
-  markdown: {
-    shikiConfig: {
-      theme: 'github-dark',
-      wrap: true,
-      transformers: [shikiStyleToClass],
-    },
-  },
-
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
-  },
-
-  // Astro reads the CSP only under security; a top-level csp key is silently ignored.
-  security: {
-    checkOrigin: true,
-    csp: {
-      algorithm: 'SHA-256',
-    },
-  },
-
-  image: {
-    service: { entrypoint: 'astro/assets/services/noop' },
-  },
-
-  vite: {
-    plugins: [tailwindcss()],
-    envDir: '../../',
-  },
-
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'de'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
-
-  build: {
-    inlineStylesheets: 'auto',
+    ],
   },
 });

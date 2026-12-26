@@ -26,17 +26,17 @@ Knowledge Core is a **monorepo template** for:
 
 <Callout type="info" title="Tip for Template Users">
 This is example content! You can customize it or replace it with your own content.
-Check SETUP.md for instructions.
+The [customization guide](https://casoon.github.io/knowledge-core/docs/guides/customizing/) shows how.
 </Callout>
 
 ## Platform Features
 
 ### 1. MDX-based Content
 
-All content is written in **MDX** - Markdown with React components:
+All content is written in **MDX** - Markdown with Astro components:
 
 ```mdx
-# Heading
+## Heading
 
 Normal text with **bold** and *italic*.
 
@@ -51,7 +51,7 @@ You can use components like Callouts, Quizzes, Exercises, and more.
 
 ### 3. Progress Tracking
 
-The platform can track your learning progress (localStorage-based).
+Mark a lesson as complete at the end of the page. Your progress is stored in this browser only.
 
 <Hint title="For Developers">
 The entire source code is open source! You can customize and extend everything.
@@ -69,10 +69,13 @@ Courses are organized into:
 ```
 Course: "Getting Started"
   ├── Module: "Introduction"
-  │   ├── Lesson 1: Welcome
-  │   └── Lesson 2: Features
-  └── Module: "Practice"
-      └── Lesson 3: First Steps
+  │   ├── Welcome
+  │   ├── Interactive Components
+  │   └── Interactive Quizzes
+  ├── Module: "Practice"
+  │   └── Advanced Features
+  └── Module: "AI Features"
+      └── AI Assistant
 ```
 
 ## Next Steps

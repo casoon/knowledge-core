@@ -1,26 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import LessonLayout from '../../../layouts/LessonLayout.astro';
+import { getCourseLessons, getPublishedCourses } from '../../../lib/courses';
 
 export async function getStaticPaths() {
-  const lessons = await getCollection('lessons');
-  return lessons.map((lesson) => ({
-    params: {
-      courseSlug: lesson.data.courseSlug,
-      lessonSlug: lesson.id,
-    },
-    props: { lesson },
-  }));
+  const courses = await getPublishedCourses();
+  const pages = await Promise.all(
+    courses.map(async (course) => {
+      const lessons = await getCourseLessons(course);
+      return lessons.map((lesson) => ({
+        params: { courseSlug: course.data.slug, lessonSlug: lesson.id },
+        props: { course, lesson, lessons },
+      }));
+    })
+  );
+  return pages.flat();
 }
 
-const { lesson } = Astro.props;
+const { course, lesson, lessons } = Astro.props;
 const { Content } = await render(lesson);
 ---
 
-<LessonLayout
-  frontmatter={lesson.data}
-  courseSlug={lesson.data.courseSlug}
-  lessonSlug={lesson.id}
->
+<LessonLayout course={course} lesson={lesson} lessons={lessons}>
   <Content />
 </LessonLayout>

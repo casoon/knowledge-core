@@ -1,6 +1,6 @@
 ---
 title: AI Chat Integration
-description: Deploy a RAG-based AI assistant that answers questions about your documentation and courses using Cloudflare Vectorize and Workers AI
+description: How the optional AI assistant answers questions from your documentation and courses, and how to adapt it
 category: guides
 order: 20
 tags: [ai, cloudflare, vectorize, workers-ai, rag]
@@ -9,9 +9,13 @@ status: stable
 
 import { Callout, Hint } from '@knowledge-core/ui';
 
-Knowledge Core ships with a ready-made AI assistant: a Cloudflare Worker that indexes your content with vector embeddings and answers visitor questions via Retrieval-Augmented Generation (RAG).
+Knowledge Core includes an optional AI assistant: a chat window on both sites and a Cloudflare Worker that answers from your own content. This technique is called Retrieval-Augmented Generation (RAG).
 
-## Architecture
+<Callout type="info" title="Setup">
+You need a Cloudflare account. The four steps are in the [AI assistant guide](https://casoon.github.io/knowledge-core/docs/guides/ai-chat/) of the template documentation. Without them, both sites work as usual and show no chat button.
+</Callout>
+
+## How a question is answered
 
 ```
 Visitor question
@@ -20,100 +24,33 @@ Visitor question
 ┌─────────────────────────────────────────┐
 │  chat-worker (Cloudflare Workers)       │
 │                                         │
-│  1. Embed question                      │
-│     @cf/baai/bge-large-en-v1.5         │
+│  1. Turn the question into a vector     │
+│     @cf/baai/bge-large-en-v1.5          │
 │              │                          │
-│  2. Semantic search                     │
-│     Cloudflare Vectorize               │
-│     (top 5 matching chunks)            │
+│  2. Find the 5 closest passages         │
+│     Cloudflare Vectorize                │
 │              │                          │
-│  3. Generate answer with context        │
-│     @cf/meta/llama-3-8b-instruct       │
+│  3. Answer from these passages          │
+│     @cf/zai-org/glm-4.7-flash           │
 │              │                          │
-│  4. Stream SSE response                 │
+│  4. Stream the answer                   │
 └─────────────────────────────────────────┘
       │
       ▼
  ChatWidget (browser)
 ```
 
-The content from `apps/docs` and `apps/courses` is chunked into ~800-character segments, embedded once, and stored in a Cloudflare Vectorize index. The Worker retrieves the most relevant chunks at query time — no full-text search, no keyword matching, pure semantic similarity.
+Cloudflare Vectorize is a database for vectors: lists of numbers that represent the meaning of a text. Texts with a similar meaning have similar vectors, so the assistant finds a passage even if it uses other words than the question.
 
-## Setup in four steps
-
-### Step 1 — Create the Vectorize index
-
-```bash
-CLOUDFLARE_ACCOUNT_ID=<your-account-id> \
-  wrangler vectorize create knowledge-core \
-  --preset="@cf/baai/bge-large-en-v1.5"
-```
-
-This creates an index with 1024 dimensions and cosine distance, pre-configured for the embedding model used by the ingest script.
-
-### Step 2 — Configure credentials
-
-Copy `.env.example` to `.env` and fill in your values:
-
-```bash
-cp .env.example .env
-```
-
-```ini
-# .env (gitignored — never commit this file)
-CLOUDFLARE_ACCOUNT_ID=your-account-id
-CLOUDFLARE_API_TOKEN=your-api-token
-CLOUDFLARE_VECTORIZE_INDEX=knowledge-core
-```
-
-<Callout type="info" title="Creating an API token">
-Go to **Cloudflare Dashboard → My Profile → API Tokens → Create Token**.  
-Use a Custom Token with two permissions:
-
-- Account > **Workers AI** — Edit
-- Account > **Vectorize** — Edit
-</Callout>
-
-<Callout type="warning" title="Keep secrets out of git">
-The `.env` file is already in `.gitignore`. Never add real tokens to `.env.example` or `wrangler.jsonc`.
-</Callout>
-
-### Step 3 — Ingest your content
-
-```bash
-pnpm run ingest
-```
-
-This script:
-1. Recursively finds all `.md` and `.mdx` files in `apps/docs` and `apps/courses`
-2. Strips frontmatter and cleans MDX syntax
-3. Splits each file into ~800-character semantic chunks
-4. Sends chunks in batches of 20 to the Cloudflare AI embeddings API
-5. Uploads the resulting vectors to Vectorize
-
-Re-run this command whenever you add or update significant content.
+`pnpm ingest` fills the database. It splits your pages and lessons into passages of about 800 characters and stores a vector for each. Run it again after content changes; it replaces changed passages and removes deleted ones.
 
 <Hint title="What gets indexed?">
-All files under `apps/docs/src/content/docs/` and `apps/courses/src/content/lessons/`. The chunk metadata includes the page title, file path, app name, and slug — the Worker uses these to cite sources in answers.
+All files under `apps/docs/src/content/docs/` and `apps/courses/src/content/lessons/`, except drafts and lessons of unpublished courses. Title, path and app are stored with each passage, so the assistant can name its sources.
 </Hint>
 
-### Step 4 — Deploy the chat worker
+## The chat window
 
-Update `ALLOWED_ORIGINS` in `apps/chat-worker/wrangler.jsonc` before deployment. Only these browser origins may call the Worker. If `namespace_id = "1001"` is already used by another rate-limit binding in your account, choose another positive integer.
-
-```bash
-pnpm --filter chat-worker run deploy
-```
-
-Wrangler uploads the Worker script and activates the Vectorize and AI bindings. The Worker is deployed to:
-
-```
-https://knowledge-core-chat-worker.<your-subdomain>.workers.dev
-```
-
-## Using the ChatWidget
-
-The `ChatWidget` component is already exported from `@knowledge-core/ui`. Add it to any Astro layout:
+Both apps show the `ChatWidget` when `PUBLIC_CHAT_ENDPOINT` is set at build time. You can also place it in a layout yourself:
 
 ```astro
 ---
@@ -129,47 +66,10 @@ import { ChatWidget } from '@knowledge-core/ui';
 
 | Prop | Default | Description |
 |---|---|---|
-| `apiEndpoint` | required | URL of the deployed chat worker |
-| `title` | `Knowledge AI Assistant` | Header text in the chat panel |
-| `placeholder` | `Ask AI about this project...` | Input field placeholder |
+| `apiEndpoint` | required | Address of the deployed chat worker |
+| `title` | `Knowledge AI Assistant` | Heading of the chat window |
+| `placeholder` | `Ask AI about this project...` | Placeholder of the input field |
 
-The widget streams Server-Sent Events from the Worker and renders the response incrementally, with basic Markdown formatting (bold, inline code, code blocks). The Worker restricts browser origins, request sizes, history roles, and request frequency before invoking Workers AI.
+## Changing how it answers
 
-## Updating the index
-
-Content changes are not automatically reflected — you need to re-ingest:
-
-```bash
-pnpm run ingest
-```
-
-The ingest script uses `insert` (not upsert), so if you re-run it with the same chunk IDs, Vectorize will deduplicate. For a full reset, delete and recreate the index:
-
-```bash
-wrangler vectorize delete knowledge-core
-CLOUDFLARE_ACCOUNT_ID=<id> wrangler vectorize create knowledge-core \
-  --preset="@cf/baai/bge-large-en-v1.5"
-pnpm run ingest
-```
-
-## Customizing the system prompt
-
-The system prompt is in `apps/chat-worker/src/index.ts`. Edit the `systemPrompt` variable to change the assistant's persona, language, or instructions:
-
-```typescript
-const systemPrompt = `You are a helpful AI assistant for Knowledge Core...
-Answer in the same language as the user's query.
-
-Context:
-${context || 'No specific documentation found.'}`;
-```
-
-## Local development
-
-Run the Worker locally with:
-
-```bash
-pnpm --filter chat-worker run dev
-```
-
-The Worker starts on `http://localhost:8787`. `AppShell` uses this endpoint automatically during local development. In production, set `PUBLIC_CHAT_ENDPOINT`; without it, the chat widget is not rendered.
+The instructions for the model are in `apps/chat-worker/src/index.ts`. Edit `systemPrompt` to change the assistant's tone, language or rules, then deploy the worker again. The two models are constants at the top of the same file.
