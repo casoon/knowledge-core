@@ -1,171 +1,52 @@
 # Contributing to Knowledge Core
 
-Danke für dein Interesse, zu Knowledge Core beizutragen! Wir freuen uns über Contributions aller Art.
+Bug reports, ideas and pull requests are welcome. Please be respectful and constructive.
 
-## Code of Conduct
+## Reporting a problem or an idea
 
-Wir erwarten von allen Contributors, dass sie respektvoll und konstruktiv miteinander umgehen.
+Check the [existing issues](https://github.com/casoon/knowledge-core/issues) first, then open a new one.
 
-## Wie kann ich beitragen?
+- **Bug:** steps to reproduce, what you expected, what happened, and your operating system and Node.js version.
+- **Idea:** what you want to achieve and why it helps.
+- **Question:** an issue is fine for that too.
 
-### Bug Reports
+## Pull requests
 
-Wenn du einen Bug findest:
-
-1. Überprüfe, ob das Problem bereits gemeldet wurde
-2. Erstelle ein neues Issue mit:
-   - Beschreibung des Problems
-   - Schritte zur Reproduktion
-   - Erwartetes vs. tatsächliches Verhalten
-   - System-Informationen (OS, Node-Version, etc.)
-
-### Feature Requests
-
-Für neue Features:
-
-1. Erstelle ein Issue mit dem Label "enhancement"
-2. Beschreibe:
-   - Was möchtest du erreichen?
-   - Warum ist das nützlich?
-   - Wie könnte es implementiert werden?
-
-### Pull Requests
-
-#### Setup
+Fork the repository, then:
 
 ```bash
-# Fork das Repository
-git clone https://github.com/yourusername/knowledge-core.git
+git clone https://github.com/<your-username>/knowledge-core.git
 cd knowledge-core
-
-# Dependencies installieren
 pnpm install
-
-# Neuen Branch erstellen
-git checkout -b feature/mein-feature
+git checkout -b fix/my-change
 ```
 
-#### Development
+Before you open the pull request:
 
 ```bash
-# Development-Server starten
-pnpm dev
-
-# Code und Formatierung prüfen
-pnpm check
-
-# Typen, Tests und Produktions-Build prüfen
+pnpm check        # Biome: lint and format
 pnpm type-check
-pnpm test
+pnpm test         # unit tests
 pnpm build
+pnpm test:e2e     # browser tests against the built sites
 ```
 
-#### Commit Guidelines
+`pnpm test:e2e` needs a browser once: `pnpm exec playwright install chromium`.
 
-Verwende aussagekräftige Commit-Messages:
+- Say what changes and why. Add screenshots if the interface changes.
+- Add unit tests for new logic, and a browser test in `e2e/` for new interaction.
+- Update `docs/` if usage changes, and add an entry under `## [Unreleased]` in `CHANGELOG.md` for anything users notice.
+- Prefix commit messages with the kind of change: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 
-```
-feat: Add new Quiz component
-fix: Resolve navigation bug in sidebar
-docs: Update installation guide
-style: Format code with Biome
-refactor: Simplify theme toggle logic
-test: Add tests for Quiz component
-chore: Update dependencies
-```
+## Conventions
 
-#### Pull Request Process
+- The interface, content and documentation are in English.
+- Shared components belong in `packages/ui/src/components/` and are exported from `packages/ui/src/index.ts`.
+- Use the colours and sizes from `packages/styles`, so that dark mode works without extra code.
+- Apps import from `packages/`, never from each other.
 
-1. **Update Dokumentation** - falls dein PR das API ändert
-2. **Tests hinzufügen** - für neue Features
-3. **Code formatieren** - `pnpm format`
-4. **Beschreibung** - erkläre was und warum
-5. **Screenshots** - bei UI-Änderungen
+The [project structure](https://casoon.github.io/knowledge-core/docs/getting-started/project-structure/) shows where things are.
 
-### Dokumentation
+## License
 
-Hilf uns, die Docs zu verbessern:
-
-- Tippfehler korrigieren
-- Beispiele hinzufügen
-- Erklärungen verbessern
-- Neue Guides schreiben
-
-## Development Guidelines
-
-### Code Style
-
-- TypeScript für alle neuen Dateien
-- Biome für Linting und Formatierung
-- Aussagekräftige Variablennamen
-
-### Komponenten
-
-Neue UI-Komponenten gehören nach `packages/ui/src/components/`:
-
-```typescript
----
-export interface Props {
-  title: string;
-  // ...
-}
-
-const { title } = Astro.props;
----
-
-<div class="my-component">
-  {title}
-</div>
-```
-
-### Styles
-
-- Nutze Tailwind-Klassen
-- CSS-Variablen aus `tokens.css`
-- Dark Mode unterstützen
-- Responsive Design
-
-### Content
-
-- MDX für alle Inhalte
-- Zod-Schemas für Frontmatter
-- Aussagekräftige Titel und Beschreibungen
-- Tags für Durchsuchbarkeit
-
-## Project Structure
-
-```
-knowledge-core/
-├── apps/           # Anwendungen
-│   ├── docs/       # Dokumentation
-│   └── courses/    # Kurse
-├── packages/       # Shared Packages
-│   ├── ui/         # Komponenten
-│   ├── styles/     # Theming
-│   ├── content-model/  # Types
-│   └── config/     # Configs
-```
-
-## Testing
-
-Vitest deckt Content-Schemas, Sidebar-/Lesson-Utilities, i18n und die Request-Validierung des Chat-Workers ab:
-
-```bash
-pnpm test
-```
-
-Für neue Logik sollen passende Unit-Tests ergänzt werden. UI-Interaktionen benötigen zusätzlich einen manuellen Browser-Test oder einen fokussierten E2E-Test.
-
-## Fragen?
-
-- Erstelle ein Issue für Fragen
-- Diskutiere in GitHub Discussions
-- Schau in bestehende Issues
-
-## Lizenz
-
-Indem du beiträgst, stimmst du zu, dass deine Contributions unter der MIT-Lizenz lizenziert werden.
-
----
-
-Danke für deine Contribution! 🎉
+Your contributions are published under the [MIT License](LICENSE).

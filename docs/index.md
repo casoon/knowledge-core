@@ -14,17 +14,17 @@ The template's own sites run at [kc-docs.casoon.dev](https://kc-docs.casoon.dev)
 
 | Path                    | Contents                                                              |
 | ----------------------- | --------------------------------------------------------------------- |
-| `apps/docs`             | Documentation site: MDX pages, configurable sidebar, English and German |
+| `apps/docs`             | Documentation site: MDX pages, configurable sidebar, search           |
 | `apps/courses`          | Course platform: course definitions in JSON, lessons in MDX, progress |
 | `apps/chat-worker`      | Cloudflare Worker behind the AI assistant (RAG over Vectorize)        |
 | `packages/ui`           | Astro components shared by both sites, including `ChatWidget`         |
 | `packages/styles`       | Tailwind CSS 4 setup and design tokens                                |
 | `packages/content-model`| Zod schemas for docs, courses, lessons and the sidebar                |
 | `packages/config`       | Shared TypeScript and Biome configuration                             |
-| `packages/shared`       | i18n dictionaries and helpers                                         |
+| `packages/shared`       | UI texts and language helpers                                         |
 | `scripts`               | `ingest-content.ts` (content → Vectorize) and `update-badges.sh`      |
 
-Both sites ship with built-in structured data (`@casoon/astro-structured-data`), generated site
+Both sites come with a Pagefind search index, built-in structured data (`@casoon/astro-structured-data`), generated site
 files (`robots.txt`, `sitemap.xml`, `llms.txt`, `humans.txt` via `@casoon/astro-site-files`), and an
 offline post-build quality audit (`@casoon/astro-post-audit`).
 
@@ -34,8 +34,8 @@ offline post-build quality audit (`@casoon/astro-post-audit`).
   there to be replaced.
 - **Your branding.** Package scope, logo, footer and colours are set in a handful of files, see
   [Make it your own](guides/customizing/).
-- **Hosting.** The sites build to static files; the README describes Cloudflare Pages, Vercel and
-  Netlify. The AI assistant needs a Cloudflare account and is optional.
+- **Hosting.** The sites build to static files, see [Deployment](guides/deployment/) for Cloudflare
+  Pages, Vercel and Netlify. The AI assistant needs a Cloudflare account and is optional.
 
 ## How the docs are organised
 

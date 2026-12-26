@@ -15,7 +15,8 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 ### Changed
 
 - **Apps:** the demo configuration uses the deployed addresses `kc-docs.casoon.dev` and `kc-courses.casoon.dev` for canonical URLs, sitemap and social images.
-
+- **Docs:** `docs/` is the only documentation of the template; the README is a short overview and `SETUP.md` is merged into [Make it your own](https://casoon.github.io/knowledge-core/docs/guides/customizing/).
+- **Courses:** a lesson lists its goals under "What you will learn" instead of "Course Content" with check marks.
 - **Pages:** the project site uses the current shared theme (0.30.4).
 - **Pages:** the footer links the matching CASOON service page.
 - **Dependencies:** `@casoon/astro-structured-data` 2.14.1 and `@casoon/astro-post-audit` 0.14.2; post-audit now validates the structured-data `@graph`.
@@ -36,12 +37,12 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 - **Chat:** answers no longer contain fragments of the data stream, conversations continue after the sixth question, code blocks are displayed correctly and Escape closes the window.
 - **Chat:** `pnpm ingest` updates changed texts, skips drafts and unpublished courses, and deletes entries whose text no longer exists.
 - **Docs:** the documentation overview no longer lists drafts.
+- **Docs:** the instructions match the code again, among them the command for renaming the package scope, the required Node.js version, color formats and the start command on the home page.
 - **Languages:** `switchLocalePath` no longer mistakes paths such as `/developers/` for a language prefix.
 - **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.
 - **Accessibility:** tab panels carry `role="tabpanel"`, the language menu is a plain link list instead of a listbox, sidebar landmarks are named, and lesson pagination links name their target, the lesson navigation is a named landmark, and the home logo link carries `aria-current`.
 - **Design tokens:** status colors (success, warning, error, info) are darkened in light mode to reach 4.5:1 contrast on their tinted backgrounds.
 - **Post-audit:** `tables/name-missing` and `links/ambiguous-name` are switched off with a reason in the app configs.
-
 
 ## [0.4.0] - 2026-12-10
 

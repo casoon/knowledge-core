@@ -17,8 +17,8 @@ order: 1
 | Script                 | Runs                                             |
 | ---------------------- | ------------------------------------------------ |
 | `pnpm build`           | `build:docs`, `build:courses`, `build:worker` in that order |
-| `pnpm build:docs`      | `astro build` in `apps/docs`                     |
-| `pnpm build:courses`   | `astro build` in `apps/courses`                  |
+| `pnpm build:docs`      | `astro build` and the Pagefind index in `apps/docs` |
+| `pnpm build:courses`   | `astro build` and the Pagefind index in `apps/courses` |
 | `pnpm build:worker`    | `wrangler deploy --dry-run --outdir dist` for the chat worker |
 | `pnpm preview`         | preview of every app                             |
 | `pnpm preview:docs`    | preview of the docs site                         |
@@ -33,8 +33,9 @@ order: 1
 | `pnpm format`     | `biome format --write .`                                    |
 | `pnpm lint`       | `biome lint .`                                              |
 | `pnpm type-check` | `astro check` for docs and courses, the worker's types and `tsc`, then `type-check:scripts` |
-| `pnpm test`       | Vitest in `@knowledge-core/content-model`, `@knowledge-core/shared` and `chat-worker` |
+| `pnpm test`       | Vitest in `@knowledge-core/content-model`, `@knowledge-core/shared`, `@knowledge-core/ui` and `chat-worker` |
 | `pnpm test:watch` | the same tests in watch mode                                |
+| `pnpm test:e2e`   | Playwright tests in `e2e/` against the built sites; build both first |
 | `pnpm linkcheck`  | builds the docs site and checks its internal links with `check-html-links` |
 
 ## Other

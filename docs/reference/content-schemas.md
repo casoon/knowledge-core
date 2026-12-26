@@ -42,6 +42,7 @@ The schemas are wired into the content collections in `apps/docs/src/content.con
 | `tags`                  | string[]                               | `[]`     |
 | `track`                 | string                                 | –        |
 | `prerequisites`         | string[]                               | `[]`     |
+| `modules`               | string[], module names in teaching order | `[]`   |
 | `thumbnail`             | string                                 | –        |
 | `published`             | boolean                                | `true`   |
 

@@ -17,11 +17,12 @@ The worker in `apps/chat-worker/src/index.ts` handles `POST /chat`:
    history messages.
 3. Embeds the question with `@cf/baai/bge-large-en-v1.5`.
 4. Queries Vectorize for the top 5 chunks and keeps those with a score of at least 0.55.
-5. Sends them with the question to `@cf/meta/llama-3-8b-instruct` and streams the answer back as
+5. Sends them with the question to `@cf/zai-org/glm-4.7-flash` and streams the answer back as
    server-sent events.
 
 The system prompt asks the model to cite source paths and to say so when the documentation does
-not cover a question.
+not cover a question. The embedding model is made for English; questions in other languages find
+fewer matches. Both models are constants at the top of the file.
 
 ## Setup
 
@@ -59,7 +60,10 @@ pnpm run ingest
 
 `scripts/ingest-content.ts` reads every `.md` and `.mdx` file under `apps/docs/src/content/docs`
 and `apps/courses/src/content/lessons`, splits it into chunks of about 800 characters, embeds them
-in batches of 20 and uploads the vectors. Run it again after significant content changes.
+in batches of 20 and uploads the vectors. Drafts and lessons of unpublished courses are left out.
+
+Run it again after content changes. It overwrites changed chunks and deletes the entries of texts
+that no longer exist. Changing the embedding model requires a new index.
 
 ### 4. Deploy the worker
 

@@ -48,7 +48,11 @@ pnpm dev:courses   # http://localhost:4322
 ```
 
 `pnpm dev` also starts the chat worker with `wrangler dev` on `http://localhost:8787`. During
-local development the sites use that endpoint automatically.
+local development the sites use that endpoint automatically. The worker needs a Cloudflare account
+to answer; the two sites do not.
+
+Search has no results in development, because the index is created from the built pages. Use
+`pnpm build:docs` and `pnpm preview:docs` to try it.
 
 ## Build
 
@@ -57,5 +61,14 @@ pnpm build           # docs, courses, then a dry-run bundle of the chat worker
 pnpm build:docs
 pnpm build:courses
 ```
+
+## If something does not work
+
+- **A page or lesson is missing.** Check that the file is in the right folder, that `draft` is not
+  set, and that a lesson's `courseSlug` matches the `slug` of a course with `published: true`.
+- **The build stops with a schema error.** The message names the file and the field; the allowed
+  values are in the [content schemas](../../reference/content-schemas/).
+- **A port is taken.** Run `pnpm --filter docs exec astro dev --port 4323`.
+- **Dependencies are broken.** Run `pnpm clean`, then `pnpm install`.
 
 Continue with the [project structure](../project-structure/).
