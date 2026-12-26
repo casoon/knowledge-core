@@ -65,6 +65,14 @@ export function isLessonCompleted(courseSlug: string, lessonSlug: string): boole
 }
 
 /**
+ * Number of completed lessons, capped at the course's current lesson count
+ * (stored progress can include lessons that were removed since).
+ */
+export function getCompletedCount(courseSlug: string, lessonCount: number): number {
+  return Math.min(getCourseProgress(courseSlug).completedLessons.length, lessonCount);
+}
+
+/**
  * Mark current lesson as visited (for auto-tracking)
  */
 export function markLessonVisited(courseSlug: string, lessonSlug: string): void {

@@ -12,6 +12,16 @@ export interface Props {
 }
 
 const { questions, title = 'Quiz' } = Astro.props;
+
+// MDX props are not type-checked: a missing or wrong answer index must fail the build.
+for (const { question, options, correctAnswer } of questions) {
+  if (options[correctAnswer] === undefined) {
+    throw new Error(
+      `Quiz question "${question}": correctAnswer must be an index into options (0–${options.length - 1}), got ${correctAnswer}.`
+    );
+  }
+}
+
 const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
 ---
 
@@ -111,6 +121,20 @@ const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
     const quizId = quizContainer.dataset.quizId;
     const questions: QuizQuestion[] = JSON.parse(quizContainer.dataset.questions ?? "[]");
     const resultDiv = quizContainer.querySelector("[data-result]");
+
+    if (checkButton.dataset.checked === "true") {
+      for (const input of quizContainer.querySelectorAll<HTMLInputElement>("input:checked")) {
+        input.checked = false;
+      }
+      for (const feedback of quizContainer.querySelectorAll("[data-feedback]")) {
+        feedback.classList.add("hidden");
+      }
+      resultDiv?.classList.add("hidden");
+      checkButton.dataset.checked = "false";
+      checkButton.textContent = "Check Answers";
+      return;
+    }
+
     let correct = 0;
     const total = questions.length;
 
@@ -155,6 +179,7 @@ const quizId = `quiz-${Math.random().toString(36).substring(7)}`;
       resultDiv.textContent = `Result: ${correct} of ${total} correct (${percentage}%)`;
     }
 
+    checkButton.dataset.checked = "true";
     checkButton.textContent = "Try Again";
   });
 </script>

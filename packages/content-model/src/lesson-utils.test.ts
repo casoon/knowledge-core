@@ -18,6 +18,19 @@ describe('sortLessons', () => {
     expect(sortLessons(lessons).map((l) => l.id)).toEqual(['b', 'a', 'c']);
   });
 
+  it('follows the given module order and appends unlisted modules', () => {
+    const lessons = makeLessons([
+      { id: 'advanced', module: 'Advanced', order: 1 },
+      { id: 'extra', module: 'Extra', order: 1 },
+      { id: 'intro', module: 'Introduction', order: 1 },
+    ]);
+    expect(sortLessons(lessons, ['Introduction', 'Advanced']).map((l) => l.id)).toEqual([
+      'intro',
+      'advanced',
+      'extra',
+    ]);
+  });
+
   it('does not mutate the input array', () => {
     const lessons = makeLessons([
       { id: 'a', module: 'B', order: 1 },

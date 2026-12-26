@@ -13,6 +13,8 @@ export const courseFrontmatterSchema = z.object({
   tags: z.array(z.string()).default([]),
   track: z.optional(z.string()),
   prerequisites: z.array(z.string()).default([]),
+  /** Module names in teaching order; modules not listed follow alphabetically. */
+  modules: z.array(z.string()).default([]),
   thumbnail: z.optional(z.string()),
   published: z.boolean().default(true),
 });

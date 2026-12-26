@@ -1,5 +1,6 @@
 ---
 import { LEVEL_COLORS, LEVEL_LABELS, type Level } from '../../constants';
+import { formatDuration } from '../../format';
 
 export interface Props {
   /** Course title */
@@ -58,7 +59,7 @@ const { title, description, level, estimatedMinutes, tags, href, progress, lesso
             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
           ></path>
         </svg>
-        <span>{Math.round(estimatedMinutes / 60)} h</span>
+        <span>{formatDuration(estimatedMinutes)}</span>
       </div>
       {
         lessonCount !== undefined && (

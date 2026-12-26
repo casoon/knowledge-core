@@ -9,6 +9,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 - **Search:** the build of both apps creates the Pagefind index, so the search dialog returns results.
 - **Navigation:** the docs page list is available on small screens as a collapsible "Browse pages" section.
+- **Courses:** lessons can be marked as complete, and `modules` in the course file sets the teaching order of the modules.
 - **Contributors:** Playwright tests in `e2e/` run against the built apps (`pnpm test:e2e`).
 
 ### Changed
@@ -27,6 +28,10 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 - **Search:** the search field in the docs sidebar opens the search dialog; it had no function before.
 - **Navigation:** the menu button stays on screen on narrow phones.
+- **Courses:** the sample course starts with the welcome lesson instead of the alphabetically first module.
+- **Courses:** course page, start page and lesson navigation show the stored progress; the navigation no longer ticks off lessons nobody completed.
+- **Courses:** pages of courses with `published: false` are no longer built, and durations read "1 h 18 min" instead of a rounded hour.
+- **Quiz:** a missing or invalid `correctAnswer` fails the build, "Try Again" clears the answers, and the quiz switch is labelled in English.
 - **Docs:** the documentation overview no longer lists drafts.
 - **Languages:** `switchLocalePath` no longer mistakes paths such as `/developers/` for a language prefix.
 - **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.

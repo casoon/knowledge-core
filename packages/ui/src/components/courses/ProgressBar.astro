@@ -3,18 +3,20 @@ export interface Props {
   current: number;
   total: number;
   showLabel?: boolean;
+  /** Shows the visitor's stored progress in this course instead of `current` */
+  courseSlug?: string;
 }
 
-const { current, total, showLabel = true } = Astro.props;
+const { current, total, showLabel = true, courseSlug } = Astro.props;
 const percentage = Math.round((current / total) * 100);
 ---
 
-<div class="progress-bar">
+<div class="progress-bar" data-progress-course={courseSlug} data-progress-total={total}>
   {
     showLabel && (
       <div class="flex items-center justify-between text-sm text-text-muted mb-2">
         <span>Progress</span>
-        <span>
+        <span data-progress-label>
           {current} / {total} ({percentage}%)
         </span>
       </div>
@@ -33,3 +35,25 @@ const percentage = Math.round((current / total) * 100);
     </div>
   </div>
 </div>
+
+<script>
+  import { getCompletedCount } from "../../scripts/progress";
+
+  document.addEventListener("astro:page-load", () => {
+    for (const el of document.querySelectorAll<HTMLElement>("[data-progress-course]")) {
+      const total = Number(el.dataset.progressTotal);
+      const completed = getCompletedCount(el.dataset.progressCourse ?? "", total);
+      const percentage = Math.round((completed / total) * 100);
+
+      const label = el.querySelector("[data-progress-label]");
+      if (label) label.textContent = `${completed} / ${total} (${percentage}%)`;
+
+      const bar = el.querySelector<HTMLElement>('[role="progressbar"]');
+      if (bar) {
+        bar.dataset.width = String(percentage);
+        bar.style.width = `${percentage}%`;
+        bar.setAttribute("aria-valuenow", String(completed));
+      }
+    }
+  });
+</script>

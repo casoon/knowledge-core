@@ -13,12 +13,21 @@ export interface LessonNavigation<T extends LessonLike> {
   currentIndex: number;
 }
 
-export function sortLessons<T extends LessonLike>(lessons: T[]): T[] {
-  return [...lessons].sort((a, b) => {
-    const modCmp = a.data.module.localeCompare(b.data.module);
-    if (modCmp !== 0) return modCmp;
-    return a.data.orderInModule - b.data.orderInModule;
-  });
+/**
+ * Sorts lessons by module and position. Modules follow `moduleOrder` (the course's `modules`);
+ * modules missing there come last, alphabetically.
+ */
+export function sortLessons<T extends LessonLike>(lessons: T[], moduleOrder: string[] = []): T[] {
+  const rank = (module: string) => {
+    const index = moduleOrder.indexOf(module);
+    return index === -1 ? moduleOrder.length : index;
+  };
+  return [...lessons].sort(
+    (a, b) =>
+      rank(a.data.module) - rank(b.data.module) ||
+      a.data.module.localeCompare(b.data.module) ||
+      a.data.orderInModule - b.data.orderInModule
+  );
 }
 
 export function groupLessonsByModule<T extends LessonLike>(lessons: T[]): Record<string, T[]> {

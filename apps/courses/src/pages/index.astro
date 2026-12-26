@@ -4,9 +4,9 @@ import { OrganizationSchema, WebSiteSchema } from '@casoon/astro-structured-data
 import { AppShell, CourseCard, Footer, NavBar, TotalProgress } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import CoursesFeatures from '../components/CoursesFeatures.astro';
+import { getPublishedCourses } from '../lib/courses';
 
-const courses = await getCollection('courses');
-const publishedCourses = courses.filter((course) => course.data.published);
+const publishedCourses = await getPublishedCourses();
 
 const lessons = await getCollection('lessons');
 const coursesWithLessonCount = publishedCourses.map((course) => ({

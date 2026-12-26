@@ -1,17 +1,16 @@
 ---
 /**
- * QuizToggle - Schaltet Quizze global ein/aus
+ * QuizToggle - Shows or hides all quizzes
  *
- * Speichert die Einstellung in localStorage.
- * Quizze werden per CSS ausgeblendet wenn deaktiviert.
+ * Stores the choice in localStorage; hidden quizzes are switched off via CSS.
  */
 ---
 
 <button
   type="button"
   class="quiz-toggle inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium rounded-full border transition-colors"
-  aria-label="Quizze ein-/ausblenden"
-  title="Quizze ein-/ausblenden"
+  aria-label="Hide quizzes"
+  title="Hide quizzes"
   aria-pressed="true"
 >
   <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +63,7 @@
   function syncButtons(): void {
     const enabled = !document.documentElement.classList.contains("quiz-hidden");
     for (const btn of document.querySelectorAll(".quiz-toggle")) {
-      const label = enabled ? "Quizze ausblenden" : "Quizze einblenden";
+      const label = enabled ? "Hide quizzes" : "Show quizzes";
       btn.setAttribute("aria-pressed", enabled.toString());
       btn.setAttribute("title", label);
       btn.setAttribute("aria-label", label);

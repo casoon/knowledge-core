@@ -18,12 +18,14 @@ export interface Props {
 }
 
 const { courseTitle, courseSlug, lessons, currentLessonSlug, lessonsByModule } = Astro.props;
-
-const currentIndex = lessons.findIndex((l) => l.id === currentLessonSlug);
-const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
 ---
 
-<aside id="lesson-nav" class="lesson-nav" aria-label="Course navigation">
+<aside
+  id="lesson-nav"
+  class="lesson-nav"
+  aria-label="Course navigation"
+  data-course-slug={courseSlug}
+>
   <button
     id="lesson-nav-toggle"
     class="lesson-nav-toggle"
@@ -52,11 +54,9 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
         {courseTitle}
       </a>
       <div class="progress-info">
-        <span class="progress-text"
-          >{currentIndex + 1} of {lessons.length} lessons</span
-        >
+        <span class="progress-text">0 of {lessons.length} completed</span>
         <div class="progress-bar-container">
-          <div class="progress-bar-fill" data-width={progress}></div>
+          <div class="progress-bar-fill"></div>
         </div>
       </div>
     </div>
@@ -69,37 +69,15 @@ const progress = Math.round(((currentIndex + 1) / lessons.length) * 100);
             <ul class="lesson-list">
               {moduleLessons.map((lesson, idx) => {
                 const isActive = lesson.id === currentLessonSlug;
-                const lessonIndex = lessons.findIndex(
-                  (l) => l.id === lesson.id,
-                );
-                const isCompleted = lessonIndex < currentIndex;
                 return (
                   <li>
                     <a
                       href={`/courses/${courseSlug}/${lesson.id}/`}
-                      class:list={[
-                        "lesson-link",
-                        { active: isActive },
-                        { completed: isCompleted },
-                      ]}
+                      class:list={["lesson-link", { active: isActive }]}
+                      data-lesson-slug={lesson.id}
                       aria-current={isActive ? "page" : undefined}
                     >
-                      <span class="lesson-number">
-                        {isCompleted ? (
-                          <svg aria-hidden="true"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="3"
-                          >
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                        ) : (
-                          idx + 1
-                        )}
-                      </span>
+                      <span class="lesson-number">{idx + 1}</span>
                       <span class="lesson-title">{lesson.data.title}</span>
                       <span class="lesson-time">
                         {lesson.data.estimatedMinutes}m

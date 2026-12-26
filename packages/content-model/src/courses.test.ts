@@ -21,6 +21,7 @@ describe('courseFrontmatterSchema', () => {
     const result = courseFrontmatterSchema.parse(base);
     expect(result.tags).toEqual([]);
     expect(result.prerequisites).toEqual([]);
+    expect(result.modules).toEqual([]);
     expect(result.published).toBe(true);
   });
 

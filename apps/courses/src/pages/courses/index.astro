@@ -3,9 +3,9 @@ import { AppShell, CourseCard, Footer, NavBar } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import { getCollection } from 'astro:content';
 import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
+import { getPublishedCourses } from '../../lib/courses';
 
-const courses = await getCollection('courses');
-const publishedCourses = courses.filter((course) => course.data.published);
+const publishedCourses = await getPublishedCourses();
 const allLessons = await getCollection('lessons');
 const lessonCountByCourse = allLessons.reduce(
   (acc, lesson) => {

@@ -1,40 +1,41 @@
 ---
-import { AppShell, Footer, LessonNav, NavBar, PageHeader, SidebarLayout } from '@knowledge-core/ui';
+import {
+  AppShell,
+  Footer,
+  LessonComplete,
+  LessonNav,
+  NavBar,
+  PageHeader,
+  SidebarLayout,
+} from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import '@knowledge-core/styles/prose.css';
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { BreadcrumbSchema } from '@casoon/astro-structured-data/components';
-import type { LessonFrontmatter } from '@knowledge-core/content-model';
 import {
   getLessonNavigation,
   groupLessonsByModule,
-  sortLessons,
 } from '@knowledge-core/content-model/lesson-utils';
 import { getTranslations } from '@knowledge-core/shared/i18n';
 
 export interface Props {
-  frontmatter: LessonFrontmatter;
-  courseSlug: string;
-  lessonSlug: string;
+  course: CollectionEntry<'courses'>;
+  lesson: CollectionEntry<'lessons'>;
+  /** All lessons of the course in teaching order */
+  lessons: CollectionEntry<'lessons'>[];
 }
 
-const { frontmatter, courseSlug, lessonSlug } = Astro.props;
+const { course, lesson, lessons } = Astro.props;
+const frontmatter = lesson.data;
+const lessonSlug = lesson.id;
+const courseSlug = course.data.slug;
+const courseTitle = course.data.title;
 
 const t = getTranslations(Astro.currentLocale ?? 'en');
 
-const course = await getCollection('courses').then((courses) =>
-  courses.find((c) => c.data.slug === courseSlug)
-);
-
-const rawLessons = await getCollection('lessons', ({ data }) => {
-  return data.courseSlug === courseSlug;
-});
-
-const allLessons = sortLessons(rawLessons);
-const lessonsByModule = groupLessonsByModule(allLessons);
-const { prevLesson, nextLesson } = getLessonNavigation(allLessons, lessonSlug);
+const lessonsByModule = groupLessonsByModule(lessons);
+const { prevLesson, nextLesson } = getLessonNavigation(lessons, lessonSlug);
 const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
-const courseTitle = course?.data.title || 'Course';
 const lessonDescription =
   frontmatter.goals && frontmatter.goals.length > 0
     ? frontmatter.goals.join(' · ')
@@ -64,7 +65,7 @@ const lessonDescription =
     courseNav={{
       courseTitle: courseTitle,
       courseSlug: courseSlug,
-      lessons: allLessons.map((l) => ({
+      lessons: lessons.map((l) => ({
         id: l.id,
         title: l.data.title,
         module: l.data.module,
@@ -162,9 +163,16 @@ const lessonDescription =
         )
       }
 
+      <LessonComplete
+        courseSlug={courseSlug}
+        lessonSlug={lessonSlug}
+        nextLessonHref={nextLesson ? `/courses/${courseSlug}/${nextLesson.id}/` : undefined}
+        courseOverviewHref={`/courses/${courseSlug}/`}
+      />
+
       <!-- Navigation -->
       <div
-        class="flex items-center justify-between pt-8 border-t border-border"
+        class="flex items-center justify-between mt-8 pt-8 border-t border-border"
       >
         {
           prevLesson ? (
@@ -223,9 +231,7 @@ const lessonDescription =
               </svg>
             </a>
           ) : (
-            <a href={`/courses/${courseSlug}/`} class="btn btn-primary">
-              Complete Course
-            </a>
+            <div />
           )
         }
       </div>
@@ -233,9 +239,9 @@ const lessonDescription =
   </SidebarLayout>
 
   <LessonNav
-    courseTitle={course?.data.title || "Course"}
+    courseTitle={courseTitle}
     courseSlug={courseSlug}
-    lessons={allLessons}
+    lessons={lessons}
     currentLessonSlug={lessonSlug}
     lessonsByModule={lessonsByModule}
   />

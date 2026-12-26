@@ -30,3 +30,4 @@ export { default as NavBar } from './components/navigation/NavBar.astro';
 export { default as QuizToggle } from './components/navigation/QuizToggle.astro';
 export { default as SearchBar } from './components/navigation/SearchBar.astro';
 export * from './constants';
+export { formatDuration } from './format';

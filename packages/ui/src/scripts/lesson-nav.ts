@@ -57,26 +57,20 @@ export function initLessonNav(): void {
 }
 
 function updateCompletionStatus(nav: HTMLElement): void {
-  // Get course slug from current URL
-  const pathParts = window.location.pathname.split('/').filter(Boolean);
-  if (pathParts.length < 2 || pathParts[0] !== 'courses') return;
-
-  const courseSlug = pathParts[1];
-  const progress = getCourseProgress(courseSlug);
-  const completedLessons = progress.completedLessons;
+  const { completedLessons } = getCourseProgress(nav.dataset.courseSlug ?? '');
+  const links = nav.querySelectorAll<HTMLElement>('.lesson-link');
+  let completedCount = 0;
 
   // Update each lesson link
-  for (const link of nav.querySelectorAll('.lesson-link')) {
-    const href = link.getAttribute('href') || '';
-    const lessonSlug = href.split('/').pop();
-
-    if (lessonSlug && completedLessons.includes(lessonSlug)) {
+  for (const link of links) {
+    if (completedLessons.includes(link.dataset.lessonSlug ?? '')) {
+      completedCount++;
       link.classList.add('completed');
 
       // Update the lesson number to show checkmark
       const lessonNumber = link.querySelector('.lesson-number');
       if (lessonNumber && !lessonNumber.querySelector('svg')) {
-        lessonNumber.innerHTML = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        lessonNumber.innerHTML = `<svg role="img" aria-label="Completed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
           <polyline points="20 6 9 17 4 12" />
         </svg>`;
       }
@@ -84,9 +78,7 @@ function updateCompletionStatus(nav: HTMLElement): void {
   }
 
   // Update progress bar
-  const allLessons = nav.querySelectorAll('.lesson-link').length;
-  const completedCount = completedLessons.length;
-  const progressPercent = allLessons > 0 ? Math.round((completedCount / allLessons) * 100) : 0;
+  const progressPercent = Math.round((completedCount / links.length) * 100);
 
   const progressBar = nav.querySelector('.progress-bar-fill') as HTMLElement;
   const progressText = nav.querySelector('.progress-text');
@@ -96,6 +88,6 @@ function updateCompletionStatus(nav: HTMLElement): void {
   }
 
   if (progressText) {
-    progressText.textContent = `${completedCount} von ${allLessons} erledigt`;
+    progressText.textContent = `${completedCount} of ${links.length} completed`;
   }
 }

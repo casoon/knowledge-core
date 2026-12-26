@@ -73,7 +73,7 @@ const totalLessons = courses.reduce((sum, c) => sum + c.lessonCount, 0);
 </div>
 
 <script>
-  import { safeGetItem } from "../../scripts/storage";
+  import { getCompletedCount } from "../../scripts/progress";
 
   function initTotalProgress(): void {
     const container = document.querySelector("[data-total-progress]");
@@ -96,18 +96,7 @@ const totalLessons = courses.reduce((sum, c) => sum + c.lessonCount, 0);
     let completedTotal = 0;
 
     courses.forEach((course) => {
-      const progressKey = `course-progress-${course.slug}`;
-      const progressData = safeGetItem(progressKey);
-
-      let completed = 0;
-      if (progressData) {
-        try {
-          const parsed = JSON.parse(progressData);
-          completed = Array.isArray(parsed) ? parsed.length : 0;
-        } catch {
-          completed = 0;
-        }
-      }
+      const completed = getCompletedCount(course.slug, course.lessonCount);
 
       completedTotal += completed;
       const coursePercent =

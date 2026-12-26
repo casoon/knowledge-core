@@ -44,9 +44,9 @@ const { courseSlug, lessonSlug, nextLessonHref, courseOverviewHref } = Astro.pro
           </svg>
         </div>
         <div>
-          <h3 class="font-semibold text-text" data-completion-title>
+          <h2 class="font-semibold text-text" data-completion-title>
             Complete Lesson
-          </h3>
+          </h2>
           <p class="text-sm text-text-muted" data-completion-subtitle>
             Mark this lesson as complete
           </p>
@@ -75,25 +75,13 @@ const { courseSlug, lessonSlug, nextLessonHref, courseOverviewHref } = Astro.pro
         <span data-button-text>Mark as Complete</span>
       </button>
 
-      {
-        nextLessonHref ? (
-          <a
-            href={nextLessonHref}
-            class="btn btn-secondary hidden"
-            data-next-button
-          >
-            Next Lesson →
-          </a>
-        ) : (
-          <a
-            href={courseOverviewHref}
-            class="btn btn-secondary hidden"
-            data-next-button
-          >
-            Complete Course
-          </a>
-        )
-      }
+      <a
+        href={nextLessonHref ?? courseOverviewHref}
+        class="btn btn-secondary hidden"
+        data-next-button
+      >
+        {nextLessonHref ? 'Next Lesson →' : 'Course Overview'}
+      </a>
     </div>
   </div>
 </div>
