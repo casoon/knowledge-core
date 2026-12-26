@@ -12,6 +12,7 @@ import '@knowledge-core/styles/global.css';
 import type { CollectionEntry } from 'astro:content';
 import { BreadcrumbSchema, Schema } from '@casoon/astro-structured-data/components';
 import { groupLessonsByModule } from '@knowledge-core/content-model/lesson-utils';
+import { getNavLinks } from '../../../config/navigation';
 import { getCourseLessons, getPublishedCourses } from '../../../lib/courses';
 
 export async function getStaticPaths() {
@@ -59,10 +60,7 @@ const siteOrigin = Astro.site?.origin ?? Astro.url.origin;---
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Courses', href: '/courses/', active: true },
-      { text: 'Getting Started', href: '/courses/getting-started/' },
-    ]}
+    links={await getNavLinks(Astro.url.pathname)}
   />
 
   <main id="main-content" class="flex-1 mt-16">

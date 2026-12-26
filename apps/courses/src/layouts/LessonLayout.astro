@@ -17,6 +17,7 @@ import {
   groupLessonsByModule,
 } from '@knowledge-core/content-model/lesson-utils';
 import { getTranslations } from '@knowledge-core/shared/i18n';
+import { getNavLinks } from '../config/navigation';
 
 export interface Props {
   course: CollectionEntry<'courses'>;
@@ -58,10 +59,7 @@ const lessonDescription =
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Courses', href: '/courses/', active: true },
-      { text: 'Getting Started', href: '/courses/getting-started/' },
-    ]}
+    links={await getNavLinks(Astro.url.pathname)}
     courseNav={{
       courseTitle: courseTitle,
       courseSlug: courseSlug,

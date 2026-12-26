@@ -13,6 +13,7 @@ import { getCollection } from 'astro:content';
 import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
 import { getTranslations } from '@knowledge-core/shared/i18n';
 import DocsSidebar from '../components/DocsSidebar.astro';
+import { getNavLinks } from '../config/navigation';
 
 export interface Props {
   frontmatter: {
@@ -32,7 +33,6 @@ const { frontmatter, headings = [] } = Astro.props;
 const allDocs = await getCollection('docs', ({ data }) => !data.draft);
 
 const t = getTranslations(Astro.currentLocale ?? 'en');
-const pathname = Astro.url.pathname;
 
 type PrevNext = boolean | { link: string; label: string } | undefined;
 function resolvePrevNext(val: PrevNext): { link: string; label: string } | null {
@@ -60,11 +60,7 @@ const nextLink = resolvePrevNext(frontmatter.next);
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Docs', href: '/docs/', active: pathname.startsWith('/docs/') },
-      { text: 'Components', href: '/docs/components/overview/', active: pathname.startsWith('/docs/components/') },
-      { text: 'AI Chat', href: '/docs/guides/ai-chat/', active: pathname.startsWith('/docs/guides/ai-chat/') },
-    ]}
+    links={getNavLinks(Astro.url.pathname)}
   />
 
   <SidebarLayout hasSidebar={true} hasTableOfContents={headings.filter(h => h.depth <= 3).length > 0}>

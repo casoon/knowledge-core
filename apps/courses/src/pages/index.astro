@@ -4,6 +4,7 @@ import { OrganizationSchema, WebSiteSchema } from '@casoon/astro-structured-data
 import { AppShell, CourseCard, Footer, NavBar, TotalProgress } from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import CoursesFeatures from '../components/CoursesFeatures.astro';
+import { getNavLinks } from '../config/navigation';
 import { getPublishedCourses } from '../lib/courses';
 
 const publishedCourses = await getPublishedCourses();
@@ -38,12 +39,7 @@ const firstCourseSlug = publishedCourses[0]?.data.slug;
   <NavBar
     logo="Knowledge Core"
     logoHref="/"
-    links={[
-      { text: 'Courses', href: '/courses/' },
-      ...(firstCourseSlug
-        ? [{ text: 'Getting Started', href: `/courses/${firstCourseSlug}/` }]
-        : []),
-    ]}
+    links={await getNavLinks(Astro.url.pathname)}
   />
 
   <main id="main-content" class="flex-1 mt-16">
