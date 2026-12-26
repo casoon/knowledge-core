@@ -38,6 +38,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 - **Chat:** answers no longer contain fragments of the data stream, conversations continue after the sixth question, code blocks are displayed correctly and Escape closes the window.
 - **Chat:** `pnpm ingest` updates changed texts, skips drafts and unpublished courses, and deletes entries whose text no longer exists.
 - **Docs:** the documentation overview no longer lists drafts.
+- **Docs:** sidebar groups follow `collapsed`, and nested groups are displayed instead of silently dropped.
 - **Docs:** the instructions match the code again, among them the command for renaming the package scope, the required Node.js version, color formats and the start command on the home page.
 - **Languages:** `switchLocalePath` no longer mistakes paths such as `/developers/` for a language prefix.
 - **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.

@@ -6,7 +6,7 @@ import {
   isSidebarGroup,
   isSidebarLinkItem,
 } from './sidebar';
-import { resolveSidebar } from './sidebar-utils';
+import { hasActiveItem, resolveSidebar } from './sidebar-utils';
 
 const docs = [
   { id: 'getting-started/introduction', data: { title: 'Introduction', order: 0 } },
@@ -114,6 +114,22 @@ describe('resolveSidebar', () => {
 
   it('returns empty array when config is empty', () => {
     expect(resolveSidebar([], docs, '/')).toEqual([]);
+  });
+
+  it('finds the current page in nested groups', () => {
+    const config = defineSidebar([
+      {
+        label: 'Reference',
+        collapsed: true,
+        items: [{ label: 'API', collapsed: true, items: [{ slug: 'api/reference' }] }],
+      },
+    ]);
+    const isActive = (path: string) => {
+      const [group] = resolveSidebar(config, docs, path);
+      return group.type === 'group' && hasActiveItem(group);
+    };
+    expect(isActive('/docs/api/reference/')).toBe(true);
+    expect(isActive('/docs/guides/configuration/')).toBe(false);
   });
 
   it('skips doc items that do not exist', () => {
