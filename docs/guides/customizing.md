@@ -59,7 +59,8 @@ It is then available in both apps and in every MDX file through `@knowledge-core
 
 ## SEO, structured data & site files
 
-Both `apps/docs/astro.config.mjs` and `apps/courses/astro.config.mjs` wire up:
+`apps/docs/astro.config.mjs` and `apps/courses/astro.config.mjs` hold what differs per site: address,
+name and the content of `llms.txt`. Everything else is shared in `packages/config/astro.mjs`:
 
 - **`@casoon/astro-structured-data`** (`useGraph: true`, `generateMeta: true`) for JSON-LD and
   canonical/Open Graph/Twitter meta tags. Update `site` and `siteName` to your own domain.

@@ -47,7 +47,7 @@ packages/
   styles/          Tailwind CSS setup and design tokens
   content-model/   Zod schemas for content
   shared/          UI texts and language helpers
-  config/          TypeScript and Biome base configuration
+  config/          shared Astro, TypeScript and Biome configuration
 docs/              documentation of the template
 site/              project page that publishes docs/
 ```

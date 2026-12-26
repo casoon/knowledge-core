@@ -4,7 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./astro.mjs": "./astro.mjs",
     "./tsconfig.json": "./tsconfig.json",
     "./biome.base.json": "./biome.base.json"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "catalog:",
+    "@casoon/astro-post-audit": "catalog:",
+    "@casoon/astro-site-files": "catalog:",
+    "@casoon/astro-speed-measure": "catalog:",
+    "@casoon/astro-structured-data": "catalog:",
+    "@knowledge-core/styles": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:"
   }
 }

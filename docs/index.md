@@ -20,7 +20,7 @@ The template's own sites run at [kc-docs.casoon.dev](https://kc-docs.casoon.dev)
 | `packages/ui`           | Astro components shared by both sites, including `ChatWidget`         |
 | `packages/styles`       | Tailwind CSS 4 setup and design tokens                                |
 | `packages/content-model`| Zod schemas for docs, courses, lessons and the sidebar                |
-| `packages/config`       | Shared TypeScript and Biome configuration                             |
+| `packages/config`       | Shared Astro, TypeScript and Biome configuration                      |
 | `packages/shared`       | UI texts and language helpers                                         |
 | `scripts`               | `ingest-content.ts` (content → Vectorize) and `update-badges.sh`      |
 

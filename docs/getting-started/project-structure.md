@@ -24,7 +24,7 @@ knowledge-core/
 │   ├── ui/                # shared Astro components
 │   ├── styles/            # Tailwind CSS 4 and design tokens
 │   ├── content-model/     # Zod schemas
-│   ├── config/            # TypeScript and Biome base configs
+│   ├── config/            # shared Astro, TypeScript and Biome configuration
 │   └── shared/            # UI texts and language helpers
 ├── e2e/                   # browser tests for both sites
 ├── docs/                  # this documentation
@@ -38,7 +38,8 @@ knowledge-core/
 From the project's `CLAUDE.md`:
 
 - Apps import from `@knowledge-core/ui`, `@knowledge-core/styles`,
-  `@knowledge-core/content-model` and `@knowledge-core/shared`.
+  `@knowledge-core/content-model` and `@knowledge-core/shared`; their `astro.config.mjs` uses
+  `@knowledge-core/config`.
 - Apps never import from each other.
 
 ## One version per dependency
@@ -53,6 +54,6 @@ Both sites are in English. The UI texts of the page layouts are in `packages/sha
 `de.ts` next to it holds a German set. Texts inside the components of `packages/ui` are written in
 the components.
 
-To publish a second language, add it to `i18n.locales` in the app's `astro.config.mjs`, create the
+To publish a second language, add it to `i18n.locales` in `packages/config/astro.mjs`, create the
 translated pages under `src/pages/<language>/`, and pass `langs` to `NavBar` to show the language
 switch.

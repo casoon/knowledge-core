@@ -15,6 +15,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 ### Changed
 
 - **Apps:** the demo configuration uses the deployed addresses `kc-docs.casoon.dev` and `kc-courses.casoon.dev` for canonical URLs, sitemap and social images.
+- **Apps:** both `astro.config.mjs` files contain only what differs per site; the shared part is in `packages/config/astro.mjs`.
 - **Docs:** `docs/` is the only documentation of the template; the README is a short overview and `SETUP.md` is merged into [Make it your own](https://casoon.github.io/knowledge-core/docs/guides/customizing/).
 - **Courses:** a lesson lists its goals under "What you will learn" instead of "Course Content" with check marks.
 - **Pages:** the project site uses the current shared theme (0.30.4).
