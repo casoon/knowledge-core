@@ -16,6 +16,17 @@ test('search finds a page and opens it', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('search dialog covers the page and closes by a click outside', async ({ page }) => {
+  await page.goto('/docs/');
+  const button = page.getByRole('button', { name: 'Search... (⌘K)' });
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: 'Search' });
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(20, 600);
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
 for (const width of [320, 360, 390]) {
   test(`menu button and page list are reachable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

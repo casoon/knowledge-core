@@ -26,7 +26,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ### Fixed
 
-- **Search:** the search field in the docs sidebar opens the search dialog; it had no function before.
+- **Search:** the search field in the docs sidebar opens the search dialog; it had no function before. The dialog covers the whole page and closes by a click outside.
 - **Navigation:** the menu button stays on screen on narrow phones.
 - **Courses:** the sample course starts with the welcome lesson instead of the alphabetically first module.
 - **Courses:** course page, start page and lesson navigation show the stored progress; the navigation no longer ticks off lessons nobody completed.

@@ -141,8 +141,7 @@ export function initSearchManager(): void {
   searchController = new AbortController();
   const { signal } = searchController;
 
-  const modal = document.getElementById('search-modal');
-  const backdrop = document.getElementById('search-backdrop');
+  const modal = document.querySelector<HTMLDialogElement>('dialog#search-modal');
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const resultsContainer = document.getElementById('search-results');
 
@@ -152,31 +151,36 @@ export function initSearchManager(): void {
   const searchInput = input;
   const searchResults = resultsContainer;
 
-  let opener: HTMLElement | null = null;
-
   function openModal(): void {
-    opener = document.activeElement as HTMLElement | null;
-    searchModal.classList.remove('hidden');
+    searchModal.showModal();
     document.body.style.overflow = 'hidden';
     searchInput.focus();
     loadPagefind();
-  }
-
-  function closeModal(): void {
-    searchModal.classList.add('hidden');
-    document.body.style.overflow = '';
-    searchInput.value = '';
-    showStatus(searchResults, 'Start typing to search...');
-    selectedIndex = -1;
-    results = [];
-    opener?.focus();
   }
 
   // Event Listeners
   for (const button of document.querySelectorAll('[data-search-open]')) {
     button.addEventListener('click', openModal, { signal });
   }
-  backdrop?.addEventListener('click', closeModal, { signal });
+  // The dialog has no padding, so only a click on its backdrop hits the element itself.
+  searchModal.addEventListener(
+    'click',
+    (e) => {
+      if (e.target === searchModal) searchModal.close();
+    },
+    { signal }
+  );
+  searchModal.addEventListener(
+    'close',
+    () => {
+      document.body.style.overflow = '';
+      searchInput.value = '';
+      showStatus(searchResults, 'Start typing to search...');
+      selectedIndex = -1;
+      results = [];
+    },
+    { signal }
+  );
 
   // Arrow/Enter navigation in search results
   function handleResultNavigation(e: KeyboardEvent): void {
@@ -200,26 +204,17 @@ export function initSearchManager(): void {
 
   // Keyboard shortcuts
   function handleKeyDown(e: KeyboardEvent): void {
-    const isOpen = !searchModal.classList.contains('hidden');
-
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
-      if (isOpen) {
-        closeModal();
+      if (searchModal.open) {
+        searchModal.close();
       } else {
         openModal();
       }
       return;
     }
 
-    if (!isOpen) return;
-
-    if (e.key === 'Escape') {
-      closeModal();
-      return;
-    }
-
-    handleResultNavigation(e);
+    if (searchModal.open) handleResultNavigation(e);
   }
 
   document.addEventListener('keydown', handleKeyDown, { signal });
