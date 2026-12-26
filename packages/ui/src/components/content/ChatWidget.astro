@@ -23,6 +23,8 @@ const {
     type="button"
     class="flex items-center justify-center w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
     aria-label="Open chat"
+    aria-expanded="false"
+    aria-controls="chat-panel"
   >
     <svg aria-hidden="true" class="w-6 h-6 chat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -35,6 +37,8 @@ const {
   <!-- Chat Panel -->
   <div
     id="chat-panel"
+    role="dialog"
+    aria-label={title}
     class="hidden absolute bottom-18 right-0 w-[350px] sm:w-[400px] h-[500px] flex flex-col rounded-2xl border border-border bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-2xl overflow-hidden transition-all duration-300 transform scale-95 origin-bottom-right"
   >
     <!-- Header -->
@@ -56,11 +60,11 @@ const {
     </div>
 
     <!-- Messages Container -->
-    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4">
+    <div id="chat-messages" role="log" aria-busy="false" class="flex-1 overflow-y-auto p-4 space-y-4">
       <div class="flex gap-2 max-w-[85%]">
         <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">AI</div>
         <div class="bg-surface-alt border border-border text-text text-sm rounded-2xl rounded-tl-none px-3 py-2 leading-relaxed">
-          Hallo! Ich bin dein AI-Assistent. Frag mich gerne alles über die Dokumentation oder die Kurse in Knowledge Core.
+          Hi! I'm the AI assistant. Ask me anything about the documentation or the courses in Knowledge Core.
         </div>
       </div>
     </div>
@@ -89,6 +93,8 @@ const {
 </div>
 
 <script>
+  import { type ChatMessage, limitHistory, readChatStream } from '../../scripts/chat-stream';
+
   // Bundled instead of is:inline/define:vars: the CSP only allows scripts Astro hashed or served from 'self'.
   document.addEventListener('astro:page-load', () => {
     const container = document.getElementById('knowledge-chat-container');
@@ -97,7 +103,7 @@ const {
 
     // Initialize state
     let isOpen = false;
-    const chatHistory: { role: string; content: string }[] = [];
+    const chatHistory: ChatMessage[] = [];
 
     const trigger = document.getElementById('chat-trigger');
     const panel = document.getElementById('chat-panel');
@@ -111,6 +117,8 @@ const {
 
     function toggleChat() {
       isOpen = !isOpen;
+      trigger?.setAttribute('aria-expanded', String(isOpen));
+      trigger?.setAttribute('aria-label', isOpen ? 'Close chat' : 'Open chat');
       if (isOpen) {
         panel?.classList.remove('hidden');
         setTimeout(() => panel?.classList.remove('scale-95', 'opacity-0'), 50);
@@ -119,14 +127,20 @@ const {
         input?.focus();
       } else {
         panel?.classList.add('scale-95', 'opacity-0');
-        setTimeout(() => panel?.classList.add('hidden'), 300);
+        setTimeout(() => {
+          if (!isOpen) panel?.classList.add('hidden');
+        }, 300);
         chatIcon?.classList.remove('hidden');
         closeIcon?.classList.add('hidden');
+        trigger?.focus();
       }
     }
 
     trigger?.addEventListener('click', toggleChat);
     closeBtn?.addEventListener('click', toggleChat);
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) toggleChat();
+    });
 
     // Helper to escape HTML and parse simple markdown bold & code blocks
     function formatMessage(text: string) {
@@ -135,17 +149,18 @@ const {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
     
-      // Parse inline code `code`
-      let formatted = escaped.replace(/`([^`]+)`/g, '<code class="bg-surface text-primary px-1.5 py-0.5 rounded font-mono text-xs border border-border">$1</code>');
-    
-      // Parse bold **text**
-      formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-
-      // Parse code blocks ```lang ... ```
-      formatted = formatted.replace(/```(?:[a-zA-Z]+)?\n([\s\S]*?)```/g, '<pre class="bg-gray-950 dark:bg-black text-gray-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-border my-2"><code class="block whitespace-pre">$1</code></pre>');
-
-      // Parse paragraph breaks
-      return formatted.replace(/\n/g, '<br>');
+      // Every second part is the content of a code block, which gets no inline formatting
+      return escaped
+        .split(/```[a-zA-Z]*\n([\s\S]*?)```/)
+        .map((part, index) =>
+          index % 2 === 1
+            ? `<pre class="bg-gray-950 dark:bg-black text-gray-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-border my-2"><code class="block whitespace-pre">${part}</code></pre>`
+            : part
+                .replace(/`([^`]+)`/g, '<code class="bg-surface text-primary px-1.5 py-0.5 rounded font-mono text-xs border border-border">$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>')
+        )
+        .join('');
     }
 
     function appendMessage(sender: 'user' | 'assistant', text: string) {
@@ -197,6 +212,7 @@ const {
 
       // Add loading indicator bubble
       const responseBubble = appendMessage('assistant', '...');
+      messagesContainer?.setAttribute('aria-busy', 'true');
 
       try {
         const response = await fetch(apiEndpoint, {
@@ -206,56 +222,30 @@ const {
           },
           body: JSON.stringify({
             message: text,
-            history: chatHistory,
+            history: limitHistory(chatHistory),
           }),
         });
 
-        if (!response.ok) {
-          throw new Error('Failed to get answer from AI Server.');
+        if (!response.ok || !response.body) {
+          throw new Error('The assistant is not available right now. Please try again later.');
         }
 
-        const reader = response.body?.getReader();
-        const decoder = new TextDecoder();
-        let aiResponseText = '';
-        responseBubble.innerHTML = '';
-
-        if (reader) {
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            const chunk = decoder.decode(value, { stream: true });
-          
-            // Split SSE lines
-            const lines = chunk.split('\n');
-            for (const line of lines) {
-              if (line.startsWith('data: ')) {
-                const dataText = line.slice(6).trim();
-                if (dataText === '[DONE]') continue;
-                try {
-                  const parsed = JSON.parse(dataText);
-                  if (parsed.response) {
-                    aiResponseText += parsed.response;
-                    responseBubble.innerHTML = formatMessage(aiResponseText);
-                    if (messagesContainer) {
-                      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-                    }
-                  }
-                } catch (e) {
-                  // Not a valid JSON chunk, standard LLM text streams sometimes return raw tokens
-                  aiResponseText += dataText;
-                  responseBubble.innerHTML = formatMessage(aiResponseText);
-                }
-              }
-            }
+        let answer = '';
+        for await (const piece of readChatStream(response.body)) {
+          answer += piece;
+          responseBubble.innerHTML = formatMessage(answer);
+          if (messagesContainer) {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
           }
-
-          // Save to local history
-          chatHistory.push({ role: 'user', content: text });
-          chatHistory.push({ role: 'assistant', content: aiResponseText });
         }
+        if (!answer) throw new Error('The assistant returned an empty answer.');
+
+        chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: answer });
       } catch (err) {
-        responseBubble.innerHTML = `<span class="text-error font-medium">Error: ${(err as Error).message}</span>`;
+        responseBubble.classList.add('text-error', 'font-medium');
+        responseBubble.textContent = `Error: ${(err as Error).message}`;
+      } finally {
+        messagesContainer?.setAttribute('aria-busy', 'false');
       }
     });
   });

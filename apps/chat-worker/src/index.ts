@@ -3,6 +3,10 @@ const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_HISTORY_LENGTH = 10;
 const MAX_HISTORY_MESSAGE_LENGTH = 4_000;
 const MIN_MATCH_SCORE = 0.55;
+/** Must match the model in scripts/ingest-content.ts. */
+const EMBEDDING_MODEL = '@cf/baai/bge-large-en-v1.5';
+/** Workers AI retires models: https://developers.cloudflare.com/workers-ai/changelog/ */
+const CHAT_MODEL = '@cf/zai-org/glm-4.7-flash';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -193,7 +197,7 @@ export default {
       }
 
       const { message, history } = parseChatRequest(await readLimitedJson(request));
-      const embeddingResponse = await env.AI.run('@cf/baai/bge-large-en-v1.5', {
+      const embeddingResponse = await env.AI.run(EMBEDDING_MODEL, {
         text: [message],
       });
       const queryVector = getEmbeddingVector(embeddingResponse);
@@ -227,9 +231,10 @@ ${context || 'No relevant documentation found.'}`;
         ...history,
         { role: 'user', content: message },
       ];
-      const aiResponse = await env.AI.run('@cf/meta/llama-3-8b-instruct', {
+      const aiResponse = await env.AI.run(CHAT_MODEL, {
         messages,
         stream: true,
+        chat_template_kwargs: { enable_thinking: false },
       });
       if (!(aiResponse instanceof ReadableStream)) {
         throw new Error('Workers AI did not return a response stream.');

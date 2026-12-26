@@ -32,6 +32,9 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 - **Courses:** course page, start page and lesson navigation show the stored progress; the navigation no longer ticks off lessons nobody completed.
 - **Courses:** pages of courses with `published: false` are no longer built, and durations read "1 h 18 min" instead of a rounded hour.
 - **Quiz:** a missing or invalid `correctAnswer` fails the build, "Try Again" clears the answers, and the quiz switch is labelled in English.
+- **Chat:** the worker uses `@cf/zai-org/glm-4.7-flash`, since Cloudflare retired the Llama 3 model; redeploy the worker to get answers again.
+- **Chat:** answers no longer contain fragments of the data stream, conversations continue after the sixth question, code blocks are displayed correctly and Escape closes the window.
+- **Chat:** `pnpm ingest` updates changed texts, skips drafts and unpublished courses, and deletes entries whose text no longer exists.
 - **Docs:** the documentation overview no longer lists drafts.
 - **Languages:** `switchLocalePath` no longer mistakes paths such as `/developers/` for a language prefix.
 - **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.

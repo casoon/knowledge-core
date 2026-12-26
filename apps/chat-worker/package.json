@@ -9,8 +9,8 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "test:watch": "vitest",
-    "type-check": "wrangler types --include-runtime false --check worker-configuration.d.ts && tsc --noEmit",
-    "types": "wrangler types --include-runtime false worker-configuration.d.ts"
+    "type-check": "wrangler types --include-runtime false --env-file /dev/null --check worker-configuration.d.ts && tsc --noEmit",
+    "types": "wrangler types --include-runtime false --env-file /dev/null worker-configuration.d.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",
