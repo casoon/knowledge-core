@@ -7,9 +7,9 @@ tags: [content, mdx, docs, courses]
 status: stable
 ---
 
-import { Callout, CodeBlock, Tabs, TabPanel } from '@knowledge-core/ui';
+import { Callout } from '@knowledge-core/ui';
 
-Knowledge Core uses **MDX** for all content - both documentation and courses. MDX combines Markdown with React components.
+Knowledge Core uses **MDX** for all content - both documentation and courses. MDX combines Markdown with components, here Astro components.
 
 ## Creating Documentation Pages
 
@@ -41,17 +41,19 @@ tags: [example, tutorial]
 status: stable
 ---
 
-# My New Page
+## First section
 
 Your content here...
 ```
 
+The page layout prints the title as the main heading, so start with `##`.
+
 <Callout type="info" title="Frontmatter Fields">
 - **title** (required): Page title
 - **description** (optional): Meta description
-- **category** (required): `getting-started`, `guides`, `api`, `cookbook`
+- **category** (required): `getting-started`, `guides`, `api`, `cookbook`, `components`
 - **order** (default: 0): Sort order in sidebar
-- **tags** (optional): Tags for search
+- **tags** (optional): Keywords for the page
 - **status** (default: stable): `stable`, `beta`, `deprecated`
 </Callout>
 
@@ -59,24 +61,22 @@ Your content here...
 
 Use Markdown + components:
 
-```mdx
-# Heading
+````mdx
+## Code Examples
 
 Normal text with **bold** and *italic*.
 
-## Code Examples
-
-\`\`\`typescript
+```typescript
 const greeting = "Hello, World!";
 console.log(greeting);
-\`\`\`
+```
 
 ## Using Components
 
 <Callout type="warning">
 Important notice for users!
 </Callout>
-```
+````
 
 ### Available Components
 
@@ -116,9 +116,12 @@ Create a JSON file in `apps/courses/src/content/courses/`:
   "level": "beginner",
   "estimatedTotalMinutes": 120,
   "tags": ["programming", "basics"],
+  "modules": ["Basics", "Practice"],
   "published": true
 }
 ```
+
+`modules` sets the order of the modules. With `"published": false`, the course and its lessons are not built.
 
 ### 2. Create Lessons
 
@@ -138,8 +141,6 @@ goals:
 ---
 
 import { Callout, Exercise, Quiz, Hint } from '@knowledge-core/ui';
-
-# Lesson 1 - Introduction
 
 Your lesson content...
 

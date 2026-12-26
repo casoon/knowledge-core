@@ -27,6 +27,7 @@ export const en = {
   'course.start': 'Start Course',
   'course.continue': 'Continue',
   'course.content': 'Course Content',
+  'lesson.goals': 'What you will learn',
   'course.level.beginner': 'Beginner',
   'course.level.intermediate': 'Intermediate',
   'course.level.advanced': 'Advanced',

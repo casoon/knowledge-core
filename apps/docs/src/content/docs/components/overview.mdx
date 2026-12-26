@@ -192,8 +192,8 @@ Create a new Astro component called `Greeting.astro` that accepts a name as a pr
 Implement a simple counter with vanilla JavaScript in an Astro component.
 </Exercise>
 
-<Exercise title="Create custom hook" difficulty="hard">
-Create a reusable sync mechanism for localStorage.
+<Exercise title="Store a setting" difficulty="hard">
+Store the counter in localStorage and restore it on the next visit.
 </Exercise>
 
 ### Usage
@@ -238,7 +238,7 @@ Flexible card component for content grouping.
 
 ## CodeBlock
 
-Code display with syntax highlighting and copy button.
+Plain code with a title, line numbers, and a copy button. For syntax highlighting, use a fenced code block in Markdown.
 
 <CodeBlock 
   code={`const greeting = "Hello, World!";
@@ -264,7 +264,7 @@ console.log(greeting);`}
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `code` | `string` | - | The code to display |
-| `lang` | `string` | `'plaintext'` | Programming language |
+| `lang` | `string` | `'plaintext'` | Language label, shown next to the title |
 | `title` | `string` | - | Optional filename |
 | `showLineNumbers` | `boolean` | `false` | Show line numbers |
 
@@ -289,7 +289,6 @@ console.log(greeting);`}
 
 ### Utility Components
 
-- **StorageUtils** - Safe localStorage functions
 - **SearchBar** - Full-text search with Pagefind
 - **FontSizeControl** - Font size adjustment
 - **QuizToggle** - Show/hide quizzes
@@ -298,6 +297,5 @@ console.log(greeting);`}
 
 ## Next Steps
 
-- [Create custom components](/docs/guides/creating-content/)
-- [Customize theming](/docs/guides/creating-content/)
-- [Create courses](/docs/guides/creating-content/)
+- [Use components in pages and lessons](/docs/guides/creating-content/)
+- [Add your own components and colors](https://casoon.github.io/knowledge-core/docs/guides/customizing/)

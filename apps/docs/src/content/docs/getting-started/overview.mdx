@@ -1,6 +1,6 @@
 ---
 title: Welcome to Knowledge Core
-description: A monorepo template for documentation platforms, course sites, and knowledge bases — with a built-in AI assistant
+description: A monorepo template for documentation sites and course platforms, with an optional AI assistant
 category: getting-started
 order: 0
 tags: [overview, ai, getting-started]
@@ -9,7 +9,7 @@ status: stable
 
 import { Callout, Hint } from '@knowledge-core/ui';
 
-**Knowledge Core** is an open-source monorepo template that lets you ship a documentation site and an interactive course platform in one go — powered by Astro v7, Tailwind CSS v4, and a live AI assistant backed by Cloudflare Vectorize.
+**Knowledge Core** is an open-source monorepo template that gives you a documentation site and a course platform that share their components. Both are built with Astro 7 and Tailwind CSS 4. An AI assistant can be added on top.
 
 ## What's included
 
@@ -18,28 +18,17 @@ import { Callout, Hint } from '@knowledge-core/ui';
 | **Docs app** | Full documentation site with sidebar navigation, search, and MDX components |
 | **Courses app** | Interactive learning platform with progress tracking, quizzes, and exercises |
 | **UI package** | Shared component library: Callout, Tabs, Quiz, Exercise, CodeBlock, and more |
-| **AI assistant** | RAG-based chat widget that answers questions about your content in real time |
-| **Cloudflare Workers** | Edge-deployed chat backend with Vectorize semantic search and Workers AI |
+| **AI assistant** (optional) | Chat window and Cloudflare Worker that answer questions from your content |
 
-## Try the AI assistant
-
-The chat button in the bottom-right corner is live. It has already indexed all the documentation and course content on this site. Try asking:
-
-- *"How do I install Knowledge Core?"*
-- *"What components are available in the UI package?"*
-- *"How does the AI chat work?"*
-- *"How do I create a course lesson?"*
-- *"What is Cloudflare Vectorize?"*
-
-<Callout type="info" title="How it works">
-Every question is first converted to a vector embedding, then matched against the indexed docs via semantic similarity search. The top results are injected into the context window of a Llama 3 model running on Cloudflare Workers AI. Answers are streamed back in real time.
+<Callout type="info" title="This is sample content">
+The pages on this site show what the template can do. Replace them with your own. The full documentation of the template is at [casoon.github.io/knowledge-core](https://casoon.github.io/knowledge-core/docs/).
 </Callout>
 
 ## Quick tour
 
 ### Documentation platform
 
-The docs app (`apps/docs`) is a full-featured Astro site with:
+The docs app (`apps/docs`) comes with:
 
 - Auto-generated sidebar from content directories
 - Pagefind full-text search
@@ -56,22 +45,17 @@ The courses app (`apps/courses`) adds:
 - Interactive quizzes with explanations
 - Exercises with difficulty levels and hints
 
-### AI chat (Cloudflare Workers)
+### AI assistant
 
-The chat worker (`apps/chat-worker`) is a Cloudflare Worker that:
+The chat worker (`apps/chat-worker`) looks up the passages of your content that match a question and lets a language model answer from them. The chat window only appears once you configure the address of your worker.
 
-1. Embeds the user's question with `@cf/baai/bge-large-en-v1.5`
-2. Queries a Cloudflare Vectorize index for the 5 most relevant content chunks
-3. Passes the retrieved context to `@cf/meta/llama-3-8b-instruct`
-4. Streams the response back as Server-Sent Events
-
-<Hint title="Want to set this up yourself?">
-See the [AI Chat Integration guide](/docs/guides/ai-chat/) for the complete four-step setup.
+<Hint title="Want to set this up?">
+The [AI Chat Integration](/docs/guides/ai-chat/) page explains how it works and links to the setup guide.
 </Hint>
 
 ## Next steps
 
-- [Installation](/docs/getting-started/installation/) — clone, install, and run locally
-- [Project structure](/docs/getting-started/structure/) — understand the monorepo layout
-- [Creating content](/docs/guides/creating-content/) — write your first doc or lesson
-- [AI Chat Integration](/docs/guides/ai-chat/) — deploy your own AI-powered assistant
+- [Installation](/docs/getting-started/installation/) – clone, install, and run locally
+- [Project structure](/docs/getting-started/structure/) – understand the monorepo layout
+- [Creating content](/docs/guides/creating-content/) – write your first doc or lesson
+- [AI Chat Integration](/docs/guides/ai-chat/) – how the assistant answers questions

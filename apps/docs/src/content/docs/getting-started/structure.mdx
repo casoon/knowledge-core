@@ -17,12 +17,14 @@ Knowledge Core is organized as a **pnpm monorepo**. Here's an overview:
 knowledge-core/
 ├── apps/               # Applications
 │   ├── docs/          # Documentation app
-│   └── courses/       # Course platform app
+│   ├── courses/       # Course platform app
+│   └── chat-worker/   # Backend of the AI assistant
 │
 ├── packages/          # Shared packages
 │   ├── ui/           # UI components
 │   ├── styles/       # Tailwind & theming
-│   ├── content-model/# Type definitions
+│   ├── content-model/# Content schemas
+│   ├── shared/       # UI texts and language helpers
 │   └── config/       # Shared configs
 │
 ├── .github/          # GitHub workflows
@@ -37,7 +39,7 @@ knowledge-core/
 The documentation app contains:
 
 - **Content Collections** for structured docs
-- **Categories**: Getting Started, Guides, API, Cookbook
+- **Categories**: Getting Started, Guides, API, Cookbook, Components
 - **Features**: Navigation, Search, Dark Mode
 
 ### `/apps/courses`
@@ -58,8 +60,8 @@ Both apps share UI components and styles from the packages.
 
 Contains all reusable UI components:
 
-- Layout components (AppShell, Header, Footer)
-- Navigation (NavBar, Sidebar)
+- Layout components (AppShell, SidebarLayout, Footer)
+- Navigation (NavBar, SearchBar)
 - Content components (Callout, CodeBlock, Card)
 - Special components for docs and courses
 
@@ -67,18 +69,21 @@ Contains all reusable UI components:
 
 The central theming system:
 
-- **tokens.css**: CSS variables for colors, spacing, etc.
-- **global.css**: Tailwind v4 imports, source paths, and CSS-first theme configuration
-- **global.css**: Global styles
+- **global.css**: Tailwind CSS setup, light colors, and shared classes
+- **tokens.css**: dark colors, spacing, and transitions
 - **prose.css**: MDX/Markdown styling
 
 ### `@knowledge-core/content-model`
 
-Type definitions for content:
+Schemas and helpers for content:
 
 - Zod schemas for frontmatter validation
-- TypeScript interfaces for docs and courses
-- Shared types for progress tracking
+- TypeScript types for docs and courses
+- Helpers for lesson order and the sidebar
+
+### `@knowledge-core/shared`
+
+UI texts in English and German, and helpers for language paths.
 
 ### `@knowledge-core/config`
 

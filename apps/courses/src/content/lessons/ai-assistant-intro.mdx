@@ -14,7 +14,11 @@ goals:
 
 import { Callout, Hint, Quiz } from '@knowledge-core/ui';
 
-Knowledge Core ships with a live AI assistant. It's not a generic chatbot — it has read your documentation and course content and can answer specific questions about them.
+Knowledge Core includes an optional AI assistant. It looks up your documentation and lessons before it answers, so it can respond to specific questions about them.
+
+<Callout type="info">
+The chat button only appears on sites where the assistant has been [set up](https://casoon.github.io/knowledge-core/docs/guides/ai-chat/).
+</Callout>
 
 ## How it works: RAG in plain language
 
@@ -40,7 +44,7 @@ Your question
    Prepend the retrieved chunks to the prompt as context.
      │
      ▼
-4. LLM generation (Llama 3 on Workers AI)
+4. Answer (language model on Workers AI)
    Generate an answer based on the retrieved context.
      │
      ▼
@@ -53,7 +57,7 @@ A language model's training data has a cutoff date and knows nothing about your 
 
 ## What the AI knows
 
-The assistant has indexed all content from:
+The index contains the content from:
 
 - **Documentation** — every page under `apps/docs/src/content/docs/`
 - **Course lessons** — every lesson under `apps/courses/src/content/lessons/`
@@ -73,7 +77,7 @@ The AI works best with specific, content-oriented questions:
 | "How does the quiz component work?" | Explained in this very course |
 
 <Hint title="Language">
-The AI will answer in the same language you use. Ask in German, get an answer in German.
+The assistant answers in the language of your question. It finds the most in English, because the embedding model is made for English texts.
 </Hint>
 
 ## The tech stack behind it
@@ -82,18 +86,18 @@ The AI will answer in the same language you use. Ask in German, get an answer in
 |---|---|
 | Embedding model | `@cf/baai/bge-large-en-v1.5` (1024 dimensions) |
 | Vector database | Cloudflare Vectorize |
-| Language model | `@cf/meta/llama-3-8b-instruct` |
-| Runtime | Cloudflare Workers (edge, ~0ms cold start) |
+| Language model | `@cf/zai-org/glm-4.7-flash` |
+| Runtime | Cloudflare Workers |
 | Transport | Server-Sent Events (streaming) |
 
-Everything runs on Cloudflare's edge network — no dedicated server, no GPU to manage, pay-per-request pricing.
+Everything runs on Cloudflare, so there is no server of your own to look after.
 
 ## Keeping the index fresh
 
-The vector index is built once by running `pnpm run ingest`. It does **not** automatically update when you edit content. After adding new pages or making significant changes, re-run the ingest command to update the index.
+`pnpm ingest` builds the index. It does **not** update when you edit content, so run the command again after you add, change or delete pages.
 
 <Callout type="warning" title="Stale answers">
-If you ask the AI about something you just added and it says it doesn't know — the index probably hasn't been updated yet. Run `pnpm run ingest` and the new content will be searchable within seconds.
+If the assistant does not know about something you just added, the index is probably out of date. Run `pnpm ingest`.
 </Callout>
 
 ---
@@ -122,11 +126,11 @@ If you ask the AI about something you just added and it says it doesn't know —
       options: [
         "Redeploy the chat worker",
         "Clear the browser cache",
-        "Run pnpm run ingest",
-        "Nothing — it updates automatically"
+        "Run pnpm ingest",
+        "Nothing, it updates automatically"
       ],
       correctAnswer: 2,
-      explanation: "The vector index is not updated automatically. Run `pnpm run ingest` to re-embed all content and push the new vectors to Vectorize."
+      explanation: "The vector index is not updated automatically. `pnpm ingest` brings it up to date."
     }
   ]}
 />

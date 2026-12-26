@@ -97,25 +97,10 @@ const lessonDescription =
       {
         frontmatter.goals && frontmatter.goals.length > 0 && (
           <div class="mb-8 p-4 bg-surface-alt rounded-lg border border-border">
-            <h2 class="text-sm font-semibold text-text mb-2">{t('course.content')}</h2>
-            <ul class="space-y-1">
+            <h2 class="text-sm font-semibold text-text mb-2">{t('lesson.goals')}</h2>
+            <ul class="list-disc space-y-1 pl-5 text-sm text-text-muted">
               {frontmatter.goals.map((goal) => (
-                <li class="text-sm text-text-muted flex items-start gap-2">
-                  <svg aria-hidden="true"
-                    class="w-4 h-4 mt-0.5 text-success flex-shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{goal}</span>
-                </li>
+                <li>{goal}</li>
               ))}
             </ul>
           </div>
