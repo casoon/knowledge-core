@@ -1,5 +1,13 @@
 ---
-import { AppShell, Footer, formatDuration, NavBar, ProgressBar } from '@knowledge-core/ui';
+import {
+  AppShell,
+  Footer,
+  formatDuration,
+  LEVEL_COLORS,
+  LEVEL_LABELS,
+  NavBar,
+  ProgressBar,
+} from '@knowledge-core/ui';
 import '@knowledge-core/styles/global.css';
 import type { CollectionEntry } from 'astro:content';
 import { BreadcrumbSchema, Schema } from '@casoon/astro-structured-data/components';
@@ -17,14 +25,7 @@ export async function getStaticPaths() {
 const { course } = Astro.props as { course: CollectionEntry<'courses'> };
 const allLessons = await getCourseLessons(course);
 const lessonsByModule = groupLessonsByModule(allLessons);
-const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
-
-const levelColors = {
-  beginner: 'badge-success',
-  intermediate: 'badge-warning',
-  advanced: 'badge-error',
-};
----
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;---
 
 <AppShell
   title={`${course.data.title} | Courses`}
@@ -76,8 +77,8 @@ const levelColors = {
       <!-- Course Header -->
       <div class="mb-12" data-pagefind-body>
         <div class="mb-4">
-          <span class:list={["badge", levelColors[course.data.level]]}>
-            {course.data.level}
+          <span class:list={["badge", LEVEL_COLORS[course.data.level]]}>
+            {LEVEL_LABELS[course.data.level]}
           </span>
         </div>
         <h1 class="text-4xl font-bold text-text mb-4">{course.data.title}</h1>

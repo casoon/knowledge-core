@@ -1,23 +1,12 @@
 ---
+import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, type Difficulty } from '../../constants';
+
 export interface Props {
   title: string;
-  difficulty?: 'easy' | 'medium' | 'hard';
+  difficulty?: Difficulty;
 }
 
-const { title, difficulty } = Astro.props;
-
-const difficultyColors = {
-  easy: 'badge-success',
-  medium: 'badge-warning',
-  hard: 'badge-error',
-};
-
-const difficultyLabels = {
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-};
----
+const { title, difficulty } = Astro.props;---
 
 <div
   class="exercise-container my-8 p-6 bg-info-bg rounded-lg border-l-4 border-info"
@@ -41,8 +30,8 @@ const difficultyLabels = {
     </div>
     {
       difficulty && (
-        <span class:list={["badge", difficultyColors[difficulty]]}>
-          {difficultyLabels[difficulty]}
+        <span class:list={["badge", DIFFICULTY_COLORS[difficulty]]}>
+          {DIFFICULTY_LABELS[difficulty]}
         </span>
       )
     }

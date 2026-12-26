@@ -3,13 +3,7 @@
  * Uses AbortController to prevent listener accumulation on ClientRouter navigation.
  */
 
-function safeSetItem(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // localStorage not available
-  }
-}
+import { safeSetItem } from './storage';
 
 let mobileMenuController: AbortController | null = null;
 

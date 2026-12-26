@@ -32,7 +32,7 @@ Optional fields, all defined in `packages/content-model/src/docs.ts`:
 | `editUrl`       | link target for "edit this page"                        |
 | `pagefind`      | `false` marks the page body as excluded from search     |
 | `sidebar.badge` | badge next to the sidebar entry (`note`, `tip`, `danger`, `caution`, `success`) |
-| `prev`, `next`  | `false` hides the link, `{ link, label }` overrides it  |
+| `prev`, `next`  | `{ link, label }` adds a link below the text            |
 
 ## The sidebar
 

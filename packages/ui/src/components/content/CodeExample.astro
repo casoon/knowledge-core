@@ -1,12 +1,12 @@
 ---
 export interface Props {
-  /** GitHub Repository (z.B. "casoon/learning-examples") */
+  /** GitHub repository, e.g. "casoon/learning-examples" */
   repo?: string;
-  /** Pfad im Repository (z.B. "rust/01-hello-world") */
+  /** Path in the repository, e.g. "rust/01-hello-world" */
   path: string;
-  /** Titel des Beispiels */
+  /** Title of the example */
   title?: string;
-  /** Programmiersprache für das Icon */
+  /** Programming language, selects the icon */
   language?: 'rust' | 'go' | 'python' | 'typescript' | 'javascript' | 'csharp' | 'docker' | 'bash';
   /** Branch (default: main) */
   branch?: string;

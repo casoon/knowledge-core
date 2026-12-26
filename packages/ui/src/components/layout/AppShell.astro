@@ -2,7 +2,6 @@
 import { ClientRouter } from 'astro:transitions';
 import { SchemaGraph, WebPageSchema } from '@casoon/astro-structured-data/components';
 import ChatWidget from '../content/ChatWidget.astro';
-import StorageUtils from '../utils/StorageUtils.astro';
 
 export type PageSchemaType =
   | 'WebPage'
@@ -61,19 +60,26 @@ const chatEndpoint =
     <slot name="head" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
-    <StorageUtils />
     <ClientRouter />
     <script is:inline>
       // Dark mode initialization — runs on first load
       (function () {
+        // Storage access throws where the browser blocks it
+        function readSetting(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        }
         function applyTheme() {
-          const stored = safeGetItem("theme");
+          const stored = readSetting("theme");
           const theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
           document.documentElement.classList.toggle("dark", theme === "dark");
         }
         // Quizzes switched off via QuizToggle stay hidden from the first paint
         function applyQuizVisibility() {
-          document.documentElement.classList.toggle("quiz-hidden", safeGetItem("quiz-enabled") === "false");
+          document.documentElement.classList.toggle("quiz-hidden", readSetting("quiz-enabled") === "false");
         }
         applyTheme();
         applyQuizVisibility();

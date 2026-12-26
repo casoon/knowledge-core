@@ -23,6 +23,7 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ### Removed
 
+- **UI:** constants, storage and progress helpers, texts and `--z-*` tokens that nothing used are gone from `packages/ui`, `packages/shared` and `packages/styles`, as are the variables in `.env.example` that no code read.
 - **Languages:** the language switch and the `/de/` redirects are gone from both apps, because there are no German pages behind them. `LanguageSelect` and the `langs` prop of `NavBar` remain for projects with real translations.
 
 ### Fixed

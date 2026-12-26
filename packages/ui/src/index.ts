@@ -1,5 +1,3 @@
-// Constants & Types
-
 // Content Components
 export { default as Callout } from './components/content/Callout.astro';
 export { default as Card } from './components/content/Card.astro';

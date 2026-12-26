@@ -21,15 +21,3 @@ export function safeSetItem(key: string, value: string): boolean {
     return false;
   }
 }
-
-export function safeRemoveItem(key: string): boolean {
-  try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(key);
-      return true;
-    }
-    return false;
-  } catch {
-    return false;
-  }
-}
