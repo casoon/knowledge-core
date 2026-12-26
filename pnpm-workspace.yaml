@@ -19,6 +19,9 @@ catalog:
   tailwindcss: ^4.3.5
   '@tailwindcss/vite': ^4.3.5
 
+  # Search index, built from dist after astro build
+  pagefind: ^1.6.0
+
   # Core
   # astro check currently requires the TypeScript 6 programmatic API
   typescript: ^6.0.3
@@ -33,4 +36,5 @@ catalog:
 
   # Testing
   vitest: ^5.1.2
+  '@playwright/test': ^1.65.1
   check-html-links: ^0.2.4

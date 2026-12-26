@@ -10,7 +10,7 @@ const { placeholder = 'Search... (⌘K)' } = Astro.props;
   <!-- Desktop Search Button -->
   <button
     type="button"
-    id="search-button"
+    data-search-open
     class="hidden md:flex items-center gap-2 px-3 py-1.5 text-sm text-text-muted bg-surface-alt border border-border rounded-lg hover:border-primary/50 hover:text-text transition-all cursor-pointer"
     aria-label={placeholder}
   >
@@ -27,7 +27,7 @@ const { placeholder = 'Search... (⌘K)' } = Astro.props;
   <!-- Mobile Search Button -->
   <button
     type="button"
-    id="search-button-mobile"
+    data-search-open
     class="md:hidden btn btn-ghost p-2"
     aria-label="Open search"
   >
@@ -79,8 +79,8 @@ const { placeholder = 'Search... (⌘K)' } = Astro.props;
           type="search"
           id="search-input"
           class="flex-1 bg-transparent text-text placeholder-text-muted outline-none text-base"
-          placeholder="Search courses and lessons..."
-          aria-label="Search courses and lessons"
+          placeholder="Search..."
+          aria-label="Search this site"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"

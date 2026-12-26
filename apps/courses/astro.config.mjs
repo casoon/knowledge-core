@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://courses.knowledge-core.dev',
+  site: 'https://kc-courses.casoon.dev',
   trailingSlash: 'always',
 
   integrations: [
@@ -55,7 +55,7 @@ export default defineConfig({
       preset: 'standard',
       mode: process.env.POST_AUDIT_FAST === '1' ? 'fast' : 'full',
       rules: {
-        filters: { exclude: ['404.html', 'de/**'] },
+        filters: { exclude: ['404.html'] },
         // Validates the @graph emitted by structured-data (useGraph: true).
         structured_data_graph: { enabled: true },
         severity: {
@@ -86,6 +86,10 @@ export default defineConfig({
     checkOrigin: true,
     csp: {
       algorithm: 'SHA-256',
+      scriptDirective: {
+        // Pagefind runs its search index as WebAssembly.
+        resources: ["'self'", "'wasm-unsafe-eval'"],
+      },
     },
   },
 
@@ -100,7 +104,7 @@ export default defineConfig({
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'de'],
+    locales: ['en'],
     routing: {
       prefixDefaultLocale: false,
     },

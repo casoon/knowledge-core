@@ -10,7 +10,7 @@ import {
   groupLessonsByModule,
   sortLessons,
 } from '@knowledge-core/content-model/lesson-utils';
-import { getTranslations, locales, switchLocalePath } from '@knowledge-core/shared/i18n';
+import { getTranslations } from '@knowledge-core/shared/i18n';
 
 export interface Props {
   frontmatter: LessonFrontmatter;
@@ -20,15 +20,7 @@ export interface Props {
 
 const { frontmatter, courseSlug, lessonSlug } = Astro.props;
 
-const locale = Astro.currentLocale ?? 'en';
-const t = getTranslations(locale);
-const pathname = Astro.url.pathname;
-const langs = locales.map((l) => ({
-  locale: l,
-  label: l === 'en' ? 'English' : 'Deutsch',
-  href: switchLocalePath(pathname, l),
-  current: l === locale,
-}));
+const t = getTranslations(Astro.currentLocale ?? 'en');
 
 const course = await getCollection('courses').then((courses) =>
   courses.find((c) => c.data.slug === courseSlug)
@@ -69,7 +61,6 @@ const lessonDescription =
       { text: 'Courses', href: '/courses/', active: true },
       { text: 'Getting Started', href: '/courses/getting-started/' },
     ]}
-    langs={langs}
     courseNav={{
       courseTitle: courseTitle,
       courseSlug: courseSlug,
@@ -130,7 +121,7 @@ const lessonDescription =
         )
       }
 
-      <article class="prose mb-12">
+      <article class="prose mb-12" data-pagefind-body>
         <slot />
       </article>
 

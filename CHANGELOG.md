@@ -5,14 +5,30 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ## [Unreleased]
 
+### Added
+
+- **Search:** the build of both apps creates the Pagefind index, so the search dialog returns results.
+- **Navigation:** the docs page list is available on small screens as a collapsible "Browse pages" section.
+- **Contributors:** Playwright tests in `e2e/` run against the built apps (`pnpm test:e2e`).
+
 ### Changed
+
+- **Apps:** the demo configuration uses the deployed addresses `kc-docs.casoon.dev` and `kc-courses.casoon.dev` for canonical URLs, sitemap and social images.
 
 - **Pages:** the project site uses the current shared theme (0.30.4).
 - **Pages:** the footer links the matching CASOON service page.
 - **Dependencies:** `@casoon/astro-structured-data` 2.14.1 and `@casoon/astro-post-audit` 0.14.2; post-audit now validates the structured-data `@graph`.
 
+### Removed
+
+- **Languages:** the language switch and the `/de/` redirects are gone from both apps, because there are no German pages behind them. `LanguageSelect` and the `langs` prop of `NavBar` remain for projects with real translations.
+
 ### Fixed
 
+- **Search:** the search field in the docs sidebar opens the search dialog; it had no function before.
+- **Navigation:** the menu button stays on screen on narrow phones.
+- **Docs:** the documentation overview no longer lists drafts.
+- **Languages:** `switchLocalePath` no longer mistakes paths such as `/developers/` for a language prefix.
 - **Structured data:** course pages no longer emit the `Course` and the `WebPage` entity under the same `@id`.
 - **Accessibility:** tab panels carry `role="tabpanel"`, the language menu is a plain link list instead of a listbox, sidebar landmarks are named, and lesson pagination links name their target, the lesson navigation is a named landmark, and the home logo link carries `aria-current`.
 - **Design tokens:** status colors (success, warning, error, info) are darkened in light mode to reach 4.5:1 contrast on their tinted backgrounds.

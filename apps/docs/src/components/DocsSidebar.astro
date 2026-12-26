@@ -14,16 +14,10 @@ const { docs, currentPath } = Astro.props;
 const resolved = resolveSidebar(sidebarConfig, docs, currentPath, '/docs');
 ---
 
-<nav class="p-6" aria-label="Dokumentation">
-  <div class="mb-6">
-    <input
-      type="search"
-      placeholder="Search..."
-      class="input w-full"
-      id="docs-search"
-      aria-label="Search documentation"
-    />
-  </div>
+<nav class="p-6" aria-label="Documentation">
+  <button type="button" class="input w-full mb-6 text-left text-text-muted" data-search-open>
+    Search documentation
+  </button>
 
   <div class="space-y-2">
     {resolved.map((entry) =>

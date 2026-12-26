@@ -41,8 +41,8 @@ export function localePath(path: string, locale: SupportedLocale): string {
  * Switch locale in the current pathname.
  */
 export function switchLocalePath(pathname: string, newLocale: SupportedLocale): string {
-  const current = locales.find((l) => l !== defaultLocale && pathname.startsWith(`/${l}`));
-  const base = current ? pathname.replace(`/${current}`, '') || '/' : pathname;
+  const current = getLocaleFromPath(pathname);
+  const base = current === defaultLocale ? pathname : pathname.slice(current.length + 1) || '/';
   return localePath(base, newLocale);
 }
 

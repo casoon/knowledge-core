@@ -28,13 +28,11 @@ let results: SearchResult[] = [];
 async function loadPagefind(): Promise<Pagefind | null> {
   if (pagefind) return pagefind;
   try {
-    // Dynamic import at runtime - Pagefind is only available after build
-    // We use new Function to bypass Vite's static analysis
-    const importPagefind = new Function(
-      'return import("/pagefind/pagefind.js")'
-    ) as () => Promise<Pagefind>;
-    pagefind = await importPagefind();
-    await pagefind.init();
+    // The index only exists after a build, so Vite must not resolve this path.
+    const url = '/pagefind/pagefind.js';
+    const module = (await import(/* @vite-ignore */ url)) as Pagefind;
+    await module.init();
+    pagefind = module;
     return pagefind;
   } catch (e) {
     console.warn('Pagefind not available:', e);
@@ -99,7 +97,12 @@ async function performSearch(query: string, resultsContainer: HTMLElement): Prom
 
   const pf = await loadPagefind();
   if (!pf) {
-    showStatus(resultsContainer, 'Search not available');
+    showStatus(
+      resultsContainer,
+      import.meta.env.DEV
+        ? 'The search index is only available after a build.'
+        : 'Search not available'
+    );
     return;
   }
 
@@ -142,8 +145,6 @@ export function initSearchManager(): void {
   const backdrop = document.getElementById('search-backdrop');
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const resultsContainer = document.getElementById('search-results');
-  const searchButton = document.getElementById('search-button');
-  const searchButtonMobile = document.getElementById('search-button-mobile');
 
   if (!modal || !input || !resultsContainer) return;
 
@@ -151,7 +152,10 @@ export function initSearchManager(): void {
   const searchInput = input;
   const searchResults = resultsContainer;
 
+  let opener: HTMLElement | null = null;
+
   function openModal(): void {
+    opener = document.activeElement as HTMLElement | null;
     searchModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     searchInput.focus();
@@ -165,11 +169,13 @@ export function initSearchManager(): void {
     showStatus(searchResults, 'Start typing to search...');
     selectedIndex = -1;
     results = [];
+    opener?.focus();
   }
 
   // Event Listeners
-  searchButton?.addEventListener('click', openModal, { signal });
-  searchButtonMobile?.addEventListener('click', openModal, { signal });
+  for (const button of document.querySelectorAll('[data-search-open]')) {
+    button.addEventListener('click', openModal, { signal });
+  }
   backdrop?.addEventListener('click', closeModal, { signal });
 
   // Arrow/Enter navigation in search results

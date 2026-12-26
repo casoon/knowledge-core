@@ -67,35 +67,6 @@ export function initMobileMenu(): void {
   );
 }
 
-let mobileTriggersController: AbortController | null = null;
-
-/**
- * Initializes the Mobile Menu Trigger for Search
- */
-export function initMobileTriggers(): void {
-  mobileTriggersController?.abort();
-  mobileTriggersController = new AbortController();
-  const { signal } = mobileTriggersController;
-
-  const mobileSearchTrigger = document.getElementById('mobile-search-trigger');
-  const searchModal = document.getElementById('search-modal');
-  const searchInput = document.getElementById('search-input');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (mobileSearchTrigger && searchModal) {
-    mobileSearchTrigger.addEventListener(
-      'click',
-      () => {
-        if (mobileMenu) mobileMenu.classList.add('hidden');
-        searchModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        if (searchInput) (searchInput as HTMLInputElement).focus();
-      },
-      { signal }
-    );
-  }
-}
-
 /**
  * Creates the Theme Toggle Button
  */
@@ -143,7 +114,6 @@ export function initThemeToggle(): void {
  */
 export function initNavBar(options: { showThemeToggle?: boolean } = {}): void {
   initMobileMenu();
-  initMobileTriggers();
 
   if (options.showThemeToggle !== false) {
     initThemeToggle();

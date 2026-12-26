@@ -64,6 +64,11 @@ describe('switchLocalePath', () => {
     expect(switchLocalePath('/docs/guide', 'de')).toBe('/de/docs/guide');
   });
 
+  it('does not treat a longer segment as a locale prefix', () => {
+    expect(switchLocalePath('/developers/', 'de')).toBe('/de/developers/');
+    expect(switchLocalePath('/developers/', 'en')).toBe('/developers/');
+  });
+
   it('handles switching between non-default locales', () => {
     expect(switchLocalePath('/de/docs/guide', 'de')).toBe('/de/docs/guide');
   });

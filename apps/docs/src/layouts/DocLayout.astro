@@ -11,7 +11,7 @@ import '@knowledge-core/styles/global.css';
 import '@knowledge-core/styles/prose.css';
 import { getCollection } from 'astro:content';
 import { AutoBreadcrumbSchema } from '@casoon/astro-structured-data/components';
-import { getTranslations, locales, switchLocalePath } from '@knowledge-core/shared/i18n';
+import { getTranslations } from '@knowledge-core/shared/i18n';
 import DocsSidebar from '../components/DocsSidebar.astro';
 
 export interface Props {
@@ -31,15 +31,8 @@ export interface Props {
 const { frontmatter, headings = [] } = Astro.props;
 const allDocs = await getCollection('docs', ({ data }) => !data.draft);
 
-const locale = Astro.currentLocale ?? 'en';
-const t = getTranslations(locale);
+const t = getTranslations(Astro.currentLocale ?? 'en');
 const pathname = Astro.url.pathname;
-const langs = locales.map((l) => ({
-  locale: l,
-  label: l === 'en' ? 'English' : 'Deutsch',
-  href: switchLocalePath(pathname, l),
-  current: l === locale,
-}));
 
 type PrevNext = boolean | { link: string; label: string } | undefined;
 function resolvePrevNext(val: PrevNext): { link: string; label: string } | null {
@@ -72,7 +65,6 @@ const nextLink = resolvePrevNext(frontmatter.next);
       { text: 'Components', href: '/docs/components/overview/', active: pathname.startsWith('/docs/components/') },
       { text: 'AI Chat', href: '/docs/guides/ai-chat/', active: pathname.startsWith('/docs/guides/ai-chat/') },
     ]}
-    langs={langs}
   />
 
   <SidebarLayout hasSidebar={true} hasTableOfContents={headings.filter(h => h.depth <= 3).length > 0}>
