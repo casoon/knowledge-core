@@ -7,7 +7,7 @@
 
 > Monorepo template for a documentation site and a course platform
 
-Knowledge Core is a repository you start a project from. It contains two static Astro sites, one for documentation and one for courses with quizzes and progress. Both are written in MDX and share their components, styles and content schemas. An optional AI assistant answers questions from your own content.
+Knowledge Core is a repository you start a project from. It contains two static Astro sites, one for documentation and one for courses with quizzes and progress. Both are written in MDX and share their components, styles and content schemas.
 
 **Demos:** [kc-docs.casoon.dev](https://kc-docs.casoon.dev) · [kc-courses.casoon.dev](https://kc-courses.casoon.dev)
 **Documentation:** [casoon.github.io/knowledge-core/docs](https://casoon.github.io/knowledge-core/docs/)
@@ -19,7 +19,6 @@ Knowledge Core is a repository you start a project from. It contains two static 
 - **Search:** Pagefind index, created with every build
 - **Checked content:** Zod schemas for every page, course and lesson; a mistake in the frontmatter stops the build
 - **SEO and quality:** structured data, sitemap, `robots.txt`, `llms.txt` and an offline audit of links, metadata and accessibility after every build
-- **AI assistant (optional):** Cloudflare Worker with Vectorize and Workers AI; the chat window only appears once you configure an endpoint
 
 ## Quick start
 
@@ -41,7 +40,6 @@ Then follow [Make it your own](https://casoon.github.io/knowledge-core/docs/guid
 apps/
   docs/            documentation site
   courses/         course platform
-  chat-worker/     Cloudflare Worker behind the AI assistant
 packages/
   ui/              shared Astro components
   styles/          Tailwind CSS setup and design tokens
@@ -68,7 +66,6 @@ site/              project page that publishes docs/
 |---|---|
 | Install and start | [Installation](https://casoon.github.io/knowledge-core/docs/getting-started/installation/) |
 | Write pages, courses and lessons | [Writing docs and lessons](https://casoon.github.io/knowledge-core/docs/guides/creating-content/) |
-| Set up the AI assistant | [AI assistant](https://casoon.github.io/knowledge-core/docs/guides/ai-chat/) |
 | Change scope, branding and colours | [Make it your own](https://casoon.github.io/knowledge-core/docs/guides/customizing/) |
 | Publish both sites | [Deployment](https://casoon.github.io/knowledge-core/docs/guides/deployment/) |
 | Look something up | [Scripts](https://casoon.github.io/knowledge-core/docs/reference/scripts/), [components](https://casoon.github.io/knowledge-core/docs/reference/components/), [content schemas](https://casoon.github.io/knowledge-core/docs/reference/content-schemas/) |

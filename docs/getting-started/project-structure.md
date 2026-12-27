@@ -13,13 +13,12 @@ knowledge-core/
 │   │       ├── content/docs/   # MDX pages
 │   │       ├── layouts/
 │   │       └── pages/
-│   ├── courses/           # course platform
-│   │   └── src/
-│   │       ├── content/courses/  # course definitions (JSON)
-│   │       ├── content/lessons/  # lessons (MDX)
-│   │       ├── layouts/
-│   │       └── pages/
-│   └── chat-worker/       # Cloudflare Worker: embed → search → generate → stream
+│   └── courses/           # course platform
+│       └── src/
+│           ├── content/courses/  # course definitions (JSON)
+│           ├── content/lessons/  # lessons (MDX)
+│           ├── layouts/
+│           └── pages/
 ├── packages/
 │   ├── ui/                # shared Astro components
 │   ├── styles/            # Tailwind CSS 4 and design tokens
@@ -29,7 +28,7 @@ knowledge-core/
 ├── e2e/                   # browser tests for both sites
 ├── docs/                  # this documentation
 ├── site/                  # project page that publishes docs/
-├── scripts/               # ingest-content.ts, update-badges.sh
+├── scripts/               # update-badges.sh
 └── pnpm-workspace.yaml
 ```
 

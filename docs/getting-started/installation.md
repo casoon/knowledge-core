@@ -39,7 +39,7 @@ The `prepare` script then installs the Husky Git hooks.
 ## Start
 
 ```sh
-# all apps in parallel
+# both sites in parallel
 pnpm dev
 
 # or one at a time
@@ -47,17 +47,13 @@ pnpm dev:docs      # http://localhost:4321
 pnpm dev:courses   # http://localhost:4322
 ```
 
-`pnpm dev` also starts the chat worker with `wrangler dev` on `http://localhost:8787`. During
-local development the sites use that endpoint automatically. The worker needs a Cloudflare account
-to answer; the two sites do not.
-
 Search has no results in development, because the index is created from the built pages. Use
 `pnpm build:docs` and `pnpm preview:docs` to try it.
 
 ## Build
 
 ```sh
-pnpm build           # docs, courses, then a dry-run bundle of the chat worker
+pnpm build           # both sites
 pnpm build:docs
 pnpm build:courses
 ```

@@ -11,7 +11,7 @@ export default defineConfig({
       name: 'Knowledge Core',
       casoon: { path: '/astro-enterprise/', label: 'Astro für Unternehmen' },
       description:
-        'Monorepo template for documentation and course platforms: Astro 7, MDX, Tailwind CSS 4 and an optional RAG chat assistant on Cloudflare.',
+        'Monorepo template for documentation and course platforms: Astro 7, MDX, Tailwind CSS 4, with quizzes, progress and full-text search.',
       tagline: 'Template for docs and course platforms',
       repo: 'casoon/knowledge-core',
       version: '0.4.0',

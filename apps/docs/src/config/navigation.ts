@@ -7,10 +7,5 @@ export function getNavLinks(pathname: string) {
       href: '/docs/components/overview/',
       active: pathname.startsWith('/docs/components/'),
     },
-    {
-      text: 'AI Chat',
-      href: '/docs/guides/ai-chat/',
-      active: pathname.startsWith('/docs/guides/ai-chat/'),
-    },
   ];
 }

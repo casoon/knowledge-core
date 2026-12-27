@@ -15,7 +15,7 @@ export default defineAppConfig({
           { title: 'Installation', url: '/docs/getting-started/installation/' },
           { title: 'Project structure', url: '/docs/getting-started/structure/' },
           { title: 'Components', url: '/docs/components/overview/' },
-          { title: 'AI chat integration', url: '/docs/guides/ai-chat/' },
+          { title: 'Creating content', url: '/docs/guides/creating-content/' },
         ],
       },
     ],

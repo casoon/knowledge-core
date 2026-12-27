@@ -44,9 +44,6 @@ jobs:
 
       - name: Build all apps
         run: pnpm build
-        env:
-          # Renders the chat widget; the browser tests answer its requests themselves.
-          PUBLIC_CHAT_ENDPOINT: http://localhost:9999/chat
 
       - name: Install browser
         run: pnpm exec playwright install --with-deps chromium

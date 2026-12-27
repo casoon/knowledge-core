@@ -1,15 +1,15 @@
 ---
 title: Welcome to Knowledge Core
-description: A monorepo template for documentation sites and course platforms, with an optional AI assistant
+description: A monorepo template for documentation sites and course platforms
 category: getting-started
 order: 0
-tags: [overview, ai, getting-started]
+tags: [overview, getting-started]
 status: stable
 ---
 
-import { Callout, Hint } from '@knowledge-core/ui';
+import { Callout } from '@knowledge-core/ui';
 
-**Knowledge Core** is an open-source monorepo template that gives you a documentation site and a course platform that share their components. Both are built with Astro 7 and Tailwind CSS 4. An AI assistant can be added on top.
+**Knowledge Core** is an open-source monorepo template that gives you a documentation site and a course platform that share their components. Both are built with Astro 7 and Tailwind CSS 4.
 
 ## What's included
 
@@ -18,7 +18,6 @@ import { Callout, Hint } from '@knowledge-core/ui';
 | **Docs app** | Full documentation site with sidebar navigation, search, and MDX components |
 | **Courses app** | Interactive learning platform with progress tracking, quizzes, and exercises |
 | **UI package** | Shared component library: Callout, Tabs, Quiz, Exercise, CodeBlock, and more |
-| **AI assistant** (optional) | Chat window and Cloudflare Worker that answer questions from your content |
 
 <Callout type="info" title="This is sample content">
 The pages on this site show what the template can do. Replace them with your own. The full documentation of the template is at [casoon.github.io/knowledge-core](https://casoon.github.io/knowledge-core/docs/).
@@ -45,17 +44,8 @@ The courses app (`apps/courses`) adds:
 - Interactive quizzes with explanations
 - Exercises with difficulty levels and hints
 
-### AI assistant
-
-The chat worker (`apps/chat-worker`) looks up the passages of your content that match a question and lets a language model answer from them. The chat window only appears once you configure the address of your worker.
-
-<Hint title="Want to set this up?">
-The [AI Chat Integration](/docs/guides/ai-chat/) page explains how it works and links to the setup guide.
-</Hint>
-
 ## Next steps
 
 - [Installation](/docs/getting-started/installation/) – clone, install, and run locally
 - [Project structure](/docs/getting-started/structure/) – understand the monorepo layout
 - [Creating content](/docs/guides/creating-content/) – write your first doc or lesson
-- [AI Chat Integration](/docs/guides/ai-chat/) – how the assistant answers questions

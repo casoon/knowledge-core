@@ -24,7 +24,8 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 
 ### Removed
 
-- **UI:** constants, storage and progress helpers, texts and `--z-*` tokens that nothing used are gone from `packages/ui`, `packages/shared` and `packages/styles`, as are the variables in `.env.example` that no code read.
+- **Chat:** the AI assistant is gone: `ChatWidget`, the `showChat` prop of `AppShell`, `apps/chat-worker`, `pnpm ingest`, `.env.example`, and the pages and the lesson about it. The last version of the code is in [commit 51d6481](https://github.com/casoon/knowledge-core/tree/51d6481).
+- **UI:** constants, storage and progress helpers, texts and `--z-*` tokens that nothing used are gone from `packages/ui`, `packages/shared` and `packages/styles`.
 - **Languages:** the language switch and the `/de/` redirects are gone from both apps, because there are no German pages behind them. `LanguageSelect` and the `langs` prop of `NavBar` remain for projects with real translations.
 
 ### Fixed
@@ -33,11 +34,8 @@ All notable changes to Knowledge Core are listed here. Knowledge Core follows
 - **Navigation:** the menu button stays on screen on narrow phones.
 - **Courses:** the sample course starts with the welcome lesson instead of the alphabetically first module.
 - **Courses:** course page, start page and lesson navigation show the stored progress; the navigation no longer ticks off lessons nobody completed.
-- **Courses:** pages of courses with `published: false` are no longer built, and durations read "1 h 18 min" instead of a rounded hour.
+- **Courses:** pages of courses with `published: false` are no longer built, and durations read "1 h 10 min" instead of a rounded hour.
 - **Quiz:** a missing or invalid `correctAnswer` fails the build, "Try Again" clears the answers, and the quiz switch is labelled in English.
-- **Chat:** the worker uses `@cf/zai-org/glm-4.7-flash`, since Cloudflare retired the Llama 3 model; redeploy the worker to get answers again.
-- **Chat:** answers no longer contain fragments of the data stream, conversations continue after the sixth question, code blocks are displayed correctly and Escape closes the window.
-- **Chat:** `pnpm ingest` updates changed texts, skips drafts and unpublished courses, and deletes entries whose text no longer exists.
 - **Docs:** the documentation overview no longer lists drafts.
 - **Docs:** sidebar groups follow `collapsed`, and nested groups are displayed instead of silently dropped.
 - **Docs:** the instructions match the code again, among them the command for renaming the package scope, the required Node.js version, color formats and the start command on the home page.

@@ -3,10 +3,10 @@
   "slug": "getting-started",
   "description": "Learn how to work with Knowledge Core and create your own courses. Discover all interactive components and features.",
   "level": "beginner",
-  "estimatedTotalMinutes": 78,
+  "estimatedTotalMinutes": 70,
   "tags": ["tutorial", "basics", "getting-started", "components"],
   "track": "beginner",
   "prerequisites": [],
-  "modules": ["Introduction", "Practice", "AI Features"],
+  "modules": ["Introduction", "Practice"],
   "published": true
 }
