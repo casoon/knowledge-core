@@ -14,8 +14,6 @@ Use these commands instead of `astro build`: they also create the search index.
 Before the first deployment, set `site` in both `astro.config.mjs` files to your addresses. Canonical
 URLs, the sitemap and social images are built from it.
 
-Set `PUBLIC_CHAT_ENDPOINT` in the build environment if the [AI assistant](../ai-chat/) is in use.
-
 ## Cloudflare Pages
 
 Use the build commands above, or deploy a local build:
@@ -41,13 +39,3 @@ from the table and keep the repository root as root directory.
 
 For the courses, create a second Netlify site and set its build command and publish directory in the
 Netlify interface instead.
-
-## Chat worker
-
-The worker deploys separately to Cloudflare Workers:
-
-```sh
-pnpm --filter chat-worker run deploy
-```
-
-The [AI assistant](../ai-chat/) guide covers the index and the settings it needs first.

@@ -1,6 +1,6 @@
 ---
 title: Components
-description: The 25 Astro components exported from @knowledge-core/ui, by group.
+description: The 24 Astro components exported from @knowledge-core/ui, by group.
 order: 2
 ---
 
@@ -19,7 +19,6 @@ import { Callout, Quiz } from '@knowledge-core/ui';
 | `CodeBlock`   | plain code with title, line numbers and copy button; fenced code blocks in MDX are the highlighted alternative |
 | `CodeExample` | link card to a folder in a GitHub repository              |
 | `Tabs`, `TabPanel` | tabbed content                                       |
-| `ChatWidget`  | floating panel for the [AI assistant](../../guides/ai-chat/) |
 
 ## Courses
 

@@ -14,8 +14,7 @@
       "**/*.cjs",
       "**/*.json",
       "**/*.astro",
-      "**/*.css",
-      "!**/worker-configuration.d.ts"
+      "**/*.css"
     ]
   },
   "formatter": {

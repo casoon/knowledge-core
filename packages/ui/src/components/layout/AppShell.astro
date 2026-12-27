@@ -1,7 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { SchemaGraph, WebPageSchema } from '@casoon/astro-structured-data/components';
-import ChatWidget from '../content/ChatWidget.astro';
 
 export type PageSchemaType =
   | 'WebPage'
@@ -21,7 +20,6 @@ export interface Props {
   ogImage?: string;
   schemaType?: PageSchemaType;
   noIndex?: boolean;
-  showChat?: boolean;
 }
 
 const {
@@ -32,12 +30,8 @@ const {
   ogImage = '/og-image.png',
   schemaType = 'WebPage',
   noIndex = false,
-  showChat = true,
 } = Astro.props;
 const desc = description || title;
-const chatEndpoint =
-  import.meta.env.PUBLIC_CHAT_ENDPOINT ||
-  (import.meta.env.DEV ? 'http://localhost:8787/chat' : undefined);
 ---
 
 <!doctype html>
@@ -104,6 +98,5 @@ const chatEndpoint =
     </a>
     <slot />
     {showFooter && <slot name="footer" />}
-    {showChat && chatEndpoint && <ChatWidget apiEndpoint={chatEndpoint} />}
   </body>
 </html>

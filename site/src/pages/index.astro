@@ -38,7 +38,7 @@ const latestRelease = config.changelog
 <Base alternates={alternates}>
   <Hero
     title="Docs and courses from one monorepo."
-    lead="Knowledge Core is a starting point for teams who publish documentation, training or a knowledge base: a docs site and a course platform with quizzes and progress, built from the same components and written in MDX. Optionally, an AI assistant answers visitor questions from your own content."
+    lead="Knowledge Core is a starting point for teams who publish documentation, training or a knowledge base: a docs site and a course platform with quizzes and progress, built from the same components and written in MDX."
   >
     <Install
       commands={[
@@ -104,7 +104,7 @@ const latestRelease = config.changelog
           width="1280"
           height="800"
           loading="lazy"
-          alt="Course page 'Getting Started with Knowledge Core': level badge Beginner, duration, tags, a progress bar at 0 of 5 lessons, a Start Course button and the course content, starting with the module Introduction and its three lessons."
+          alt="Course page 'Getting Started with Knowledge Core': level badge Beginner, duration, tags, a progress bar at 0 of 4 lessons, a Start Course button and the course content, starting with the module Introduction and its three lessons."
         />
         <figcaption>A course with its modules, lessons and the learner’s progress.</figcaption>
       </figure>
@@ -125,7 +125,7 @@ const latestRelease = config.changelog
     items={[
       { value: stats.sites, label: 'sites: documentation and courses' },
       { value: stats.components, label: 'shared Astro components for both' },
-      { value: stats.tests, label: 'unit tests for schemas, helpers and the chat' },
+      { value: stats.tests, label: 'unit tests for schemas and helpers' },
     ]}
   />
 
@@ -137,17 +137,12 @@ const latestRelease = config.changelog
         against the content schemas, and both apps take their look from the shared packages. The
         result is plain static files that run on any static host.
       </p>
-      <p>
-        The AI assistant is optional. One command indexes the same content in Cloudflare Vectorize,
-        and a small Cloudflare Worker answers questions from it in a chat window on both sites.
-      </p>
     </div>
     <Diagram name="how-it-works" format="svg" narrow={{ width: 560, height: 760 }} />
     <div class="links">
       <Button href={url('docs/getting-started/project-structure/')} variant="secondary">
         Project structure
       </Button>
-      <Button href={url('docs/guides/ai-chat/')} variant="secondary">AI assistant</Button>
     </div>
   </section>
 
@@ -166,14 +161,6 @@ const latestRelease = config.changelog
 
   <Faq
     items={[
-      {
-        q: 'Is the AI chat assistant required?',
-        a: 'No. It is optional and off by default. Activating it takes four steps: create a Cloudflare Vectorize index, configure the API credentials, ingest your content, and deploy the chat worker.',
-      },
-      {
-        q: 'What happens if I skip the AI setup?',
-        a: 'The docs and course sites build and run normally. The ChatWidget only renders once PUBLIC_CHAT_ENDPOINT is configured in the build environment, so nothing breaks or shows a broken widget without it.',
-      },
       {
         q: 'Are my pages and lessons validated before they go live?',
         a: 'Yes. Every MDX file is checked against Zod content schemas when the site builds — a missing title or an invalid course level stops the build instead of shipping a broken page.',

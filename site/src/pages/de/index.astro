@@ -37,12 +37,12 @@ const latestRelease = config.changelog
   lang="de"
   alternates={alternates}
   title="Vorlage für Dokumentation und Kursplattformen"
-  description="Monorepo-Vorlage für Dokumentation und Kursplattformen: Astro 7, MDX, Tailwind CSS 4 und ein optionaler KI-Assistent auf Cloudflare."
+  description="Monorepo-Vorlage für Dokumentation und Kursplattformen: Astro 7, MDX, Tailwind CSS 4, mit Quiz, Fortschritt und Volltextsuche."
 >
   <Hero
     lang="de"
     title="Docs und Kurse aus einem Monorepo."
-    lead="Knowledge Core ist ein Ausgangspunkt für Teams, die Dokumentation, Schulungen oder eine Wissensdatenbank veröffentlichen: eine Docs-Seite und eine Kursplattform mit Quiz und Fortschritt, gebaut aus denselben Komponenten und geschrieben in MDX. Optional beantwortet ein KI-Assistent Fragen der Besucher aus den eigenen Inhalten."
+    lead="Knowledge Core ist ein Ausgangspunkt für Teams, die Dokumentation, Schulungen oder eine Wissensdatenbank veröffentlichen: eine Docs-Seite und eine Kursplattform mit Quiz und Fortschritt, gebaut aus denselben Komponenten und geschrieben in MDX."
   >
     <Install
       label="Installation"
@@ -104,7 +104,7 @@ const latestRelease = config.changelog
           width="1280"
           height="800"
           loading="lazy"
-          alt="Kursseite „Getting Started with Knowledge Core“: Stufe „Beginner“, Dauer, Tags, ein Fortschrittsbalken bei 0 von 5 Lektionen, eine Schaltfläche „Start Course“ und der Kursinhalt, beginnend mit dem Modul „Introduction“ und seinen drei Lektionen."
+          alt="Kursseite „Getting Started with Knowledge Core“: Stufe „Beginner“, Dauer, Tags, ein Fortschrittsbalken bei 0 von 4 Lektionen, eine Schaltfläche „Start Course“ und der Kursinhalt, beginnend mit dem Modul „Introduction“ und seinen drei Lektionen."
         />
         <figcaption>Ein Kurs mit Modulen, Lektionen und dem Fortschritt der Lernenden.</figcaption>
       </figure>
@@ -126,7 +126,7 @@ const latestRelease = config.changelog
     items={[
       { value: stats.sites, label: 'Seiten: Dokumentation und Kurse' },
       { value: stats.components, label: 'geteilte Astro-Komponenten für beide' },
-      { value: stats.tests, label: 'Unit-Tests für Schemas, Hilfsfunktionen und Chat' },
+      { value: stats.tests, label: 'Unit-Tests für Schemas und Hilfsfunktionen' },
     ]}
   />
 
@@ -138,18 +138,12 @@ const latestRelease = config.changelog
         die Inhaltsschemas geprüft, und beide Apps beziehen ihr Aussehen aus den geteilten
         Paketen. Das Ergebnis sind statische Dateien, die auf jedem Static Hosting laufen.
       </p>
-      <p>
-        Der KI-Assistent ist optional. Ein Befehl indexiert denselben Inhalt in Cloudflare
-        Vectorize, und ein kleiner Cloudflare Worker beantwortet daraus Fragen in einem
-        Chatfenster auf beiden Seiten.
-      </p>
     </div>
     <Diagram name="how-it-works-de" format="svg" narrow={{ width: 600, height: 760 }} />
     <div class="links">
       <Button href={url('docs/getting-started/project-structure/')} variant="secondary">
         Projektstruktur (englisch)
       </Button>
-      <Button href={url('docs/guides/ai-chat/')} variant="secondary">KI-Assistent (englisch)</Button>
     </div>
   </section>
 
@@ -170,14 +164,6 @@ const latestRelease = config.changelog
   <Faq
     lang="de"
     items={[
-      {
-        q: 'Ist der KI-Assistent Pflicht?',
-        a: 'Nein. Er ist optional und standardmäßig aus. Die Aktivierung hat vier Schritte: einen Cloudflare-Vectorize-Index anlegen, die API-Zugangsdaten konfigurieren, die Inhalte einlesen und den Chat-Worker deployen.',
-      },
-      {
-        q: 'Was passiert, wenn ich die KI-Einrichtung überspringe?',
-        a: 'Docs- und Kursseite bauen und laufen normal. Das ChatWidget erscheint erst, wenn PUBLIC_CHAT_ENDPOINT in der Build-Umgebung gesetzt ist; ohne diese Variable bricht nichts, und es wird kein defektes Widget angezeigt.',
-      },
       {
         q: 'Werden Seiten und Lektionen vor dem Livegang geprüft?',
         a: 'Ja. Jede MDX-Datei wird beim Build gegen Zod-Schemas geprüft. Ein fehlender Titel oder eine ungültige Kursstufe stoppt den Build, statt eine kaputte Seite auszuliefern.',
